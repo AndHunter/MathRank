@@ -16,8 +16,13 @@ class TfidfRetriever(BaseRetriever):
             raise ValueError("analyzer must be word or char")
         self.analyzer = analyzer
         self.ngram_range = tuple(ngram_range)
-        self.vectorizer = TfidfVectorizer(analyzer=analyzer, ngram_range=self.ngram_range,
-                                          lowercase=True, norm="l2", dtype=np.float32)
+        self.vectorizer = TfidfVectorizer(
+            analyzer=analyzer,
+            ngram_range=self.ngram_range,
+            lowercase=True,
+            norm="l2",
+            dtype=np.float32,
+        )
         self.matrix = None
         self.ids: list[str] = []
 

@@ -13,10 +13,21 @@ from src.preprocessing.math_parser import ParsedProblem
 
 def normalized(problem: ParsedProblem) -> tuple[object, tuple[Relational, ...]]:
     values = (problem.main,) + problem.constraints
-    symbols = sorted(set().union(*(getattr(x, "free_symbols", set()) for x in _flatten(values))), key=str)
-    mapping = {symbol: sp.Symbol(f"v{i}", real=True) for i, symbol in enumerate(symbols)}
+    symbols = sorted(
+        set().union(*(getattr(x, "free_symbols", set()) for x in _flatten(values))),
+        key=str,
+    )
+    mapping = {
+        symbol: sp.Symbol(f"v{i}", real=True) for i, symbol in enumerate(symbols)
+    }
+
     def replace(item):
-        return tuple(replace(x) for x in item) if isinstance(item, tuple) else item.xreplace(mapping)
+        return (
+            tuple(replace(x) for x in item)
+            if isinstance(item, tuple)
+            else item.xreplace(mapping)
+        )
+
     return replace(problem.main), tuple(replace(x) for x in problem.constraints)
 
 
@@ -57,7 +68,9 @@ class AstFeatures:
 
 def extract_ast(problem: ParsedProblem, max_nodes: int = 256) -> AstFeatures:
     if problem.status != "parsed" or problem.main is None:
-        return AstFeatures("unsupported", {}, {}, {}, {}, 0, 0, 0, None, None, False, False, "none")
+        return AstFeatures(
+            "unsupported", {}, {}, {}, {}, 0, 0, 0, None, None, False, False, "none"
+        )
     main, constraints = normalized(problem)
     ops, subtrees, paths, raw_subtrees = Counter(), Counter(), Counter(), Counter()
     nodes = 0
@@ -65,17 +78,24 @@ def extract_ast(problem: ParsedProblem, max_nodes: int = 256) -> AstFeatures:
     has_fraction = False
     has_power = False
 
-    def visit(node, depth: int, parents: tuple[str, ...], normalize_variables: bool) -> str:
+    def visit(
+        node, depth: int, parents: tuple[str, ...], normalize_variables: bool
+    ) -> str:
         nonlocal nodes, maximum_depth, has_fraction, has_power
         if isinstance(node, tuple):
-            child = [visit(x, depth + 1, parents + ("SYSTEM",), normalize_variables) for x in node]
+            child = [
+                visit(x, depth + 1, parents + ("SYSTEM",), normalize_variables)
+                for x in node
+            ]
             result = "SYSTEM(" + ",".join(child) + ")"
             (subtrees if normalize_variables else raw_subtrees)[result] += 1
             return result
         nodes += int(normalize_variables)
         if nodes > max_nodes:
             raise ValueError("ast_node_limit")
-        maximum_depth = max(maximum_depth, depth) if normalize_variables else maximum_depth
+        maximum_depth = (
+            max(maximum_depth, depth) if normalize_variables else maximum_depth
+        )
         label = _label(node, normalize_variables)
         if normalize_variables:
             if not isinstance(node, (sp.Symbol, sp.Number)):
@@ -84,7 +104,10 @@ def extract_ast(problem: ParsedProblem, max_nodes: int = 256) -> AstFeatures:
             if isinstance(node, sp.Pow):
                 has_power = True
                 has_fraction |= bool(node.exp.is_negative)
-        children = [visit(x, depth + 1, parents + (label,), normalize_variables) for x in node.args]
+        children = [
+            visit(x, depth + 1, parents + (label,), normalize_variables)
+            for x in node.args
+        ]
         if isinstance(node, (sp.Add, sp.Mul)):
             children.sort()
         result = label + ("(" + ",".join(children) + ")" if children else "")
@@ -95,18 +118,45 @@ def extract_ast(problem: ParsedProblem, max_nodes: int = 256) -> AstFeatures:
         visit((main,) + constraints, 0, (), True)
         visit((problem.main,) + problem.constraints, 0, (), False)
     except ValueError:
-        return AstFeatures("unsupported", {}, {}, {}, {}, 0, 0, 0, None, None, False, False, "none")
-    symbols = set().union(*(getattr(x, "free_symbols", set()) for x in _flatten((main,) + constraints)))
+        return AstFeatures(
+            "unsupported", {}, {}, {}, {}, 0, 0, 0, None, None, False, False, "none"
+        )
+    symbols = set().union(
+        *(getattr(x, "free_symbols", set()) for x in _flatten((main,) + constraints))
+    )
     expression = main.lhs - main.rhs if isinstance(main, sp.Equality) else main
     degree = monomials = None
     if isinstance(expression, sp.Expr) and not expression.has(sp.sin, sp.cos, sp.Abs):
         try:
-            polynomial = sp.Poly(expression, *sorted(symbols, key=str)) if symbols else None
+            polynomial = (
+                sp.Poly(expression, *sorted(symbols, key=str)) if symbols else None
+            )
             if polynomial is not None and polynomial.total_degree() <= 8:
-                degree, monomials = int(polynomial.total_degree()), len(polynomial.terms())
+                degree, monomials = (
+                    int(polynomial.total_degree()),
+                    len(polynomial.terms()),
+                )
         except (sp.PolynomialError, ValueError, TypeError):
             pass
-    relation = ("system" if isinstance(main, tuple) else main.rel_op if isinstance(main, Relational) else "expression")
-    return AstFeatures("parsed", dict(ops), dict(subtrees), dict(paths), dict(raw_subtrees),
-                       maximum_depth, nodes, len(symbols), degree, monomials,
-                       has_fraction, has_power, relation)
+    relation = (
+        "system"
+        if isinstance(main, tuple)
+        else main.rel_op
+        if isinstance(main, Relational)
+        else "expression"
+    )
+    return AstFeatures(
+        "parsed",
+        dict(ops),
+        dict(subtrees),
+        dict(paths),
+        dict(raw_subtrees),
+        maximum_depth,
+        nodes,
+        len(symbols),
+        degree,
+        monomials,
+        has_fraction,
+        has_power,
+        relation,
+    )

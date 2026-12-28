@@ -1,6 +1,7 @@
 """Build the sequential stage-4 analysis notebook."""
 
 from pathlib import Path
+
 import nbformat as nbf
 
 root = Path(__file__).resolve().parents[1]
@@ -33,7 +34,9 @@ def show(name):
     nbf.v4.new_markdown_cell("""## 1. Проверка классического top-K
 
 Нулевые и отрицательные scores теперь входят в полный top-K; ничьи сортируются по непрозрачному ID. Исходные результаты сохранены в `reports/stage3_original/`; влияние исправления на Recall@100 приведено ниже."""),
-    nbf.v4.new_code_cell("""display(Markdown((ROOT / 'reports/stage3_score_audit.md').read_text(encoding='utf-8')))"""),
+    nbf.v4.new_code_cell(
+        """display(Markdown((ROOT / 'reports/stage3_score_audit.md').read_text(encoding='utf-8')))"""
+    ),
     nbf.v4.new_markdown_cell("""## 2. Сравнение качества
 
 Внутри каждого набора все методы видят одинаковые запросы и корпус. При одном gold на запрос Hit@K и Recall@K численно равны; общее определение метрик сохраняется для нескольких релевантных документов."""),
@@ -66,9 +69,17 @@ show('25_dense_length.png')"""),
 display(Markdown((ROOT / 'reports/dense_report.md').read_text(encoding='utf-8').split('## Выбор кандидата и ограничения')[-1]))"""),
 ]
 
-notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {
-    "display_name": "Python 3", "language": "python", "name": "python3"},
-    "language_info": {"name": "python"}})
+notebook = nbf.v4.new_notebook(
+    cells=cells,
+    metadata={
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3",
+        },
+        "language_info": {"name": "python"},
+    },
+)
 path.parent.mkdir(parents=True, exist_ok=True)
 nbf.write(notebook, path)
 print(path)

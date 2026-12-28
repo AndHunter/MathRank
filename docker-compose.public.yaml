@@ -1,0 +1,29 @@
+services:
+  mathrank:
+    build: .
+    image: mathrank:1.0.1
+    expose:
+      - "8000"
+    volumes:
+      - mathrank_public_indices:/app/data/serving_indices
+    restart: unless-stopped
+    mem_limit: 1g
+  caddy:
+    image: caddy:2.10.2
+    environment:
+      MATHRANK_PUBLIC_DOMAIN: ${MATHRANK_PUBLIC_DOMAIN:?Set a public DNS name}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - mathrank
+    restart: unless-stopped
+
+volumes:
+  mathrank_public_indices:
+  caddy_data:
+  caddy_config:

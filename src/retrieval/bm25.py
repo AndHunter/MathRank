@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
 import math
 import re
+from collections import Counter, defaultdict
 from typing import Sequence
 
 import numpy as np
 
 from src.preprocessing.math_tokenizer import MathTokenizer
+
 from .base import BaseRetriever, Document, SearchHit, rank_scores
 
 WORD_RE = re.compile(r"\b\w+\b", re.UNICODE)
@@ -67,15 +68,22 @@ class BM25Retriever(BaseRetriever):
                 continue
             indexes, frequencies = value
             normalization = frequencies + self.k1 * (
-                1 - self.b + self.b * self.lengths[indexes] / self.avg_length)
-            scores[indexes] += self.idf[term] * (frequencies * (self.k1 + 1) / normalization)
+                1 - self.b + self.b * self.lengths[indexes] / self.avg_length
+            )
+            scores[indexes] += self.idf[term] * (
+                frequencies * (self.k1 + 1) / normalization
+            )
         return rank_scores(scores, self.ids, top_k)
 
 
 class MathAwareBM25Retriever(BM25Retriever):
-    def __init__(self, k1: float = 1.2, b: float = 0.75,
-                 normalize_notation: bool = True,
-                 canonicalize_variables: bool = False):
+    def __init__(
+        self,
+        k1: float = 1.2,
+        b: float = 0.75,
+        normalize_notation: bool = True,
+        canonicalize_variables: bool = False,
+    ):
         super().__init__(k1, b)
         self.normalize_notation = normalize_notation
         self.canonicalize_variables = canonicalize_variables

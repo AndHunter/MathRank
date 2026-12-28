@@ -1,6 +1,7 @@
 """Build the sequential Stage 5 analysis notebook from verified artifacts."""
 
 from pathlib import Path
+
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,7 +103,16 @@ md("""## Интерпретация
 
 На этих 200 специально контролируемых задачах доказуемая канонизация даёт идеальный top-1. Высокий результат обусловлен узким набором алгебраических классов и не подтверждает качество на произвольных олимпиадных задачах. На реальном dev-пуле многие формулы остаются вне грамматики, а успешный разбор одной формулы не означает понимания всей задачи. Для следующей стадии потребуется экспертная разметка более разнообразных пар.""")
 
-notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}})
+notebook = nbf.v4.new_notebook(
+    cells=cells,
+    metadata={
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3",
+        }
+    },
+)
 path = ROOT / "notebooks/04_symbolic_retrieval.ipynb"
 path.parent.mkdir(parents=True, exist_ok=True)
 nbf.write(notebook, path)

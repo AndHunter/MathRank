@@ -6,16 +6,43 @@ import re
 
 from .text import MATH_RE, WORD_RE
 
-MATH_LEX = re.compile(r"\\[A-Za-z]+|<=|>=|!=|==|\d+(?:\.\d+)?|[A-Za-zα-ωΑ-Ω]+|[^\s]", re.UNICODE)
+MATH_LEX = re.compile(
+    r"\\[A-Za-z]+|<=|>=|!=|==|\d+(?:\.\d+)?|[A-Za-zα-ωΑ-Ω]+|[^\s]", re.UNICODE
+)
 ALIASES = {
-    r"\le": "<=", r"\leq": "<=", r"\leqslant": "<=", "≤": "<=",
-    r"\ge": ">=", r"\geq": ">=", r"\geqslant": ">=", "≥": ">=",
-    r"\ne": "!=", r"\neq": "!=", "≠": "!=",
-    r"\cdot": "*", r"\times": "*", "×": "*",
-    r"\dfrac": r"\frac", r"\tfrac": r"\frac",
+    r"\le": "<=",
+    r"\leq": "<=",
+    r"\leqslant": "<=",
+    "≤": "<=",
+    r"\ge": ">=",
+    r"\geq": ">=",
+    r"\geqslant": ">=",
+    "≥": ">=",
+    r"\ne": "!=",
+    r"\neq": "!=",
+    "≠": "!=",
+    r"\cdot": "*",
+    r"\times": "*",
+    "×": "*",
+    r"\dfrac": r"\frac",
+    r"\tfrac": r"\frac",
 }
-RELATIONS = {"=", "<", ">", "<=", ">=", "!=", "==", r"\in", r"\notin",
-             r"\subset", r"\subseteq", r"\mid", "∈", "∉"}
+RELATIONS = {
+    "=",
+    "<",
+    ">",
+    "<=",
+    ">=",
+    "!=",
+    "==",
+    r"\in",
+    r"\notin",
+    r"\subset",
+    r"\subseteq",
+    r"\mid",
+    "∈",
+    "∉",
+}
 BRACKETS = {"(", ")", "[", "]", "{", "}", "|"}
 OPERATORS = {"+", "-", "*", "/", "^", "_", "!", ":", ";", ",", "±", "÷"}
 FORMAT_COMMANDS = {r"\left", r"\right", r"\big", r"\Big", r"\bigl", r"\bigr"}
@@ -23,8 +50,9 @@ PLAIN_OPERATORS = re.compile(r"<=|>=|!=|[≤≥≠=<>±×÷]")
 
 
 class MathTokenizer:
-    def __init__(self, normalize_notation: bool = True,
-                 canonicalize_variables: bool = False):
+    def __init__(
+        self, normalize_notation: bool = True, canonicalize_variables: bool = False
+    ):
         self.normalize_notation = normalize_notation
         self.canonicalize_variables = canonicalize_variables
 
@@ -58,7 +86,7 @@ class MathTokenizer:
         variables: dict[str, str] = {}
         start = 0
         for match in MATH_RE.finditer(text):
-            plain = text[start:match.start()]
+            plain = text[start : match.start()]
             output.extend("W:" + word.casefold() for word in WORD_RE.findall(plain))
             output.extend("M:PLAIN:" + op for op in PLAIN_OPERATORS.findall(plain))
             expression = next(value for value in match.groups() if value is not None)

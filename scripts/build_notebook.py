@@ -120,8 +120,17 @@ display(Markdown('К этапу 3 можно переходить после п�
                  'для промежуточного выбора моделей.'))"""),
 ]
 
-notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3",
-    "language": "python", "name": "python3"}, "language_info": {"name": "python"}})
+notebook = nbf.v4.new_notebook(
+    cells=cells,
+    metadata={
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3",
+        },
+        "language_info": {"name": "python"},
+    },
+)
 path.parent.mkdir(parents=True, exist_ok=True)
 nbf.write(notebook, path)
 print(path)

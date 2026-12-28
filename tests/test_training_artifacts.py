@@ -7,11 +7,12 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-
 BASE = Path(__file__).resolve().parents[1] / "data/processed/training"
 
 
-@pytest.mark.skipif(not (BASE / "manifest.json").exists(), reason="Build Stage 6 artifacts first")
+@pytest.mark.skipif(
+    not (BASE / "manifest.json").exists(), reason="Build Stage 6 artifacts first"
+)
 def test_training_manifest_and_balanced_design():
     manifest = json.loads((BASE / "manifest.json").read_text(encoding="utf-8"))
     for item in manifest["files"]:
@@ -26,7 +27,10 @@ def test_training_manifest_and_balanced_design():
     assert not set(groups.query_signature) & set(holdout.query_signature)
     assert set(pairs.verification_method) == {"symbolic_exact"}
     assert triplets.groupby("dataset_id").group_id.nunique().to_dict() == {
-        "A_random": len(groups), "B_hard": len(groups), "C_mixed": len(groups)}
+        "A_random": len(groups),
+        "B_hard": len(groups),
+        "C_mixed": len(groups),
+    }
     assert triplets.groupby(["dataset_id", "group_id"]).size().eq(2).all()
     assert (triplets.anchor_signature == triplets.positive_signature).all()
     assert (triplets.anchor_signature != triplets.negative_signature).all()
@@ -35,7 +39,9 @@ def test_training_manifest_and_balanced_design():
     assert anchors.eq(1).all() and positives.eq(1).all()
 
 
-@pytest.mark.skipif(not (BASE / "manifest.json").exists(), reason="Build Stage 6 artifacts first")
+@pytest.mark.skipif(
+    not (BASE / "manifest.json").exists(), reason="Build Stage 6 artifacts first"
+)
 def test_real_review_queue_is_not_supervised():
     pairs = pd.read_parquet(BASE / "pairs.parquet")
     queue = pd.read_parquet(BASE / "manual_review_queue.parquet")

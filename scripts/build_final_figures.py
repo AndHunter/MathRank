@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -33,20 +34,47 @@ def _save(name: str) -> None:
 
 
 def _plot_aggregate(results: pd.DataFrame, ablation: pd.DataFrame) -> None:
-    order = ["tfidf_word", "bm25", "math_bm25_notation", "frozen_e5",
-             "e5_a", "e5_b", "e5_c", "symbolic", "rrf_all", "full_hybrid"]
-    pivot = results[results.system.isin(order) & results.tier.isin(("easy", "medium", "hard"))].pivot(
-        index="system", columns="tier", values="recall@10").reindex(order)[["easy", "medium", "hard"]]
+    order = [
+        "tfidf_word",
+        "bm25",
+        "math_bm25_notation",
+        "frozen_e5",
+        "e5_a",
+        "e5_b",
+        "e5_c",
+        "symbolic",
+        "rrf_all",
+        "full_hybrid",
+    ]
+    pivot = (
+        results[
+            results.system.isin(order) & results.tier.isin(("easy", "medium", "hard"))
+        ]
+        .pivot(index="system", columns="tier", values="recall@10")
+        .reindex(order)[["easy", "medium", "hard"]]
+    )
     fig, ax = plt.subplots(figsize=(8, 6))
-    image = ax.imshow(pivot.to_numpy(), cmap="viridis", vmin=0, vmax=max(.01, np.nanmax(pivot.to_numpy())))
+    image = ax.imshow(
+        pivot.to_numpy(),
+        cmap="viridis",
+        vmin=0,
+        vmax=max(0.01, np.nanmax(pivot.to_numpy())),
+    )
     ax.set_xticks(range(3), pivot.columns)
     ax.set_yticks(range(len(order)), order)
     ax.set_title("Official Recall@10 by relevance tier")
     for row in range(len(order)):
         for col in range(3):
             value = pivot.iloc[row, col]
-            ax.text(col, row, f"{value:.3f}", ha="center", va="center",
-                    color="white" if value < .45 else "black", fontsize=8)
+            ax.text(
+                col,
+                row,
+                f"{value:.3f}",
+                ha="center",
+                va="center",
+                color="white" if value < 0.45 else "black",
+                fontsize=8,
+            )
     fig.colorbar(image, ax=ax, label="Recall@10")
     _save("final_quality_heatmap.png")
 
@@ -54,9 +82,9 @@ def _plot_aggregate(results: pd.DataFrame, ablation: pd.DataFrame) -> None:
     fig, ax = plt.subplots(figsize=(10, 5))
     chosen = [name for name in results.system.unique() if name in hard.index]
     x = np.arange(len(chosen))
-    ax.bar(x - .2, hard.loc[chosen, "recall@1"], width=.2, label="R@1")
-    ax.bar(x, hard.loc[chosen, "recall@10"], width=.2, label="R@10")
-    ax.bar(x + .2, hard.loc[chosen, "mrr@10"], width=.2, label="MRR@10")
+    ax.bar(x - 0.2, hard.loc[chosen, "recall@1"], width=0.2, label="R@1")
+    ax.bar(x, hard.loc[chosen, "recall@10"], width=0.2, label="R@10")
+    ax.bar(x + 0.2, hard.loc[chosen, "mrr@10"], width=0.2, label="MRR@10")
     ax.set_xticks(x, chosen, rotation=45, ha="right")
     ax.set_ylabel("Score")
     ax.set_title("Hard tier: all frozen systems")
@@ -68,24 +96,40 @@ def _plot_aggregate(results: pd.DataFrame, ablation: pd.DataFrame) -> None:
         latency = row["latency_p95_ms"]
         if pd.notna(latency) and latency > 0:
             ax.scatter(latency, row["recall@10"], s=40)
-            ax.annotate(row.name, (latency, row["recall@10"]), fontsize=7,
-                        xytext=(3, 3), textcoords="offset points")
+            ax.annotate(
+                row.name,
+                (latency, row["recall@10"]),
+                fontsize=7,
+                xytext=(3, 3),
+                textcoords="offset points",
+            )
     ax.set_xscale("log")
     ax.set_xlabel("Sequential P95 latency, ms (log scale)")
     ax.set_ylabel("Hard Recall@10")
     ax.set_title("Quality and measured latency")
     _save("final_quality_latency.png")
 
-    forest = ablation[(ablation.tier == "hard") & (ablation.metric == "recall@10")].copy()
+    forest = ablation[
+        (ablation.tier == "hard") & (ablation.metric == "recall@10")
+    ].copy()
     forest = forest.sort_values("difference")
-    fig, ax = plt.subplots(figsize=(9, max(4, .45 * len(forest))))
+    fig, ax = plt.subplots(figsize=(9, max(4, 0.45 * len(forest))))
     y = np.arange(len(forest))
-    ax.errorbar(forest.difference, y,
-                xerr=[forest.difference - forest.ci95_low, forest.ci95_high - forest.difference],
-                fmt="o", capsize=3)
-    ax.axvline(0, color="black", linewidth=.8)
-    ax.axvline(.01, color="gray", linestyle="--", linewidth=.8)
-    ax.set_yticks(y, [f"{a} − {b}" for a, b in zip(forest.treatment, forest.control)], fontsize=8)
+    ax.errorbar(
+        forest.difference,
+        y,
+        xerr=[
+            forest.difference - forest.ci95_low,
+            forest.ci95_high - forest.difference,
+        ],
+        fmt="o",
+        capsize=3,
+    )
+    ax.axvline(0, color="black", linewidth=0.8)
+    ax.axvline(0.01, color="gray", linestyle="--", linewidth=0.8)
+    ax.set_yticks(
+        y, [f"{a} − {b}" for a, b in zip(forest.treatment, forest.control)], fontsize=8
+    )
     ax.set_xlabel("Paired Δ hard Recall@10; 95% query bootstrap CI")
     ax.set_title("Frozen ablations (same 15,000 queries)")
     _save("final_ablation_ci.png")
@@ -102,11 +146,18 @@ def _status(text: str) -> str:
 
 
 def _groups(queries: list, per_query: pd.DataFrame) -> pd.DataFrame:
-    metadata = pd.DataFrame({"query_id": [row.doc_id for row in queries],
-                             "length_chars": [len(row.text) for row in queries],
-                             "parser_status": [_status(row.text) for row in queries]})
-    metadata["length_quartile"] = pd.qcut(metadata.length_chars.rank(method="first"), 4,
-                                           labels=["Q1 shortest", "Q2", "Q3", "Q4 longest"])
+    metadata = pd.DataFrame(
+        {
+            "query_id": [row.doc_id for row in queries],
+            "length_chars": [len(row.text) for row in queries],
+            "parser_status": [_status(row.text) for row in queries],
+        }
+    )
+    metadata["length_quartile"] = pd.qcut(
+        metadata.length_chars.rank(method="first"),
+        4,
+        labels=["Q1 shortest", "Q2", "Q3", "Q4 longest"],
+    )
     text_map = {row.doc_id: row.text for row in queries}
     proxies = {
         "equation": r"=",
@@ -121,31 +172,55 @@ def _groups(queries: list, per_query: pd.DataFrame) -> pd.DataFrame:
     for label, pattern in proxies.items():
         expression = re.compile(pattern, re.IGNORECASE)
         metadata[label] = metadata.query_id.map(
-            lambda qid: bool(expression.search(text_map[qid])))
+            lambda qid: bool(expression.search(text_map[qid]))
+        )
     metadata.to_csv(ROOT / "reports/final_query_metadata.csv", index=False)
     subset = per_query[(per_query.tier == "hard") & per_query.system.isin(FOCUS)]
     joined = subset.merge(metadata, on="query_id", validate="many_to_one")
     grouped = []
     for dimension in ("length_quartile", "parser_status"):
-        for (system, label), frame in joined.groupby(["system", dimension], observed=True):
-            grouped.append({"dimension": dimension, "group": str(label), "system": system,
-                            "queries": len(frame), "recall@10": frame["recall@10"].mean(),
-                            "mrr@10": frame["mrr@10"].mean()})
+        for (system, label), frame in joined.groupby(
+            ["system", dimension], observed=True
+        ):
+            grouped.append(
+                {
+                    "dimension": dimension,
+                    "group": str(label),
+                    "system": system,
+                    "queries": len(frame),
+                    "recall@10": frame["recall@10"].mean(),
+                    "mrr@10": frame["mrr@10"].mean(),
+                }
+            )
     for label in proxies:
         for (system, value), frame in joined.groupby(["system", label]):
             if value:
-                grouped.append({"dimension": "construction_proxy", "group": label,
-                                "system": system, "queries": len(frame),
-                                "recall@10": frame["recall@10"].mean(),
-                                "mrr@10": frame["mrr@10"].mean()})
+                grouped.append(
+                    {
+                        "dimension": "construction_proxy",
+                        "group": label,
+                        "system": system,
+                        "queries": len(frame),
+                        "recall@10": frame["recall@10"].mean(),
+                        "mrr@10": frame["mrr@10"].mean(),
+                    }
+                )
     group_frame = pd.DataFrame(grouped)
     group_frame.to_csv(ROOT / "reports/final_error_groups.csv", index=False)
     for dimension, file, title in (
-            ("length_quartile", "final_by_length.png", "Hard Recall@10 by query length"),
-            ("parser_status", "final_by_parser_status.png", "Hard Recall@10 by parser coverage")):
+        ("length_quartile", "final_by_length.png", "Hard Recall@10 by query length"),
+        (
+            "parser_status",
+            "final_by_parser_status.png",
+            "Hard Recall@10 by parser coverage",
+        ),
+    ):
         data = group_frame[group_frame.dimension == dimension]
-        order = (["Q1 shortest", "Q2", "Q3", "Q4 longest"] if dimension == "length_quartile"
-                 else ["fully_parsed", "partly_parsed", "none_supported"])
+        order = (
+            ["Q1 shortest", "Q2", "Q3", "Q4 longest"]
+            if dimension == "length_quartile"
+            else ["fully_parsed", "partly_parsed", "none_supported"]
+        )
         fig, ax = plt.subplots(figsize=(8, 5))
         for name in FOCUS:
             part = data[data.system == name].set_index("group").reindex(order)
@@ -155,14 +230,18 @@ def _groups(queries: list, per_query: pd.DataFrame) -> pd.DataFrame:
         ax.legend(fontsize=8)
         ax.tick_params(axis="x", labelrotation=15)
         _save(file)
-    construction = group_frame[(group_frame.dimension == "construction_proxy") &
-                               group_frame.system.isin(("e5_c", "full_hybrid"))]
+    construction = group_frame[
+        (group_frame.dimension == "construction_proxy")
+        & group_frame.system.isin(("e5_c", "full_hybrid"))
+    ]
     fig, ax = plt.subplots(figsize=(10, 5))
     labels = list(proxies)
     x = np.arange(len(labels))
-    for offset, name in ((-.17, "e5_c"), (.17, "full_hybrid")):
-        part = construction[construction.system == name].set_index("group").reindex(labels)
-        ax.bar(x + offset, part["recall@10"], width=.34, label=name)
+    for offset, name in ((-0.17, "e5_c"), (0.17, "full_hybrid")):
+        part = (
+            construction[construction.system == name].set_index("group").reindex(labels)
+        )
+        ax.bar(x + offset, part["recall@10"], width=0.34, label=name)
     ax.set_xticks(x, labels, rotation=35, ha="right")
     ax.set_ylabel("Hard Recall@10")
     ax.set_title("Overlapping lexical construction proxies")
@@ -171,29 +250,41 @@ def _groups(queries: list, per_query: pd.DataFrame) -> pd.DataFrame:
     return metadata
 
 
-def _rankings(runner: FinalRunner, names: tuple[str, ...],
-              selected: set[str]) -> dict[str, dict[str, list[str]]]:
+def _rankings(
+    runner: FinalRunner, names: tuple[str, ...], selected: set[str]
+) -> dict[str, dict[str, list[str]]]:
     all_results = {}
     for name in names:
         store = runner.store(name)
         all_results[name] = {}
         for start, end in store.spans():
             frame = store.read(start, end)
-            all_results[name].update((qid, list(ids)) for qid, ids in
-                                     zip(frame.query_id, frame.doc_ids) if qid in selected)
+            all_results[name].update(
+                (qid, list(ids))
+                for qid, ids in zip(frame.query_id, frame.doc_ids)
+                if qid in selected
+            )
     return all_results
 
 
-def _examples(runner: FinalRunner, per_query: pd.DataFrame, gold: dict,
-              corpus: list, queries: list) -> pd.DataFrame:
+def _examples(
+    runner: FinalRunner,
+    per_query: pd.DataFrame,
+    gold: dict,
+    corpus: list,
+    queries: list,
+) -> pd.DataFrame:
     hard = per_query[per_query.tier == "hard"].pivot(
-        index="query_id", columns="system", values="recall@10")
+        index="query_id", columns="system", values="recall@10"
+    )
     tests = {
         "sparse_rescues_dense": (hard.math_bm25_notation == 1) & (hard.e5_c == 0),
         "dense_rescues_sparse": (hard.e5_c == 1) & (hard.math_bm25_notation == 0),
-        "symbolic_rescues_both": (hard.symbolic == 1) & (hard.e5_c == 0) & (hard.math_bm25_notation == 0),
-        "hybrid_loses_to_component": (hard.full_hybrid == 0) & (
-            (hard.e5_c == 1) | (hard.symbolic == 1) | (hard.math_bm25_notation == 1)),
+        "symbolic_rescues_both": (hard.symbolic == 1)
+        & (hard.e5_c == 0)
+        & (hard.math_bm25_notation == 0),
+        "hybrid_loses_to_component": (hard.full_hybrid == 0)
+        & ((hard.e5_c == 1) | (hard.symbolic == 1) | (hard.math_bm25_notation == 1)),
         "reranker_improves_rrf": (hard.full_hybrid == 1) & (hard.rrf_all == 0),
         "reranker_hurts_rrf": (hard.full_hybrid == 0) & (hard.rrf_all == 1),
     }
@@ -203,14 +294,17 @@ def _examples(runner: FinalRunner, per_query: pd.DataFrame, gold: dict,
     for start, end in runner.store("full_hybrid").spans():
         frame = runner.store("full_hybrid").read(start, end)
         for item in frame.itertuples():
-            if (item.doc_ids[0].startswith(item.query_id + "::nm::") and
-                    gold["hard"][item.query_id] not in item.doc_ids[:10]):
+            if (
+                item.doc_ids[0].startswith(item.query_id + "::nm::")
+                and gold["hard"][item.query_id] not in item.doc_ids[:10]
+            ):
                 near_miss_count += 1
                 if len(near_miss_examples) < 2:
                     near_miss_examples.append(item.query_id)
     count["hybrid_near_miss_top1_and_hard_miss"] = near_miss_count
     (ROOT / "reports/final_error_case_counts.json").write_text(
-        json.dumps(count, indent=2, ensure_ascii=False), encoding="utf-8")
+        json.dumps(count, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     selected = {name: list(mask[mask].index[:2]) for name, mask in tests.items()}
     selected["hybrid_near_miss_top1_and_hard_miss"] = near_miss_examples
     query_text = {row.doc_id: row.text for row in queries}
@@ -220,14 +314,20 @@ def _examples(runner: FinalRunner, per_query: pd.DataFrame, gold: dict,
     rows = []
     for category, ids in selected.items():
         for qid in ids:
-            item = {"category": category, "query_id": qid,
-                    "query_text": query_text[qid][:900],
-                    "hard_gold_id": gold["hard"][qid],
-                    "hard_gold_text": document_text[gold["hard"][qid]][:900]}
+            item = {
+                "category": category,
+                "query_id": qid,
+                "query_text": query_text[qid][:900],
+                "hard_gold_id": gold["hard"][qid],
+                "hard_gold_text": document_text[gold["hard"][qid]][:900],
+            }
             for name in FOCUS:
                 hits = rankings[name][qid]
-                item[f"{name}_hard_rank"] = (hits.index(gold["hard"][qid]) + 1
-                                                    if gold["hard"][qid] in hits else 0)
+                item[f"{name}_hard_rank"] = (
+                    hits.index(gold["hard"][qid]) + 1
+                    if gold["hard"][qid] in hits
+                    else 0
+                )
                 item[f"{name}_top1_id"] = hits[0]
                 item[f"{name}_top1_text"] = document_text[hits[0]][:900]
             rows.append(item)
@@ -236,7 +336,9 @@ def _examples(runner: FinalRunner, per_query: pd.DataFrame, gold: dict,
     return examples
 
 
-def _near_misses(runner: FinalRunner, results: pd.DataFrame, gold: dict) -> pd.DataFrame:
+def _near_misses(
+    runner: FinalRunner, results: pd.DataFrame, gold: dict
+) -> pd.DataFrame:
     """Use public ID structure for post-hoc diagnostics, never for retrieval."""
     rows = []
     hard = results[results.tier == "hard"].set_index("system")
@@ -252,25 +354,37 @@ def _near_misses(runner: FinalRunner, results: pd.DataFrame, gold: dict) -> pd.D
                 top1 += first
                 top10 += within
                 other_equivalent_top1 += item.doc_ids[0] in {
-                    gold["easy"][item.query_id], gold["medium"][item.query_id]}
+                    gold["easy"][item.query_id],
+                    gold["medium"][item.query_id],
+                }
                 hard_error = gold["hard"][item.query_id] not in item.doc_ids[:10]
                 missed += hard_error
                 missed_near_miss += hard_error and within
-        rows.append({"system": name, "queries": n,
-                     "same_family_near_miss_top1": top1,
-                     "same_family_near_miss_top10": top10,
-                     "other_known_equivalent_top1": other_equivalent_top1,
-                     "hard_misses": missed,
-                     "hard_misses_with_near_miss_top10": missed_near_miss,
-                     "top1_near_miss_rate": top1 / n,
-                     "hard_recall@10": hard.loc[name, "recall@10"]})
+        rows.append(
+            {
+                "system": name,
+                "queries": n,
+                "same_family_near_miss_top1": top1,
+                "same_family_near_miss_top10": top10,
+                "other_known_equivalent_top1": other_equivalent_top1,
+                "hard_misses": missed,
+                "hard_misses_with_near_miss_top10": missed_near_miss,
+                "top1_near_miss_rate": top1 / n,
+                "hard_recall@10": hard.loc[name, "recall@10"],
+            }
+        )
     frame = pd.DataFrame(rows)
     frame.to_csv(ROOT / "reports/final_near_miss.csv", index=False)
     fig, ax = plt.subplots(figsize=(8, 5))
     for _, row in frame.iterrows():
         ax.scatter(row["top1_near_miss_rate"], row["hard_recall@10"], s=35)
-        ax.annotate(row["system"], (row["top1_near_miss_rate"], row["hard_recall@10"]), fontsize=7,
-                    xytext=(3, 3), textcoords="offset points")
+        ax.annotate(
+            row["system"],
+            (row["top1_near_miss_rate"], row["hard_recall@10"]),
+            fontsize=7,
+            xytext=(3, 3),
+            textcoords="offset points",
+        )
     ax.set_xlabel("Same-family generated near miss at rank 1 / queries")
     ax.set_ylabel("Hard Recall@10")
     ax.set_title("Generated near misses in frozen rankings")
@@ -279,13 +393,19 @@ def _near_misses(runner: FinalRunner, results: pd.DataFrame, gold: dict) -> pd.D
 
 
 def _ranking_differences(runner: FinalRunner) -> pd.DataFrame:
-    pairs = (("ranker_math", "full_hybrid"),
-             ("math_bm25_raw", "math_bm25_notation"),
-             ("e5_b", "e5_c"))
+    pairs = (
+        ("ranker_math", "full_hybrid"),
+        ("math_bm25_raw", "math_bm25_notation"),
+        ("e5_b", "e5_c"),
+    )
     rows = []
     for left, right in pairs:
-        counts = {"queries": 0, "different_top100": 0,
-                  "different_top10": 0, "different_top1": 0}
+        counts = {
+            "queries": 0,
+            "different_top100": 0,
+            "different_top10": 0,
+            "different_top1": 0,
+        }
         left_store, right_store = runner.store(left), runner.store(right)
         for start, end in left_store.spans():
             a, b = left_store.read(start, end), right_store.read(start, end)
@@ -311,10 +431,20 @@ def main() -> None:
     ablation = pd.read_csv(ROOT / "reports/final_ablation.csv")
     _plot_aggregate(results, ablation)
     corpus, queries = load_official_texts(config)
-    runner = FinalRunner(config, corpus, queries,
-                         ROOT / config["output"]["folder"] / "official", frozen["freeze_id"])
-    per_query = pd.concat([pd.read_parquet(ROOT / "reports/final_per_query" / f"{name}.parquet")
-                           for name in FOCUS], ignore_index=True)
+    runner = FinalRunner(
+        config,
+        corpus,
+        queries,
+        ROOT / config["output"]["folder"] / "official",
+        frozen["freeze_id"],
+    )
+    per_query = pd.concat(
+        [
+            pd.read_parquet(ROOT / "reports/final_per_query" / f"{name}.parquet")
+            for name in FOCUS
+        ],
+        ignore_index=True,
+    )
     _groups(queries, per_query)
     gold = load_qrels(config, set(runner.query_ids), set(runner.corpus_ids))
     examples = _examples(runner, per_query, gold, corpus, queries)

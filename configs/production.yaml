@@ -1,6 +1,6 @@
 application:
   name: MathRank
-  version: 1.0.0
+  version: 1.0.1
   default_method: math_bm25
 corpus:
   path: data/demo/problems_v1.jsonl

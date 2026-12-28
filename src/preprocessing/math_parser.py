@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
 import unicodedata
+from dataclasses import dataclass
 
 import sympy as sp
 from sympy.core.relational import Relational
@@ -46,15 +46,30 @@ class ParsedProblem:
     reason: str = ""
 
 
-_TOKEN = re.compile(r"\s+|\\[A-Za-z]+|(?:\d+\.\d+|\d+)|[A-Za-z]+|<=|>=|!=|==|[+\-*/^=<>()[\]{}|,]", re.ASCII)
+_TOKEN = re.compile(
+    r"\s+|\\[A-Za-z]+|(?:\d+\.\d+|\d+)|[A-Za-z]+|<=|>=|!=|==|[+\-*/^=<>()[\]{}|,]",
+    re.ASCII,
+)
 _COMMANDS = {
-    r"\frac": "FRAC", r"\dfrac": "FRAC", r"\tfrac": "FRAC",
-    r"\sin": "SIN", r"\cos": "COS", r"\sqrt": "SQRT",
-    r"\cdot": "*", r"\times": "*",
-    r"\le": "<=", r"\leq": "<=", r"\leqslant": "<=",
-    r"\ge": ">=", r"\geq": ">=", r"\geqslant": ">=",
-    r"\ne": "!=", r"\neq": "!=",
-    r"\left": "", r"\right": "", r"\,": "",
+    r"\frac": "FRAC",
+    r"\dfrac": "FRAC",
+    r"\tfrac": "FRAC",
+    r"\sin": "SIN",
+    r"\cos": "COS",
+    r"\sqrt": "SQRT",
+    r"\cdot": "*",
+    r"\times": "*",
+    r"\le": "<=",
+    r"\leq": "<=",
+    r"\leqslant": "<=",
+    r"\ge": ">=",
+    r"\geq": ">=",
+    r"\geqslant": ">=",
+    r"\ne": "!=",
+    r"\neq": "!=",
+    r"\left": "",
+    r"\right": "",
+    r"\,": "",
     r"\pi": "PI",
 }
 _RELATIONS = {"=", "==", "!=", "<", "<=", ">", ">="}
@@ -62,8 +77,13 @@ _RELATIONS = {"=", "==", "!=", "<", "<=", ">", ">="}
 
 def _tokenize(raw: str, limits: ParseLimits) -> list[str]:
     expression = unicodedata.normalize("NFC", raw).strip()
-    expression = (expression.replace("≤", "<=").replace("≥", ">=")
-                  .replace("≠", "!=").replace("−", "-").replace("×", "*"))
+    expression = (
+        expression.replace("≤", "<=")
+        .replace("≥", ">=")
+        .replace("≠", "!=")
+        .replace("−", "-")
+        .replace("×", "*")
+    )
     if len(expression) > limits.max_chars:
         raise ParseError("character_limit")
     tokens = []
@@ -83,7 +103,9 @@ def _tokenize(raw: str, limits: ParseLimits) -> list[str]:
             if not item:
                 continue
         elif item.isalpha() and len(item) > 1:
-            item = {"sin": "SIN", "cos": "COS", "sqrt": "SQRT", "pi": "PI"}.get(item, "BAD")
+            item = {"sin": "SIN", "cos": "COS", "sqrt": "SQRT", "pi": "PI"}.get(
+                item, "BAD"
+            )
             if item == "BAD":
                 raise ParseError("multi_letter_identifier")
         if item[0].isdigit() and len(item.replace(".", "")) > limits.max_digits:
@@ -137,13 +159,26 @@ class _Parser:
             operator = self.take()
             right = self.sum()
             self.bump()
-            relation_type = {"=": sp.Eq, "==": sp.Eq, "!=": sp.Ne, "<": sp.Lt,
-                             "<=": sp.Le, ">": sp.Gt, ">=": sp.Ge}[operator]
+            relation_type = {
+                "=": sp.Eq,
+                "==": sp.Eq,
+                "!=": sp.Ne,
+                "<": sp.Lt,
+                "<=": sp.Le,
+                ">": sp.Gt,
+                ">=": sp.Ge,
+            }[operator]
             relations.append(relation_type(left, right, evaluate=False))
             left = right
         if self.peek():
             raise ParseError(f"trailing_token:{self.peek()}")
-        return tuple(relations) if len(relations) > 1 else relations[0] if relations else left
+        return (
+            tuple(relations)
+            if len(relations) > 1
+            else relations[0]
+            if relations
+            else left
+        )
 
     def sum(self) -> sp.Expr:
         left = self.product()
@@ -151,8 +186,11 @@ class _Parser:
             operator = self.take()
             right = self.product()
             self.bump()
-            left = sp.Add(left, right if operator == "+" else sp.Mul(-1, right, evaluate=False),
-                          evaluate=False)
+            left = sp.Add(
+                left,
+                right if operator == "+" else sp.Mul(-1, right, evaluate=False),
+                evaluate=False,
+            )
         return left
 
     def product(self) -> sp.Expr:
@@ -161,21 +199,28 @@ class _Parser:
             operator = self.peek()
             if operator in {"*", "/"}:
                 self.take()
-            elif self._starts_atom(operator) and not (operator == "|" and self.in_absolute):
+            elif self._starts_atom(operator) and not (
+                operator == "|" and self.in_absolute
+            ):
                 operator = "*"
             else:
                 break
             right = self.unary()
             self.bump()
-            left = (sp.Mul(left, right, evaluate=False) if operator == "*" else
-                    sp.Mul(left, sp.Pow(right, -1, evaluate=False), evaluate=False))
+            left = (
+                sp.Mul(left, right, evaluate=False)
+                if operator == "*"
+                else sp.Mul(left, sp.Pow(right, -1, evaluate=False), evaluate=False)
+            )
         return left
 
     @staticmethod
     def _starts_atom(token: str) -> bool:
-        return bool(token) and (token[0].isdigit() or token in {"(", "{", "[", "|", "FRAC",
-                                                          "SIN", "COS", "SQRT", "PI"}
-                                    or (len(token) == 1 and token.isalpha()))
+        return bool(token) and (
+            token[0].isdigit()
+            or token in {"(", "{", "[", "|", "FRAC", "SIN", "COS", "SQRT", "PI"}
+            or (len(token) == 1 and token.isalpha())
+        )
 
     def unary(self) -> sp.Expr:
         if self.peek() == "+":
@@ -248,7 +293,9 @@ class _Parser:
                 raise ParseError("fraction_requires_braces")
             denominator = self._group()
             self.bump()
-            return sp.Mul(numerator, sp.Pow(denominator, -1, evaluate=False), evaluate=False)
+            return sp.Mul(
+                numerator, sp.Pow(denominator, -1, evaluate=False), evaluate=False
+            )
         if item in {"SIN", "COS", "SQRT"}:
             self.take()
             exponent = None
@@ -258,8 +305,16 @@ class _Parser:
             argument = self.nested(self.atom)
             self.bump()
             function = {"SIN": sp.sin, "COS": sp.cos, "SQRT": sp.sqrt}[item]
-            value = function(argument, evaluate=False) if item != "SQRT" else sp.Pow(argument, sp.Rational(1, 2), evaluate=False)
-            return sp.Pow(value, exponent, evaluate=False) if exponent is not None else value
+            value = (
+                function(argument, evaluate=False)
+                if item != "SQRT"
+                else sp.Pow(argument, sp.Rational(1, 2), evaluate=False)
+            )
+            return (
+                sp.Pow(value, exponent, evaluate=False)
+                if exponent is not None
+                else value
+            )
         if item == "PI":
             self.take()
             return sp.pi
@@ -278,7 +333,13 @@ def parse_formula(raw: str, limits: ParseLimits = ParseLimits()) -> ParsedFormul
         tokens = _tokenize(raw, limits)
         value = _Parser(tokens, limits).parse()
         return ParsedFormula(raw, "parsed", value)
-    except (ParseError, TypeError, ValueError, RecursionError, NotImplementedError) as error:
+    except (
+        ParseError,
+        TypeError,
+        ValueError,
+        RecursionError,
+        NotImplementedError,
+    ) as error:
         return ParsedFormula(raw, "unsupported", None, str(error)[:160])
 
 
@@ -291,14 +352,22 @@ def _complexity(value: object) -> int:
 def parse_problem(text: str, limits: ParseLimits = ParseLimits()) -> ParsedProblem:
     found = formulas(text)
     if not found:
-        return ParsedProblem(text, "unsupported", None, "", (), (), "no_math_delimiters")
+        return ParsedProblem(
+            text, "unsupported", None, "", (), (), "no_math_delimiters"
+        )
     if len(found) > limits.max_formulas:
-        return ParsedProblem(text, "unsupported", None, "", (), (), "formula_count_limit")
+        return ParsedProblem(
+            text, "unsupported", None, "", (), (), "formula_count_limit"
+        )
     parsed = tuple(parse_formula(item["latex"], limits) for item in found)
     successful = [item for item in parsed if item.status == "parsed"]
     if not successful:
-        return ParsedProblem(text, "unsupported", None, "", (), parsed, "no_supported_formula")
-    constraints = tuple(item.value for item in successful if isinstance(item.value, sp.Ne))
+        return ParsedProblem(
+            text, "unsupported", None, "", (), parsed, "no_supported_formula"
+        )
+    constraints = tuple(
+        item.value for item in successful if isinstance(item.value, sp.Ne)
+    )
     candidates = [item for item in successful if not isinstance(item.value, sp.Ne)]
     if not candidates:
         candidates = successful
@@ -308,7 +377,13 @@ def parse_problem(text: str, limits: ParseLimits = ParseLimits()) -> ParsedProbl
         main = tuple(item.value for item in equations[:2])
         main_raw = " ; ".join(item.raw for item in equations[:2])
     else:
-        chosen = max(candidates, key=lambda item: (
-            isinstance(item.value, (Relational, tuple)), _complexity(item.value), len(item.raw)))
+        chosen = max(
+            candidates,
+            key=lambda item: (
+                isinstance(item.value, (Relational, tuple)),
+                _complexity(item.value),
+                len(item.raw),
+            ),
+        )
         main, main_raw = chosen.value, chosen.raw
     return ParsedProblem(text, "parsed", main, main_raw, constraints, parsed)

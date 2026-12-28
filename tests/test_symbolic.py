@@ -15,14 +15,26 @@ from src.retrieval.base import Document
 from src.retrieval.symbolic import AstSimilarityRetriever, SymbolicRetriever
 
 
-@pytest.mark.parametrize("expression", ["1/2+x^2", r"\frac{x+1}{x-2}", r"x\le 3", r"|x-5|\le 2", r"\sin^2 x+\cos^2 x"])
+@pytest.mark.parametrize(
+    "expression",
+    ["1/2+x^2", r"\frac{x+1}{x-2}", r"x\le 3", r"|x-5|\le 2", r"\sin^2 x+\cos^2 x"],
+)
 def test_supported_formula(expression):
     result = parse_formula(expression)
     assert result.status == "parsed", result.reason
     assert result.raw == expression
 
 
-@pytest.mark.parametrize("expression", ["__import__('os')", r"\input{file}", "x^999", "9" * 100, "(" * 30 + "x" + ")" * 30])
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "__import__('os')",
+        r"\input{file}",
+        "x^999",
+        "9" * 100,
+        "(" * 30 + "x" + ")" * 30,
+    ],
+)
 def test_unsupported_is_safe(expression):
     assert parse_formula(expression).status == "unsupported"
 
@@ -35,7 +47,9 @@ def test_resource_limits():
 
 @pytest.mark.parametrize("kind,left,right,expected,reason", ROBUSTNESS_CASES)
 def test_controlled_transformation(kind, left, right, expected, reason):
-    assert check_equivalence(parse_problem(left), parse_problem(right)).verdict == expected, kind
+    assert (
+        check_equivalence(parse_problem(left), parse_problem(right)).verdict == expected
+    ), kind
 
 
 def test_domain_cannot_be_cancelled_away():
@@ -47,7 +61,9 @@ def test_domain_cannot_be_cancelled_away():
 
 
 def test_unknown_is_not_negative():
-    result = check_equivalence(parse_problem(r"$\sum_{i=1}^{n}i$"), parse_problem("$n(n+1)/2$"))
+    result = check_equivalence(
+        parse_problem(r"$\sum_{i=1}^{n}i$"), parse_problem("$n(n+1)/2$")
+    )
     assert result.verdict == Verdict.UNKNOWN
 
 
@@ -76,9 +92,11 @@ def test_ast_preserves_relations_and_constants():
 
 
 def test_symbolic_search_and_roundtrip(tmp_path: Path):
-    docs = [Document("positive", "$z^2+7z+12$"),
-            Document("hard", "$(x+3)(x+5)$"),
-            Document("random", "$x=100$")]
+    docs = [
+        Document("positive", "$z^2+7z+12$"),
+        Document("hard", "$(x+3)(x+5)$"),
+        Document("random", "$x=100$"),
+    ]
     model = SymbolicRetriever(candidate_limit=2).fit(docs)
     hits = model.search("$(x+3)(x+4)$", 3)
     assert len(hits) == 3 and hits[0].doc_id == "positive"
@@ -90,5 +108,9 @@ def test_symbolic_search_and_roundtrip(tmp_path: Path):
 
 
 def test_normalized_names_keep_variable_relationships():
-    assert canonical_signature(parse_problem("$x+x$")) == canonical_signature(parse_problem("$z+z$"))
-    assert canonical_signature(parse_problem("$x+x$")) != canonical_signature(parse_problem("$x+y$"))
+    assert canonical_signature(parse_problem("$x+x$")) == canonical_signature(
+        parse_problem("$z+z$")
+    )
+    assert canonical_signature(parse_problem("$x+x$")) != canonical_signature(
+        parse_problem("$x+y$")
+    )

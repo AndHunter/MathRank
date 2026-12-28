@@ -1,15 +1,15 @@
 import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
 import pytest
 import torch
 
+from src.evaluation.benchmark import load_verified_dev
 from src.models.encoder import EncoderSpec, FrozenEncoder, normalize_math_text
+from src.preprocessing.dense_dev import build_dense_dev
 from src.retrieval.base import Document
 from src.retrieval.dense import DenseRetriever, corpus_sha256
 from src.retrieval.vector_index import VectorIndex, l2_normalize
-from src.evaluation.benchmark import load_verified_dev
-from src.preprocessing.dense_dev import build_dense_dev
-import pyarrow as pa
-import pyarrow.parquet as pq
 
 
 def test_full_top_k_handles_zeros_negatives_and_ties(tmp_path):
@@ -23,7 +23,9 @@ def test_full_top_k_handles_zeros_negatives_and_ties(tmp_path):
     assert [hit.doc_id for hit in numpy_index.search(query, 2)] == expected[:2]
     path = tmp_path / "vectors.npz"
     numpy_index.save(path)
-    assert VectorIndex.load(path, "numpy").search(query, 4) == numpy_index.search(query, 4)
+    assert VectorIndex.load(path, "numpy").search(query, 4) == numpy_index.search(
+        query, 4
+    )
 
 
 def test_faiss_matches_numpy_exact_search():
@@ -35,18 +37,30 @@ def test_faiss_matches_numpy_exact_search():
     faiss_index = VectorIndex("faiss").fit(ids, vectors)
     numpy_index = VectorIndex("numpy").fit(ids, vectors)
     assert [hit.doc_id for hit in faiss_index.search(query, 100)] == [
-        hit.doc_id for hit in numpy_index.search(query, 100)]
-    assert np.max(np.abs(faiss_index.scores_numpy(query) -
-                         numpy_index.scores_numpy(query))) < 1e-6
+        hit.doc_id for hit in numpy_index.search(query, 100)
+    ]
+    assert (
+        np.max(
+            np.abs(faiss_index.scores_numpy(query) - numpy_index.scores_numpy(query))
+        )
+        < 1e-6
+    )
     tied = np.array([[1, 0], [1, 0], [0, 1], [-1, 0]], dtype=np.float32)
     tied_ids = ["z", "a", "b", "m"]
-    assert [hit.doc_id for hit in VectorIndex("faiss").fit(tied_ids, tied).search(
-        np.array([1, 0]), 100)] == ["a", "z", "b", "m"]
+    assert [
+        hit.doc_id
+        for hit in VectorIndex("faiss")
+        .fit(tied_ids, tied)
+        .search(np.array([1, 0]), 100)
+    ] == ["a", "z", "b", "m"]
     batch = np.stack([query, -query, query])
-    assert [[hit.doc_id for hit in row] for row in faiss_index.search_many(batch, 20, 2)] == [
-        [hit.doc_id for hit in numpy_index.search(row, 20)] for row in batch]
+    assert [
+        [hit.doc_id for hit in row] for row in faiss_index.search_many(batch, 20, 2)
+    ] == [[hit.doc_id for hit in numpy_index.search(row, 20)] for row in batch]
     tied_index = VectorIndex("faiss").fit(tied_ids, tied)
-    assert [hit.doc_id for hit in tied_index.search_many(np.array([[1, 0]]), 1)[0]] == ["a"]
+    assert [hit.doc_id for hit in tied_index.search_many(np.array([[1, 0]]), 1)[0]] == [
+        "a"
+    ]
 
 
 def test_invalid_vectors_rejected():
@@ -57,23 +71,37 @@ def test_invalid_vectors_rejected():
 
 
 def test_encoder_pooling_and_math_notation_without_weights(tmp_path):
-    base = dict(model_id="intfloat/multilingual-e5-small", revision="a" * 40,
-                max_length=512, batch_size=2, device="cpu")
+    base = dict(
+        model_id="intfloat/multilingual-e5-small",
+        revision="a" * 40,
+        max_length=512,
+        batch_size=2,
+        device="cpu",
+    )
     e5 = FrozenEncoder(EncoderSpec(family="e5", **base), tmp_path)
-    hidden = torch.tensor([[[1., 0.], [3., 0.], [99., 0.]]])
+    hidden = torch.tensor([[[1.0, 0.0], [3.0, 0.0], [99.0, 0.0]]])
     mask = torch.tensor([[1, 1, 0]])
-    assert torch.allclose(e5._pool(hidden, mask), torch.tensor([[2., 0.]]))
+    assert torch.allclose(e5._pool(hidden, mask), torch.tensor([[2.0, 0.0]]))
     bge = FrozenEncoder(EncoderSpec(family="bge_m3", **base), tmp_path)
     assert torch.equal(bge._pool(hidden, mask), hidden[:, 0])
-    qwen = FrozenEncoder(EncoderSpec(family="qwen3", query_instruction="Find matching tasks.", **base), tmp_path)
-    assert qwen._format("x+1=2", "query").startswith("Instruct: Find matching tasks.\nQuery:")
+    qwen = FrozenEncoder(
+        EncoderSpec(family="qwen3", query_instruction="Find matching tasks.", **base),
+        tmp_path,
+    )
+    assert qwen._format("x+1=2", "query").startswith(
+        "Instruct: Find matching tasks.\nQuery:"
+    )
     assert normalize_math_text(r"Solve $x\leq 2$, $y\ne 0$") == "Solve $x<= 2$, $y!= 0$"
     assert normalize_math_text(r"$x\leq 2$") != normalize_math_text(r"$x\geq 2$")
 
 
 def test_embedding_cache_key_depends_on_revision_and_corpus(tmp_path):
-    one = EncoderSpec("intfloat/multilingual-e5-small", "a" * 40, "e5", 512, 2, device="cpu")
-    two = EncoderSpec("intfloat/multilingual-e5-small", "b" * 40, "e5", 512, 2, device="cpu")
+    one = EncoderSpec(
+        "intfloat/multilingual-e5-small", "a" * 40, "e5", 512, 2, device="cpu"
+    )
+    two = EncoderSpec(
+        "intfloat/multilingual-e5-small", "b" * 40, "e5", 512, 2, device="cpu"
+    )
     documents = [Document("d1", "Solve $x=1$.")]
     other = [Document("d1", "Solve $x=2$.")]
     assert corpus_sha256(documents) != corpus_sha256(other)
@@ -85,9 +113,19 @@ def test_embedding_cache_key_depends_on_revision_and_corpus(tmp_path):
 
 def test_supplemental_qrels_and_unjudged_corpus_are_separate(tmp_path):
     source = tmp_path / "independent_dev.parquet"
-    pq.write_table(pa.Table.from_pylist([
-        {"id": f"source{i}", "clean_text": f"Independent problem {i}",
-         "group_id": f"group{i}"} for i in range(4)]), source)
+    pq.write_table(
+        pa.Table.from_pylist(
+            [
+                {
+                    "id": f"source{i}",
+                    "clean_text": f"Independent problem {i}",
+                    "group_id": f"group{i}",
+                }
+                for i in range(4)
+            ]
+        ),
+        source,
+    )
     manifest = build_dense_dev(tmp_path, source, per_kind=2, distractors=4)
     documents, queries, qrels = load_verified_dev(tmp_path)
     expanded = pq.read_table(tmp_path / "expanded_corpus_unjudged.parquet").to_pylist()

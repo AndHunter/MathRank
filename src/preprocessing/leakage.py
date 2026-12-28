@@ -4,22 +4,30 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+
 from rapidfuzz import fuzz
 
 from .text import WORD_RE, formula_signature
 
 
 def tokens(text: str) -> frozenset[str]:
-    return frozenset(word for word in WORD_RE.findall(text.casefold()) if len(word) >= 3)
+    return frozenset(
+        word for word in WORD_RE.findall(text.casefold()) if len(word) >= 3
+    )
 
 
 def formula_keys(row: dict) -> set[str]:
-    return {key for expression in row.get("formulas", [])
-            if len(key := formula_signature(expression)) >= 20}
+    return {
+        key
+        for expression in row.get("formulas", [])
+        if len(key := formula_signature(expression)) >= 20
+    }
 
 
 class CandidateIndex:
-    def __init__(self, rows: list[dict], max_token_df: int = 100, max_formula_df: int = 4):
+    def __init__(
+        self, rows: list[dict], max_token_df: int = 100, max_formula_df: int = 4
+    ):
         self.rows = rows
         self.token_sets = [tokens(row["match_text"]) for row in rows]
         self.raw = defaultdict(list)
@@ -41,9 +49,15 @@ class CandidateIndex:
                 if self.formula_df[key] <= max_formula_df:
                     self.formula_postings[key].append(i)
 
-    def find_all(self, row: dict, *, max_rare_tokens: int = 12,
-                 fuzzy_threshold: float = 0.86, jaccard_threshold: float = 0.78,
-                 same_index: int | None = None) -> list[tuple[str, int, float]]:
+    def find_all(
+        self,
+        row: dict,
+        *,
+        max_rare_tokens: int = 12,
+        fuzzy_threshold: float = 0.86,
+        jaccard_threshold: float = 0.78,
+        same_index: int | None = None,
+    ) -> list[tuple[str, int, float]]:
         """Return all indexed matches, needed to close within-source groups."""
         result: dict[tuple[str, int], float] = {}
 
@@ -64,15 +78,17 @@ class CandidateIndex:
             for i in self.formula_postings.get(key, []):
                 add("rare_formula", i)
         bag = tokens(row["match_text"])
-        rare = sorted((self.token_df[word], word) for word in bag
-                      if word in self.token_postings)[:max_rare_tokens]
+        rare = sorted(
+            (self.token_df[word], word) for word in bag if word in self.token_postings
+        )[:max_rare_tokens]
         candidates = Counter(i for _, word in rare for i in self.token_postings[word])
         for i, count in candidates.items():
             if count < 2 or (same_index is not None and i <= same_index):
                 continue
             other = self.rows[i]["match_text"]
             length_ratio = min(len(other), len(row["match_text"])) / max(
-                len(other), len(row["match_text"]), 1)
+                len(other), len(row["match_text"]), 1
+            )
             if length_ratio < 0.65:
                 continue
             intersection = len(bag & self.token_sets[i])
@@ -86,8 +102,11 @@ class CandidateIndex:
         """Return the best representative for each reason in cross-dataset audit."""
         best: dict[str, tuple[int, float]] = {}
         for reason, i, score in self.find_all(row, **kwargs):
-            if (reason not in best or score > best[reason][1]
-                    or (score == best[reason][1] and i < best[reason][0])):
+            if (
+                reason not in best
+                or score > best[reason][1]
+                or (score == best[reason][1] and i < best[reason][0])
+            ):
                 best[reason] = (i, score)
         return best
 

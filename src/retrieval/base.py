@@ -37,7 +37,9 @@ def rank_scores(scores: np.ndarray, ids: list[str], top_k: int) -> list[SearchHi
     cutoff = float(np.partition(scores, len(scores) - k)[len(scores) - k])
     candidates = np.flatnonzero(scores >= cutoff)
     ordered = sorted(candidates, key=lambda i: (-float(scores[i]), ids[i]))[:k]
-    return [SearchHit(ids[i], rank, float(scores[i])) for rank, i in enumerate(ordered, 1)]
+    return [
+        SearchHit(ids[i], rank, float(scores[i])) for rank, i in enumerate(ordered, 1)
+    ]
 
 
 class BaseRetriever(ABC):

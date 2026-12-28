@@ -11,8 +11,10 @@ from src.training.losses import local_info_nce
 
 def test_info_nce_prefers_verified_positive_and_has_gradients():
     query = torch.tensor([[1.0, 0.0], [0.0, 1.0]], requires_grad=True)
-    good = torch.tensor([[[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]],
-                         [[0.0, 1.0], [1.0, 0.0], [0.0, -1.0]]], requires_grad=True)
+    good = torch.tensor(
+        [[[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]], [[0.0, 1.0], [1.0, 0.0], [0.0, -1.0]]],
+        requires_grad=True,
+    )
     bad = good.detach().clone()
     bad[:, [0, 1]] = bad[:, [1, 0]]
     good_loss, cosine = local_info_nce(query, good, 0.05)
@@ -26,11 +28,13 @@ def test_info_nce_prefers_verified_positive_and_has_gradients():
 
 def test_no_unverified_in_batch_negatives():
     query = torch.tensor([[1.0, 0.2], [0.2, 1.0]], requires_grad=True)
-    docs = torch.tensor([[[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]],
-                         [[0.0, 1.0], [1.0, 0.0], [0.0, -1.0]]])
+    docs = torch.tensor(
+        [[[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]], [[0.0, 1.0], [1.0, 0.0], [0.0, -1.0]]]
+    )
     first, _ = local_info_nce(query, docs)
     first_grad = torch.autograd.grad(first, query, retain_graph=True)[0][0]
-    changed = docs.clone(); changed[1] = torch.flip(changed[1], dims=[0])
+    changed = docs.clone()
+    changed[1] = torch.flip(changed[1], dims=[0])
     second, _ = local_info_nce(query, changed)
     second_grad = torch.autograd.grad(second, query)[0][0]
     assert torch.allclose(first_grad, second_grad, atol=1e-7)
@@ -62,4 +66,5 @@ def test_equal_split_and_verified_anchors():
         other_train, other_validation = internal_split(experiments[name], 20261225, 13)
         assert other_train == train and other_validation == validation
         assert {x.group_id: (x.anchor, x.positive) for x in experiments[name]} == {
-            x.group_id: (x.anchor, x.positive) for x in a}
+            x.group_id: (x.anchor, x.positive) for x in a
+        }

@@ -59,7 +59,9 @@ display(Image(filename=str(root / 'reports/figures/final_quality_heatmap.png')))
         md("""## Дополнительный протокол трёх эквивалентов
 
 Any-equivalent Hit@K равен единице, если найден хотя бы один из трёх известных документов. Any-equivalent Recall@K делит число найденных документов на три. Эти показатели не подменяют официальные R@K по одному qrel каждого уровня."""),
-        code("""display(results.loc[results.tier.eq('hard'), ['system','any_equivalent_hit@10','any_equivalent_recall@10','oracle_recall_candidates']].style.format(precision=4))"""),
+        code(
+            """display(results.loc[results.tier.eq('hard'), ['system','any_equivalent_hit@10','any_equivalent_recall@10','oracle_recall_candidates']].style.format(precision=4))"""
+        ),
         md("""## Парные различия и абляции
 
 95% интервалы получены 10 000 парных bootstrap повторов по одним и тем же 15 000 query ID. Сравнение easy, medium и hard не предполагает независимости уровней. Bootstrap по запросам не оценивает разброс fine-tuning между seed: Stage 7 обучался с одним seed."""),
@@ -76,7 +78,7 @@ display(dense_diagnostics[['model_id','encode_p50_ms','search_p50_ms','batch_thr
         md("""## Ошибки: длина и покрытие парсера
 
 Покрытие относится к синтаксическому разбору выделенных формул в **запросе**. Оно не подтверждает понимание полной задачи или ограничений из прозы. Категории конструкций ниже являются пересекающимися лексическими прокси, а не экспертной математической классификацией."""),
-code("""for filename in ('final_by_length.png', 'final_by_parser_status.png', 'final_by_construction.png'):
+        code("""for filename in ('final_by_length.png', 'final_by_parser_status.png', 'final_by_construction.png'):
     display(Image(filename=str(root / 'reports/figures' / filename)))
 display(groups.loc[groups.dimension.eq('construction_proxy')].sort_values(['group','system']).style.format({'recall@10':'{:.4f}','mrr@10':'{:.4f}'}))"""),
         md("""## Реальные примеры дополнения и ухудшения
@@ -94,17 +96,30 @@ display(examples[cols].style.set_properties(**{'max-width':'420px','white-space'
 assert len(examples) <= 14
 display(Markdown((root / 'reports/hypotheses_summary.md').read_text(encoding='utf-8')))"""),
     ]
-    notebook = nbformat.v4.new_notebook(cells=cells,
-        metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}})
-    client = NotebookClient(notebook, timeout=600, kernel_name="python3",
-                            resources={"metadata": {"path": str(ROOT)}})
+    notebook = nbformat.v4.new_notebook(
+        cells=cells,
+        metadata={
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            }
+        },
+    )
+    client = NotebookClient(
+        notebook,
+        timeout=600,
+        kernel_name="python3",
+        resources={"metadata": {"path": str(ROOT)}},
+    )
     notebook = client.execute()
     nbformat.write(notebook, OUTPUT)
     manifest_path = ROOT / "reports/final_reporting_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["notebook_sha256"] = hashlib.sha256(OUTPUT.read_bytes()).hexdigest()
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False),
-                             encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print(OUTPUT)
 
 

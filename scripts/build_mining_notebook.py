@@ -1,6 +1,7 @@
 """Build the sequential Stage 6 dataset inspection notebook."""
 
 from pathlib import Path
+
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,7 +96,16 @@ md("""## Вывод
 
 Набор A/B/C готов к пилотному сравнению режимов обучения E5 на контролируемых двухпеременных алгебраических задачах. Он не даёт оснований утверждать улучшение на реальных олимпиадных задачах: нужна ручная проверка отобранных пар и больше независимых математических типов. На этом этапе модель не обучается.""")
 
-notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}})
+notebook = nbf.v4.new_notebook(
+    cells=cells,
+    metadata={
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3",
+        }
+    },
+)
 path = ROOT / "notebooks/05_hard_negative_mining.ipynb"
-nbf.write(notebook,path)
+nbf.write(notebook, path)
 print(path)

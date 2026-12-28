@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
+import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-import math
 from typing import Sequence
 
 import numpy as np
 
-from src.features.math_ast import AstFeatures, extract_ast
 from src.features.equivalence import canonical_signature
+from src.features.math_ast import AstFeatures, extract_ast
 from src.features.symbolic import ast_score, pair_features, symbolic_score
 from src.preprocessing.math_parser import ParsedProblem, parse_problem
+
 from .base import BaseRetriever, Document, SearchHit, rank_scores
 
 
@@ -43,8 +44,11 @@ class _StructureRetriever(BaseRetriever):
             problem = parse_problem(doc.text)
             ast = extract_ast(problem)
             signature = canonical_signature(problem) if self.symbolic else None
-            self.items.append(_Indexed(problem, ast, signature)
-                              if ast.status == "parsed" or signature else None)
+            self.items.append(
+                _Indexed(problem, ast, signature)
+                if ast.status == "parsed" or signature
+                else None
+            )
             for token in set(ast.subtrees) | set(ast.paths):
                 posting[token].append(i)
             if signature:
@@ -73,9 +77,19 @@ class _StructureRetriever(BaseRetriever):
             item = self.items[i]
             if item is None:
                 continue
-            features = pair_features(problem, item.problem, ast, item.ast, signature, item.signature,
-                                     compute_equivalence=self.symbolic, signatures_precomputed=True)
-            scores[i] = symbolic_score(features) if self.symbolic else ast_score(features)
+            features = pair_features(
+                problem,
+                item.problem,
+                ast,
+                item.ast,
+                signature,
+                item.signature,
+                compute_equivalence=self.symbolic,
+                signatures_precomputed=True,
+            )
+            scores[i] = (
+                symbolic_score(features) if self.symbolic else ast_score(features)
+            )
         return rank_scores(scores, self.ids, top_k)
 
 

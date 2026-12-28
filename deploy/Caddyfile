@@ -1,0 +1,4 @@
+{$MATHRANK_PUBLIC_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy mathrank:8000
+}

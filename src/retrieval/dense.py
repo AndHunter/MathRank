@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict
 import hashlib
 import json
-from pathlib import Path
 import time
+from dataclasses import asdict
+from pathlib import Path
 from typing import Sequence
 
 import numpy as np
 
 from src.models.encoder import EncoderSpec, FrozenEncoder, normalize_math_text
+
 from .base import BaseRetriever, Document, SearchHit
 from .vector_index import VectorIndex
 
@@ -19,16 +20,24 @@ from .vector_index import VectorIndex
 def corpus_sha256(corpus: Sequence[Document]) -> str:
     digest = hashlib.sha256()
     for row in corpus:
-        digest.update(json.dumps([row.doc_id, row.text], ensure_ascii=False,
-                                 separators=(",", ":")).encode("utf-8"))
+        digest.update(
+            json.dumps(
+                [row.doc_id, row.text], ensure_ascii=False, separators=(",", ":")
+            ).encode("utf-8")
+        )
         digest.update(b"\n")
     return digest.hexdigest()
 
 
 class DenseRetriever(BaseRetriever):
-    def __init__(self, spec: EncoderSpec, model_cache: str | Path,
-                 embedding_cache: str | Path, backend: str = "auto",
-                 normalize_math: bool = False):
+    def __init__(
+        self,
+        spec: EncoderSpec,
+        model_cache: str | Path,
+        embedding_cache: str | Path,
+        backend: str = "auto",
+        normalize_math: bool = False,
+    ):
         self.spec = spec
         self.model_cache = Path(model_cache)
         self.embedding_cache = Path(embedding_cache)
@@ -51,12 +60,18 @@ class DenseRetriever(BaseRetriever):
         return normalize_math_text(text) if self.normalize_math else text
 
     def _cache_key(self) -> str:
-        parameters = {"spec": asdict(self.spec), "corpus_sha256": self.corpus_hash,
-                      "normalize_math": self.normalize_math,
-                      "device": self._encoder().device, "dtype": str(self._encoder().dtype),
-                      "attention_impl": self._encoder().attention_impl,
-                      "format_version": 3}
-        return hashlib.sha256(json.dumps(parameters, sort_keys=True).encode()).hexdigest()
+        parameters = {
+            "spec": asdict(self.spec),
+            "corpus_sha256": self.corpus_hash,
+            "normalize_math": self.normalize_math,
+            "device": self._encoder().device,
+            "dtype": str(self._encoder().dtype),
+            "attention_impl": self._encoder().attention_impl,
+            "format_version": 3,
+        }
+        return hashlib.sha256(
+            json.dumps(parameters, sort_keys=True).encode()
+        ).hexdigest()
 
     def fit(self, corpus: Sequence[Document]) -> "DenseRetriever":
         if not corpus:
@@ -79,8 +94,9 @@ class DenseRetriever(BaseRetriever):
             self.document_encode_seconds = 0.0
         else:
             start = time.perf_counter()
-            vectors = self._encoder().encode([self._prepare(row.text) for row in corpus],
-                                             role="document")
+            vectors = self._encoder().encode(
+                [self._prepare(row.text) for row in corpus], role="document"
+            )
             self.document_encode_seconds = time.perf_counter() - start
             with cache_path.open("wb") as stream:
                 np.savez_compressed(stream, ids=np.asarray(ids), vectors=vectors)
@@ -89,8 +105,9 @@ class DenseRetriever(BaseRetriever):
         self.index_build_seconds = time.perf_counter() - start
         return self
 
-    def search_with_timing(self, query: str, top_k: int = 10
-                           ) -> tuple[list[SearchHit], float, float, np.ndarray]:
+    def search_with_timing(
+        self, query: str, top_k: int = 10
+    ) -> tuple[list[SearchHit], float, float, np.ndarray]:
         if self.index is None:
             raise RuntimeError("Call fit before search")
         start = time.perf_counter_ns()
@@ -109,13 +126,21 @@ class DenseRetriever(BaseRetriever):
             raise RuntimeError("Call fit before save")
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        metadata = {"spec": asdict(self.spec), "model_cache": str(self.model_cache),
-                    "embedding_cache": str(self.embedding_cache), "backend": self.backend,
-                    "normalize_math": self.normalize_math, "corpus_hash": self.corpus_hash}
+        metadata = {
+            "spec": asdict(self.spec),
+            "model_cache": str(self.model_cache),
+            "embedding_cache": str(self.embedding_cache),
+            "backend": self.backend,
+            "normalize_math": self.normalize_math,
+            "corpus_hash": self.corpus_hash,
+        }
         with path.open("wb") as stream:
-            np.savez_compressed(stream, ids=np.asarray(self.index.ids),
-                                vectors=self.index.vectors,
-                                metadata=np.asarray(json.dumps(metadata, sort_keys=True)))
+            np.savez_compressed(
+                stream,
+                ids=np.asarray(self.index.ids),
+                vectors=self.index.vectors,
+                metadata=np.asarray(json.dumps(metadata, sort_keys=True)),
+            )
 
     @classmethod
     def load(cls, path: str | Path) -> "DenseRetriever":
@@ -123,9 +148,15 @@ class DenseRetriever(BaseRetriever):
             metadata = json.loads(str(data["metadata"]))
             ids = data["ids"].tolist()
             vectors = data["vectors"]
-        result = cls(EncoderSpec(**metadata["spec"]), metadata["model_cache"],
-                     metadata["embedding_cache"], metadata["backend"],
-                     metadata["normalize_math"])
+        result = cls(
+            EncoderSpec(**metadata["spec"]),
+            metadata["model_cache"],
+            metadata["embedding_cache"],
+            metadata["backend"],
+            metadata["normalize_math"],
+        )
         result.corpus_hash = metadata["corpus_hash"]
-        result.index = VectorIndex(result.backend).fit(ids, vectors, already_normalized=True)
+        result.index = VectorIndex(result.backend).fit(
+            ids, vectors, already_normalized=True
+        )
         return result

@@ -6,10 +6,11 @@ from dataclasses import dataclass
 from enum import Enum
 
 import sympy as sp
-from sympy.polys.polyerrors import NotInvertible
 from sympy.core.relational import Relational
+from sympy.polys.polyerrors import NotInvertible
 
 from src.preprocessing.math_parser import ParsedProblem
+
 from .math_ast import normalized
 
 
@@ -70,7 +71,11 @@ def _safe_polynomial(expression, symbols):
         return False
     try:
         polynomial = sp.Poly(expression, *symbols) if symbols else None
-        return polynomial is not None and polynomial.total_degree() <= 2 and len(polynomial.terms()) <= 12
+        return (
+            polynomial is not None
+            and polynomial.total_degree() <= 2
+            and len(polynomial.terms()) <= 12
+        )
     except (sp.PolynomialError, ValueError, TypeError):
         return False
 
@@ -99,20 +104,33 @@ def canonical_signature(problem: ParsedProblem) -> str | None:
     main, constraints = normalized(problem)
     values = tuple(_parts((main,) + constraints))
     symbols = sorted(set().union(*(x.free_symbols for x in values)), key=str)
-    if len(symbols) > 2 or sum(1 for x in values for _ in sp.preorder_traversal(x)) > 180:
+    if (
+        len(symbols) > 2
+        or sum(1 for x in values for _ in sp.preorder_traversal(x)) > 180
+    ):
         return None
     try:
         if isinstance(main, tuple) and all(isinstance(x, sp.Equality) for x in main):
             if len(main) != 2 or len(symbols) != 2:
                 return None
             equations = [x.lhs - x.rhs for x in main]
-            if not all(_safe_polynomial(x, symbols) and sp.Poly(x, *symbols).total_degree() <= 1 for x in equations):
+            if not all(
+                _safe_polynomial(x, symbols)
+                and sp.Poly(x, *symbols).total_degree() <= 1
+                for x in equations
+            ):
                 return None
-            domain = _excluded(main, constraints, symbols[0]) if constraints else sp.EmptySet
+            domain = (
+                _excluded(main, constraints, symbols[0]) if constraints else sp.EmptySet
+            )
             if domain is None or domain != sp.EmptySet:
                 return None
             solution = sp.linsolve(equations, symbols)
-            return "system:" + sp.srepr(solution) if isinstance(solution, sp.FiniteSet) else None
+            return (
+                "system:" + sp.srepr(solution)
+                if isinstance(solution, sp.FiniteSet)
+                else None
+            )
         if isinstance(main, tuple) and len(symbols) != 1:
             return None
         if not symbols:
@@ -122,13 +140,23 @@ def canonical_signature(problem: ParsedProblem) -> str | None:
                 if sp.count_ops(main) > 24:
                     return None
                 main = sp.trigsimp(main)
-            return "expression:" + sp.srepr(sp.cancel(main)) + ":domain:" + sp.srepr(sp.S.Reals)
+            return (
+                "expression:"
+                + sp.srepr(sp.cancel(main))
+                + ":domain:"
+                + sp.srepr(sp.S.Reals)
+            )
         if len(symbols) != 1:
             if isinstance(main, Relational) or constraints:
                 return None
             if not _safe_polynomial(main, symbols):
                 return None
-            return "expression:" + sp.srepr(sp.expand(main)) + ":domain:" + sp.srepr(sp.S.Reals)
+            return (
+                "expression:"
+                + sp.srepr(sp.expand(main))
+                + ":domain:"
+                + sp.srepr(sp.S.Reals)
+            )
         symbol = symbols[0]
         excluded = _excluded(main, constraints, symbol)
         if excluded is None:
@@ -146,8 +174,15 @@ def canonical_signature(problem: ParsedProblem) -> str | None:
             return "solution:" + sp.srepr(solution.intersect(domain))
         if isinstance(main, Relational):
             solution = _relation_solution(main, symbol)
-            return "solution:" + sp.srepr(solution.intersect(domain)) if solution is not None else None
-        if main.has(sp.Abs) or any(isinstance(node, sp.Pow) and node.exp.is_Rational and node.exp.q != 1 for node in sp.preorder_traversal(main)):
+            return (
+                "solution:" + sp.srepr(solution.intersect(domain))
+                if solution is not None
+                else None
+            )
+        if main.has(sp.Abs) or any(
+            isinstance(node, sp.Pow) and node.exp.is_Rational and node.exp.q != 1
+            for node in sp.preorder_traversal(main)
+        ):
             return None
         if main.has(sp.sin, sp.cos):
             if sp.count_ops(main) > 24:
@@ -158,12 +193,22 @@ def canonical_signature(problem: ParsedProblem) -> str | None:
         if sp.count_ops(main) > 80 or _degree_bound(main) > 8:
             return None
         numerator, denominator = sp.fraction(sp.together(main))
-        if not (_safe_polynomial(numerator, [symbol]) and _safe_polynomial(denominator, [symbol])):
+        if not (
+            _safe_polynomial(numerator, [symbol])
+            and _safe_polynomial(denominator, [symbol])
+        ):
             return None
         reduced = sp.cancel(main)
         return "expression:" + sp.srepr(reduced) + ":domain:" + sp.srepr(domain)
-    except (ValueError, TypeError, NotImplementedError, RecursionError,
-            ZeroDivisionError, sp.PolynomialError, NotInvertible):
+    except (
+        ValueError,
+        TypeError,
+        NotImplementedError,
+        RecursionError,
+        ZeroDivisionError,
+        sp.PolynomialError,
+        NotInvertible,
+    ):
         return None
 
 
@@ -193,5 +238,7 @@ def check_equivalence(left: ParsedProblem, right: ParsedProblem) -> EquivalenceR
         return EquivalenceResult(Verdict.UNKNOWN, "unsupported_or_unproved_class")
     if a.split(":", 1)[0] != b.split(":", 1)[0]:
         return EquivalenceResult(Verdict.UNKNOWN, "different_problem_semantics")
-    return EquivalenceResult(Verdict.EQUIVALENT if a == b else Verdict.NON_EQUIVALENT,
-                             "exact_canonical_form_with_domain")
+    return EquivalenceResult(
+        Verdict.EQUIVALENT if a == b else Verdict.NON_EQUIVALENT,
+        "exact_canonical_form_with_domain",
+    )

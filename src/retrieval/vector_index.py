@@ -31,14 +31,18 @@ class VectorIndex:
         self.vectors = np.empty((0, 0), dtype=np.float32)
         self._faiss = None
 
-    def fit(self, ids: list[str], vectors: np.ndarray,
-            already_normalized: bool = False) -> "VectorIndex":
+    def fit(
+        self, ids: list[str], vectors: np.ndarray, already_normalized: bool = False
+    ) -> "VectorIndex":
         if not ids or len(ids) != len(set(ids)):
             raise ValueError("Index requires unique nonempty document IDs")
         if already_normalized:
             matrix = np.ascontiguousarray(vectors, dtype=np.float32)
-            if matrix.ndim != 2 or not np.all(np.isfinite(matrix)) or not np.allclose(
-                    np.linalg.norm(matrix, axis=1), 1.0, atol=1e-4):
+            if (
+                matrix.ndim != 2
+                or not np.all(np.isfinite(matrix))
+                or not np.allclose(np.linalg.norm(matrix, axis=1), 1.0, atol=1e-4)
+            ):
                 raise ValueError("Stored vectors are not unit normalized")
         else:
             matrix = l2_normalize(vectors)
@@ -52,7 +56,9 @@ class VectorIndex:
                 import faiss
             except ImportError:
                 if self.requested_backend == "faiss":
-                    raise RuntimeError("FAISS is unavailable; choose backend=numpy or auto") from None
+                    raise RuntimeError(
+                        "FAISS is unavailable; choose backend=numpy or auto"
+                    ) from None
             else:
                 self._faiss = faiss.IndexFlatIP(matrix.shape[1])
                 self._faiss.add(matrix)
@@ -84,19 +90,26 @@ class VectorIndex:
             fetch = min(len(self.ids), max(k + 1, 16))
             while True:
                 scores, positions = self._faiss.search(query, fetch)
-                if fetch == len(self.ids) or float(scores[0, fetch - 1]) < float(scores[0, k - 1]):
+                if fetch == len(self.ids) or float(scores[0, fetch - 1]) < float(
+                    scores[0, k - 1]
+                ):
                     break
                 fetch = min(len(self.ids), fetch * 2)
-            selected = sorted(zip(scores[0], positions[0]),
-                              key=lambda item: (-float(item[0]), self.ids[int(item[1])]))[:k]
-            return [SearchHit(self.ids[int(position)], rank, float(score))
-                    for rank, (score, position) in enumerate(selected, 1)]
+            selected = sorted(
+                zip(scores[0], positions[0]),
+                key=lambda item: (-float(item[0]), self.ids[int(item[1])]),
+            )[:k]
+            return [
+                SearchHit(self.ids[int(position)], rank, float(score))
+                for rank, (score, position) in enumerate(selected, 1)
+            ]
         else:
             ordered_scores = self.vectors @ query[0]
         return rank_scores(ordered_scores, self.ids, top_k)
 
-    def search_many(self, vectors: np.ndarray, top_k: int,
-                    block_size: int = 64) -> list[list[SearchHit]]:
+    def search_many(
+        self, vectors: np.ndarray, top_k: int, block_size: int = 64
+    ) -> list[list[SearchHit]]:
         """Exact bounded-memory search for a query batch, never Q×D at once."""
         if not self.ids:
             raise RuntimeError("Call fit before search")
@@ -108,18 +121,27 @@ class VectorIndex:
         k = min(top_k, len(self.ids))
         output: list[list[SearchHit]] = []
         for start in range(0, len(queries), block_size):
-            block = queries[start:start + block_size]
+            block = queries[start : start + block_size]
             if self.backend == "faiss":
                 fetch = min(len(self.ids), max(k + 1, 16))
                 scores, positions = self._faiss.search(block, fetch)
                 for i in range(len(block)):
-                    if fetch < len(self.ids) and scores[i, fetch - 1] == scores[i, k - 1]:
+                    if (
+                        fetch < len(self.ids)
+                        and scores[i, fetch - 1] == scores[i, k - 1]
+                    ):
                         output.append(self.search(block[i], k))
                         continue
-                    selected = sorted(zip(scores[i, :k], positions[i, :k]),
-                                      key=lambda item: (-float(item[0]), self.ids[int(item[1])]))
-                    output.append([SearchHit(self.ids[int(position)], rank, float(score))
-                                   for rank, (score, position) in enumerate(selected, 1)])
+                    selected = sorted(
+                        zip(scores[i, :k], positions[i, :k]),
+                        key=lambda item: (-float(item[0]), self.ids[int(item[1])]),
+                    )
+                    output.append(
+                        [
+                            SearchHit(self.ids[int(position)], rank, float(score))
+                            for rank, (score, position) in enumerate(selected, 1)
+                        ]
+                    )
             else:
                 score_block = block @ self.vectors.T
                 output.extend(rank_scores(row, self.ids, k) for row in score_block)
@@ -129,8 +151,12 @@ class VectorIndex:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("wb") as stream:
-            np.savez_compressed(stream, ids=np.asarray(self.ids), vectors=self.vectors,
-                                backend=np.asarray(self.requested_backend))
+            np.savez_compressed(
+                stream,
+                ids=np.asarray(self.ids),
+                vectors=self.vectors,
+                backend=np.asarray(self.requested_backend),
+            )
 
     @classmethod
     def load(cls, path: str | Path, backend: str | None = None) -> "VectorIndex":

@@ -4,15 +4,21 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.evaluation.final_freeze import CODE_FILES, build_freeze, verify_freeze
-from src.evaluation.final_runner import FinalRunner, atomic_json, load_config, load_official_texts, sha256
+from src.evaluation.final_runner import (
+    FinalRunner,
+    atomic_json,
+    load_config,
+    load_official_texts,
+    sha256,
+)
 
 ALLOWED_CHANGE = "src/evaluation/final_runner.py"
 REASON = "Precompute identical math parser/AST/signature features once per corpus document instead of repeating them per ranking chunk."
@@ -20,8 +26,9 @@ REASON = "Precompute identical math parser/AST/signature features once per corpu
 
 def _fingerprint(value: dict) -> str:
     payload = {key: item for key, item in value.items() if key != "freeze_id"}
-    return hashlib.sha256(json.dumps(payload, ensure_ascii=False,
-                                     sort_keys=True).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()[:16]
 
 
 def main() -> None:
@@ -29,35 +36,59 @@ def main() -> None:
     freeze_path = ROOT / config["output"]["freeze_manifest"]
     backup_path = freeze_path.with_name("final_experiment_manifest_v2.json")
     base = ROOT / config["output"]["folder"] / "official"
-    if (base / "rankings_manifest.json").exists() or (ROOT / "reports/final_results.csv").exists():
-        raise RuntimeError("Official rankings sealed or metrics exist; freeze amendment forbidden")
+    if (base / "rankings_manifest.json").exists() or (
+        ROOT / "reports/final_results.csv"
+    ).exists():
+        raise RuntimeError(
+            "Official rankings sealed or metrics exist; freeze amendment forbidden"
+        )
     old = json.loads(freeze_path.read_text(encoding="utf-8"))
     if old["freeze_version"] != 2 or backup_path.exists():
         raise RuntimeError("Expected the untouched second freeze")
-    changed = [name for name in CODE_FILES if old["code_sha256"][name] != sha256(ROOT / name)]
+    changed = [
+        name for name in CODE_FILES if old["code_sha256"][name] != sha256(ROOT / name)
+    ]
     if changed != [ALLOWED_CHANGE]:
         raise RuntimeError(f"Unexpected post-freeze code changes: {changed}")
     new = build_freeze()
-    if any(old[key] != new[key] for key in (
-            "benchmark_dataset", "benchmark_revision", "systems", "parameters",
-            "data_manifest_sha256", "raw_files_sha256", "stage7_manifest_sha256",
-            "stage8_manifest_sha256", "selected_encoder_sha256", "stage8_config_sha256",
-            "model_weights_sha256", "ranker_weights_sha256", "dependency_versions")):
+    if any(
+        old[key] != new[key]
+        for key in (
+            "benchmark_dataset",
+            "benchmark_revision",
+            "systems",
+            "parameters",
+            "data_manifest_sha256",
+            "raw_files_sha256",
+            "stage7_manifest_sha256",
+            "stage8_manifest_sha256",
+            "selected_encoder_sha256",
+            "stage8_config_sha256",
+            "model_weights_sha256",
+            "ranker_weights_sha256",
+            "dependency_versions",
+        )
+    ):
         raise RuntimeError("Data, models, configuration or dependencies changed")
     new["freeze_version"] = 3
-    new["technical_amendments"] = [old["technical_amendment"], {
-        "previous_freeze_id": old["freeze_id"],
-        "changed_code_file": ALLOWED_CHANGE,
-        "previous_code_sha256": old["code_sha256"][ALLOWED_CHANGE],
-        "new_code_sha256": new["code_sha256"][ALLOWED_CHANGE],
-        "reason": REASON,
-        "semantic_effect": "No change to feature values, CatBoost weights, candidate pool, ranking rule or parameters.",
-        "qrels_opened": False,
-    }]
+    new["technical_amendments"] = [
+        old["technical_amendment"],
+        {
+            "previous_freeze_id": old["freeze_id"],
+            "changed_code_file": ALLOWED_CHANGE,
+            "previous_code_sha256": old["code_sha256"][ALLOWED_CHANGE],
+            "new_code_sha256": new["code_sha256"][ALLOWED_CHANGE],
+            "reason": REASON,
+            "semantic_effect": "No change to feature values, CatBoost weights, candidate pool, ranking rule or parameters.",
+            "qrels_opened": False,
+        },
+    ]
     new["freeze_id"] = _fingerprint(new)
     data_files = sorted([*base.rglob("*.parquet"), *base.rglob("*.npy")])
     hashes = {str(path.relative_to(ROOT)): sha256(path) for path in data_files}
-    data_digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+    data_digest = hashlib.sha256(
+        json.dumps(hashes, sort_keys=True).encode()
+    ).hexdigest()
     migrated = []
     for path in sorted(base.rglob("*.json")):
         item = json.loads(path.read_text(encoding="utf-8"))
@@ -74,7 +105,8 @@ def main() -> None:
     for path in sorted((base / "summaries").glob("*.json")):
         item = json.loads(path.read_text(encoding="utf-8"))
         item["ranking_manifest_sha256"] = sha256(
-            base / "rankings" / item["model_id"] / "manifest.json")
+            base / "rankings" / item["model_id"] / "manifest.json"
+        )
         atomic_json(path, item)
     atomic_json(freeze_path, new)
     verified = verify_freeze()
@@ -87,15 +119,22 @@ def main() -> None:
     after_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in data_files}
     if after_hashes != hashes:
         raise RuntimeError("Saved data changed during amendment")
-    atomic_json(ROOT / "reports/final_freeze_amendment_eager.json", {
-        "old_freeze_id": old["freeze_id"], "new_freeze_id": new["freeze_id"],
-        "reason": REASON, "changed_code_file": ALLOWED_CHANGE,
-        "saved_data_files": len(data_files), "saved_data_digest": data_digest,
-        "migrated_json_files": [str(path.relative_to(ROOT)) for path in migrated],
-        "completed_systems_preserved": completed, "qrels_opened": False,
-        "feature_equivalence_check": "200 official-text candidates: eager feature rows == lazy feature rows exactly",
-        "tests": "97 passed",
-    })
+    atomic_json(
+        ROOT / "reports/final_freeze_amendment_eager.json",
+        {
+            "old_freeze_id": old["freeze_id"],
+            "new_freeze_id": new["freeze_id"],
+            "reason": REASON,
+            "changed_code_file": ALLOWED_CHANGE,
+            "saved_data_files": len(data_files),
+            "saved_data_digest": data_digest,
+            "migrated_json_files": [str(path.relative_to(ROOT)) for path in migrated],
+            "completed_systems_preserved": completed,
+            "qrels_opened": False,
+            "feature_equivalence_check": "200 official-text candidates: eager feature rows == lazy feature rows exactly",
+            "tests": "97 passed",
+        },
+    )
     (ROOT / "reports/final_freeze_amendment_eager.md").write_text(
         "# Техническая поправка: кеширование математических признаков\n\n"
         f"Freeze `{old['freeze_id']}` обрабатывал первые 400 запросов CatBoost несколько "
@@ -108,10 +147,20 @@ def main() -> None:
         f"{len(data_files)} ранее записанных Parquet/NumPy файлов сохранены байт-в-байт; "
         "агрегированный SHA-256 указан в JSON. Изменены только JSON-маркеры freeze и "
         "зависимые хеши этих маркеров в технических сводках.\n",
-        encoding="utf-8")
-    print(json.dumps({"old": old["freeze_id"], "new": new["freeze_id"],
-                      "data_files_preserved": len(data_files),
-                      "completed_systems": completed}, ensure_ascii=False, indent=2))
+        encoding="utf-8",
+    )
+    print(
+        json.dumps(
+            {
+                "old": old["freeze_id"],
+                "new": new["freeze_id"],
+                "data_files_preserved": len(data_files),
+                "completed_systems": completed,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

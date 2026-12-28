@@ -81,7 +81,11 @@ async function loadMethods() {
       option.disabled = !row.available; option.selected = !!row.default && row.available;
       selector.append(option);
     }
-    if (versionResponse.ok) $("version").textContent = `v${(await versionResponse.json()).application}`;
+    if (versionResponse.ok) {
+      const version = `v${(await versionResponse.json()).application}`;
+      $("version").textContent = version;
+      $("footer-version").textContent = version;
+    }
     $("search-button").disabled = availableMethods.length === 0;
     if (!availableMethods.length) setStatus("No indexes are available. Build an index and restart the service.", "error");
     else setStatus(`${availableMethods.length} method${availableMethods.length === 1 ? "" : "s"} available. Enter a problem to search.`, "ready");
@@ -104,8 +108,11 @@ async function search(event) {
   setStatus(`Searching ${methods.length} method${methods.length === 1 ? "" : "s"}…`, "");
   const outcomes = await Promise.all(methods.map(async (method) => {
     try {
-      const response = await fetch("/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, latex, method, top_k }) });
-      if (!response.ok) throw new Error(`Search failed (HTTP ${response.status})`);
+      const response = await fetch("/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, latex, method, top_k }), signal: AbortSignal.timeout(15000) });
+      if (!response.ok) {
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(typeof detail.detail === "string" ? detail.detail : `Search failed (HTTP ${response.status})`);
+      }
       return { method, data: await response.json() };
     } catch (error) { return { method, error: error.message || "Search failed" }; }
   }));

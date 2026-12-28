@@ -1,6 +1,7 @@
 """Build a sequential Stage 7 notebook from frozen experiment artifacts."""
 
 from pathlib import Path
+
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,7 +106,16 @@ md("""## Ограничения
 
 Проведён один seed и одна эпоха. На исходных dev-наборах некоторые шаблоны остаются с MRR@10 = 0, а распределения positive и negative similarities не разделяются равномерно. Обучающие 1 000 групп представляют только восемь параметризованных бивариатных шаблонов. Нельзя переносить этот результат на произвольные олимпиадные задачи без экспертной разметки и новых независимых типов задач.""")
 
-notebook=nbf.v4.new_notebook(cells=cells,metadata={"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}})
-path=ROOT/'notebooks/06_encoder_finetuning.ipynb'
-nbf.write(notebook,path)
+notebook = nbf.v4.new_notebook(
+    cells=cells,
+    metadata={
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3",
+        }
+    },
+)
+path = ROOT / "notebooks/06_encoder_finetuning.ipynb"
+nbf.write(notebook, path)
 print(path)

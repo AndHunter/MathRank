@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
@@ -58,9 +58,14 @@ class FrozenEncoder:
         self.spec = spec
         self.cache_dir = Path(cache_dir)
         self.device = select_device(spec.device)
-        self.dtype = (torch.float16 if spec.family == "qwen3" and self.device == "cuda"
-                      else torch.float32)
-        self.attention_impl = "eager" if spec.family == "qwen3" and self.device == "xpu" else None
+        self.dtype = (
+            torch.float16
+            if spec.family == "qwen3" and self.device == "cuda"
+            else torch.float32
+        )
+        self.attention_impl = (
+            "eager" if spec.family == "qwen3" and self.device == "xpu" else None
+        )
         self.tokenizer = None
         self.model = None
 
@@ -70,18 +75,31 @@ class FrozenEncoder:
         from transformers import AutoModel, AutoTokenizer
 
         # A pinned local snapshot prevents a model update during an experiment.
-        if len(self.spec.revision) != 40 or any(char not in "0123456789abcdef" for char in self.spec.revision):
+        if len(self.spec.revision) != 40 or any(
+            char not in "0123456789abcdef" for char in self.spec.revision
+        ):
             raise ValueError("Model revision must be a full 40-character commit SHA")
-        path = (Path(self.spec.local_path) if self.spec.local_path else
-                self.cache_dir / ("models--" + self.spec.model_id.replace("/", "--")) /
-                "snapshots" / self.spec.revision)
+        path = (
+            Path(self.spec.local_path)
+            if self.spec.local_path
+            else self.cache_dir
+            / ("models--" + self.spec.model_id.replace("/", "--"))
+            / "snapshots"
+            / self.spec.revision
+        )
         if not (path / "config.json").exists() or not any(
-                (path / name).exists() for name in ("model.safetensors", "pytorch_model.bin")):
-            raise FileNotFoundError(f"Pinned local model snapshot is incomplete: {path}")
+            (path / name).exists()
+            for name in ("model.safetensors", "pytorch_model.bin")
+        ):
+            raise FileNotFoundError(
+                f"Pinned local model snapshot is incomplete: {path}"
+            )
         if self.spec.local_path:
             weights = path / "model.safetensors"
             if not self.spec.artifact_sha256 or not weights.exists():
-                raise ValueError("Fine-tuned local model requires a safetensors checksum")
+                raise ValueError(
+                    "Fine-tuned local model requires a safetensors checksum"
+                )
             hasher = hashlib.sha256()
             with weights.open("rb") as stream:
                 for chunk in iter(lambda: stream.read(1 << 20), b""):
@@ -89,13 +107,17 @@ class FrozenEncoder:
             digest = hasher.hexdigest()
             if digest != self.spec.artifact_sha256:
                 raise ValueError("Fine-tuned model checksum mismatch")
-        self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True,
-                                                       use_fast=True)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            path, local_files_only=True, use_fast=True
+        )
         if self.spec.family == "qwen3":
             self.tokenizer.padding_side = "left"
-        model_options = {"attn_implementation": self.attention_impl} if self.attention_impl else {}
-        self.model = AutoModel.from_pretrained(path, local_files_only=True, dtype=self.dtype,
-                                               **model_options)
+        model_options = (
+            {"attn_implementation": self.attention_impl} if self.attention_impl else {}
+        )
+        self.model = AutoModel.from_pretrained(
+            path, local_files_only=True, dtype=self.dtype, **model_options
+        )
         self.model.to(self.device)
         self.model.eval()
 
@@ -120,7 +142,9 @@ class FrozenEncoder:
         positions = mask.sum(dim=1) - 1
         return hidden[torch.arange(hidden.shape[0], device=hidden.device), positions]
 
-    def encode(self, texts: Sequence[str], role: str, batch_size: int | None = None) -> np.ndarray:
+    def encode(
+        self, texts: Sequence[str], role: str, batch_size: int | None = None
+    ) -> np.ndarray:
         self.load()
         assert self.model is not None and self.tokenizer is not None
         size = batch_size or self.spec.batch_size
@@ -129,9 +153,16 @@ class FrozenEncoder:
         pieces: list[np.ndarray] = []
         with torch.inference_mode():
             for start in range(0, len(texts), size):
-                formatted = [self._format(text, role) for text in texts[start:start + size]]
-                batch = self.tokenizer(formatted, padding=True, truncation=True,
-                                       max_length=self.spec.max_length, return_tensors="pt")
+                formatted = [
+                    self._format(text, role) for text in texts[start : start + size]
+                ]
+                batch = self.tokenizer(
+                    formatted,
+                    padding=True,
+                    truncation=True,
+                    max_length=self.spec.max_length,
+                    return_tensors="pt",
+                )
                 batch = {key: value.to(self.device) for key, value in batch.items()}
                 outputs = self.model(**batch)
                 vectors = self._pool(outputs.last_hidden_state, batch["attention_mask"])

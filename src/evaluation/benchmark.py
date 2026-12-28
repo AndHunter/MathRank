@@ -2,30 +2,39 @@
 
 from __future__ import annotations
 
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import time
+from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import psutil
 import pyarrow.parquet as pq
 
 from src.retrieval.base import Document
+
 from .metrics import macro_average, query_metrics
 
 
-def load_verified_dev(folder: Path) -> tuple[list[Document], list[dict], dict[str, dict[str, int]]]:
+def load_verified_dev(
+    folder: Path,
+) -> tuple[list[Document], list[dict], dict[str, dict[str, int]]]:
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     for item in manifest["files"]:
         path = folder / item["path"]
-        if path.stat().st_size != item["size"] or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+        if (
+            path.stat().st_size != item["size"]
+            or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]
+        ):
             raise ValueError(f"Invalid verified dev file: {path}")
     corpus = pq.read_table(folder / "corpus.parquet").to_pylist()
     queries = pq.read_table(folder / "queries.parquet").to_pylist()
     qrel_rows = pq.read_table(folder / "qrels.parquet").to_pylist()
-    if any(row["verification_status"] != "symbolically_verified" for row in corpus + queries + qrel_rows):
+    if any(
+        row["verification_status"] != "symbolically_verified"
+        for row in corpus + queries + qrel_rows
+    ):
         raise ValueError("Unverified rows are prohibited")
     doc_ids = {row["doc_id"] for row in corpus}
     query_ids = {row["query_id"] for row in queries}
@@ -44,9 +53,15 @@ def load_verified_dev(folder: Path) -> tuple[list[Document], list[dict], dict[st
     return documents, queries, qrels
 
 
-def evaluate_model(model, documents: list[Document], queries: list[dict],
-                   qrels: dict[str, dict[str, int]], index_path: Path,
-                   warmup: int = 5, top_k: int = 100) -> tuple[dict, list[dict], list[dict]]:
+def evaluate_model(
+    model,
+    documents: list[Document],
+    queries: list[dict],
+    qrels: dict[str, dict[str, int]],
+    index_path: Path,
+    warmup: int = 5,
+    top_k: int = 100,
+) -> tuple[dict, list[dict], list[dict]]:
     if top_k < 100:
         raise ValueError("top_k must be at least 100 for Recall@100")
     process = psutil.Process()
@@ -67,20 +82,37 @@ def evaluate_model(model, documents: list[Document], queries: list[dict],
         max_rss = max(max_rss, process.memory_info().rss)
         qid = row["query_id"]
         metrics = query_metrics(hits, qrels[qid])
-        per_query.append({"query_id": qid, "task_kind": row["task_kind"],
-                          "latency_ms": elapsed_ms, **metrics})
-        predictions.append({"query_id": qid,
-                            "hits": [{"doc_id": hit.doc_id, "rank": hit.rank,
-                                      "score": hit.score} for hit in hits]})
+        per_query.append(
+            {
+                "query_id": qid,
+                "task_kind": row["task_kind"],
+                "latency_ms": elapsed_ms,
+                **metrics,
+            }
+        )
+        predictions.append(
+            {
+                "query_id": qid,
+                "hits": [
+                    {"doc_id": hit.doc_id, "rank": hit.rank, "score": hit.score}
+                    for hit in hits
+                ],
+            }
+        )
         latencies.append(elapsed_ms)
     summary = macro_average(per_query)
-    summary.update({"build_seconds": build_seconds,
-                    "index_bytes": index_path.stat().st_size,
-                    "rss_before_mb": rss_before / 2**20,
-                    "rss_after_fit_mb": rss_after_fit / 2**20,
-                    "observed_peak_rss_mb": max_rss / 2**20,
-                    "rss_fit_delta_mb": (rss_after_fit - rss_before) / 2**20,
-                    "latency_p50_ms": float(np.percentile(latencies, 50)),
-                    "latency_p95_ms": float(np.percentile(latencies, 95)),
-                    "queries": len(queries), "documents": len(documents)})
+    summary.update(
+        {
+            "build_seconds": build_seconds,
+            "index_bytes": index_path.stat().st_size,
+            "rss_before_mb": rss_before / 2**20,
+            "rss_after_fit_mb": rss_after_fit / 2**20,
+            "observed_peak_rss_mb": max_rss / 2**20,
+            "rss_fit_delta_mb": (rss_after_fit - rss_before) / 2**20,
+            "latency_p50_ms": float(np.percentile(latencies, 50)),
+            "latency_p95_ms": float(np.percentile(latencies, 95)),
+            "queries": len(queries),
+            "documents": len(documents),
+        }
+    )
     return summary, per_query, predictions

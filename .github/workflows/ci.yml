@@ -7,31 +7,35 @@ on:
 jobs:
   service:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       PYTHONHASHSEED: '0'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
       - name: Install test dependencies
         run: python -m pip install -e ".[test,serve,lint,ui-test]"
-      - name: Format and lint new service code
+      - name: Format and lint all Python code and notebooks
         run: |
-          ruff format --check src/serving src/api scripts/build_index.py scripts/build_demo_corpus.py scripts/build_release_figures.py scripts/sanitize_public_manifests.py scripts/load_test.py scripts/finalize_production.py tests/test_serving_index.py tests/test_demo_corpus.py tests/integration tests/e2e
-          ruff check --select E4,E7,E9,F,I src/serving src/api scripts/build_index.py scripts/build_demo_corpus.py scripts/build_release_figures.py scripts/sanitize_public_manifests.py scripts/load_test.py scripts/finalize_production.py tests/test_serving_index.py tests/test_demo_corpus.py tests/integration tests/e2e
-      - name: Unit and API integration tests
-        run: python -m pytest -q tests/test_serving_index.py tests/test_demo_corpus.py tests/integration tests/test_retrieval_models.py tests/test_preprocessing.py tests/test_metrics.py tests/test_symbolic.py
+          ruff format --check .
+          ruff check .
+      - name: Unit, retrieval, metrics, and API integration tests with coverage
+        run: python -m pytest -q tests --ignore=tests/e2e --cov=src --cov-report=term --cov-report=xml:coverage.xml --junitxml=test-results/unit.xml
+      - name: Small offline ML smoke experiment
+        run: python scripts/smoke_retrieval.py
       - name: Install browser for end-to-end UI test
         run: python -m playwright install --with-deps chromium
       - name: Browser end-to-end test
-        run: python -m pytest -q tests/e2e
+        run: python -m pytest -q tests/e2e --junitxml=test-results/e2e.xml
       - name: Build CPU image
-        run: docker build -t mathrank:1.0.0 .
+        run: docker build -t mathrank:ci .
       - name: Smoke test container
         run: |
-          docker run -d --name mathrank-ci -p 127.0.0.1:8000:8000 mathrank:1.0.0
+          docker run -d --name mathrank-ci -p 127.0.0.1:8000:8000 mathrank:ci
           python - <<'PY'
           import json, time, urllib.error, urllib.request
           for attempt in range(60):
@@ -58,3 +62,13 @@ jobs:
       - name: Container logs on failure
         if: failure()
         run: docker logs mathrank-ci || true
+      - name: Upload failure reports
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mathrank-ci-failure
+          path: |
+            test-results/
+            coverage.xml
+            playwright-report/
+          if-no-files-found: ignore

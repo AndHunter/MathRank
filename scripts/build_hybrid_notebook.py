@@ -8,7 +8,11 @@ import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
 notebook = nbf.v4.new_notebook()
-notebook.metadata.kernelspec = {"display_name": "Python 3", "language": "python", "name": "python3"}
+notebook.metadata.kernelspec = {
+    "display_name": "Python 3",
+    "language": "python",
+    "name": "python3",
+}
 notebook.cells = [
     nbf.v4.new_markdown_cell("""# MathRank · этап 8: Hybrid Retrieval и Learning to Rank
 

@@ -79,8 +79,17 @@ for wanted_role in ('positive','hard_negative'):
 По синтетическому dev-набору можно сравнить реализацию BM25 с математической токенизацией и без неё. **Подтвердить H1 пока нельзя:** исходный критерий требует независимой итоговой оценки на официальном `hard` после фиксации конфигураций и достаточных данных для доверительного интервала. Этот этап не использует официальный тест и не делает вывода об олимпиадной эквивалентности."""),
 ]
 
-notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3",
-    "language": "python", "name": "python3"}, "language_info": {"name": "python"}})
+notebook = nbf.v4.new_notebook(
+    cells=cells,
+    metadata={
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3",
+        },
+        "language_info": {"name": "python"},
+    },
+)
 path.parent.mkdir(parents=True, exist_ok=True)
 nbf.write(notebook, path)
 print(path)

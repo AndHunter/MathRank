@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.evaluation.final_freeze import build_freeze, verify_freeze
-from src.evaluation.final_runner import load_config, atomic_json
+from src.evaluation.final_runner import atomic_json, load_config
 
 
 def main():
@@ -22,10 +22,17 @@ def main():
         return
     frozen = build_freeze()
     atomic_json(path, frozen)
-    print(json.dumps({"freeze_id": frozen["freeze_id"],
-                      "systems": frozen["systems"],
-                      "data_revision": frozen["benchmark_revision"]},
-                     ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                "freeze_id": frozen["freeze_id"],
+                "systems": frozen["systems"],
+                "data_revision": frozen["benchmark_revision"],
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

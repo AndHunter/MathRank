@@ -9,7 +9,8 @@ import unicodedata
 # Delimiters only. Contents are kept verbatim in the cleaned text.
 MATH_RE = re.compile(
     r"(?<!\\)\$\$(.+?)(?<!\\)\$\$|(?<!\\)\$(?!\$)(.+?)(?<!\\)\$(?!\$)"
-    r"|\\\[(.+?)\\\]|\\\((.+?)\\\)", re.DOTALL
+    r"|\\\[(.+?)\\\]|\\\((.+?)\\\)",
+    re.DOTALL,
 )
 WORD_RE = re.compile(r"[^\W_]+|\\[A-Za-z]+", re.UNICODE)
 YEAR_RE = re.compile(r"(?<!\d)(?:19[6-9]\d|20[0-2]\d)(?!\d)")
@@ -22,7 +23,9 @@ def normalize_unicode_space(value: str | None) -> str:
     value = unicodedata.normalize("NFC", value or "")
     value = value.replace("\r\n", "\n").replace("\r", "\n")
     value = "".join(" " if ch.isspace() and ch != "\n" else ch for ch in value)
-    value = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in value.split("\n"))
+    value = "\n".join(
+        re.sub(r"[ \t]+", " ", line).strip() for line in value.split("\n")
+    )
     return re.sub(r"\n{3,}", "\n\n", value).strip()
 
 
@@ -49,8 +52,11 @@ def formulas(value: str | None) -> list[dict[str, str]]:
     result = []
     for match in MATH_RE.finditer(value or ""):
         expression = next(group for group in match.groups() if group is not None)
-        delimiter = ("display" if match.group(1) is not None or match.group(3) is not None
-                     else "inline")
+        delimiter = (
+            "display"
+            if match.group(1) is not None or match.group(3) is not None
+            else "inline"
+        )
         result.append({"latex": expression, "display": delimiter})
     return result
 
@@ -80,11 +86,16 @@ def features(value: str | None) -> dict:
     clean = clean_markdown(value)
     found = formulas(clean)
     kinds = [kind for item in found for kind in formula_types(item["latex"])]
-    return {"clean_text": clean, "match_text": match_text(clean),
-            "char_len": len(clean), "word_len": len(WORD_RE.findall(clean)),
-            "formula_count": len(found), "display_formula_count": sum(
-                item["display"] == "display" for item in found),
-            "formula_types": kinds, "formulas": [item["latex"] for item in found]}
+    return {
+        "clean_text": clean,
+        "match_text": match_text(clean),
+        "char_len": len(clean),
+        "word_len": len(WORD_RE.findall(clean)),
+        "formula_count": len(found),
+        "display_formula_count": sum(item["display"] == "display" for item in found),
+        "formula_types": kinds,
+        "formulas": [item["latex"] for item in found],
+    }
 
 
 def year_from_competition(value: str | None) -> int | None:

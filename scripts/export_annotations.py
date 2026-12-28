@@ -22,7 +22,7 @@ def family_splits(families: list[str]) -> dict[str, str]:
     n = len(unique)
     if n < 3:
         raise ValueError("At least three independent families are required")
-    train_end = max(1, round(0.6 * n))
+    train_end = min(n - 2, max(1, round(0.6 * n)))
     dev_end = min(n - 1, train_end + max(1, round(0.2 * n)))
     return {
         family: "train" if index < train_end else "dev" if index < dev_end else "test"

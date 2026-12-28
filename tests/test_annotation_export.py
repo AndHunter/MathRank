@@ -57,6 +57,7 @@ def test_disagreement_excludes_entire_query_from_qrels():
     families = [row["family_id"] for row in queue["queries"]]
     assert set(family_splits(families).values()) == {"train", "dev", "test"}
     assert family_splits(families) == family_splits(list(reversed(families)))
+    assert set(family_splits(["a", "b", "c"]).values()) == {"train", "dev", "test"}
 
 
 def test_leakage_screen_catches_exact_text_without_word_tokens(tmp_path):

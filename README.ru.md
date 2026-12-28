@@ -91,7 +91,7 @@ ruff check .
 
 ![Влияние нормализации математической нотации](docs/assets/notation_normalization.png)
 
-Дополнительные материалы: [аудит кода](reports/code_audit.md), [40 вопросов для собеседования](docs/interview_questions.md), [файл цитирования](CITATION.cff), [план независимого бенчмарка](docs/independent_benchmark.md) и [конфигурация публичного размещения](docs/public_deployment.md).
+Дополнительные материалы: [отчёт этапа 12](reports/stage12_report.md), [аудит кода](reports/code_audit.md), [40 вопросов для собеседования](docs/interview_questions.md), [файл цитирования](CITATION.cff), [план независимого бенчмарка](docs/independent_benchmark.md) и [конфигурация публичного размещения](docs/public_deployment.md).
 
 Официальный прогон предназначен для **воспроизведения**, а не настройки параметров. Он может занимать много часов и требует закреплённых снимков моделей и обученных чекпоинтов. Лёгкий запуск сервиса требует только `[serve]`. Графики пересоздаются командой `python scripts/build_release_figures.py`. [Журнал этапов](docs/research_log.ru.md) сохраняет подробные команды.
 

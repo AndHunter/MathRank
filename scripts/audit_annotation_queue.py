@@ -26,6 +26,14 @@ def terms(text: str) -> frozenset[str]:
     return frozenset(word for word in WORD_RE.findall(text) if len(word) >= 3)
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def source_rows(path: Path):
     if path.suffix == ".jsonl":
         with path.open(encoding="utf-8") as handle:
@@ -166,7 +174,17 @@ def main() -> None:
         "dense_dev_queries": ROOT / "data/processed/dense_dev/queries.parquet",
         "demo_corpus": ROOT / "data/demo/problems_v1.jsonl",
     }
+    source_hashes = {name: sha256_file(path) for name, path in sources.items()}
+    manifest = json.loads(
+        (ROOT / "data/processed/manifest.json").read_text(encoding="utf-8")
+    )
+    expected_hashes = {item["path"]: item["sha256"] for item in manifest["files"]}
+    for source_name in ("mathnet", "mathnet_retrieve_corpus"):
+        filename = sources[source_name].name
+        if source_hashes[source_name] != expected_hashes[filename]:
+            raise ValueError(f"Processed source checksum mismatch: {source_name}")
     result = screen(queue, sources)
+    result["source_sha256"] = source_hashes
     result["queue_sha256"] = hashlib.sha256(queue_bytes).hexdigest()
     result["processed_manifest_sha256"] = hashlib.sha256(
         (ROOT / "data/processed/manifest.json").read_bytes()

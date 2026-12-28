@@ -13,6 +13,15 @@
   "match_counts": {},
   "matches": [],
   "limitations": "Rare paraphrases and semantic equivalents may evade lexical screening; expert provenance review remains required.",
+  "source_sha256": {
+    "mathnet": "96d27055fa1e0c9e6c5db8cf3e4e2c15d7b8065614d6bbeac92b600a1cb2ad05",
+    "mathnet_retrieve_corpus": "78a2daa6832425cde82eafaf41211e2fd6cee482677e59e82e3045a593d00d06",
+    "baseline_dev_corpus": "98fdc17c4e8eaf09c6c69c56fdb9f6d8d39b70b792d2272a4194f92017643cfd",
+    "baseline_dev_queries": "623ab208bfe7949164fee8d4abfef893e10040d13543f8a9a0c3cee5528743e1",
+    "dense_dev_corpus": "b0c1f7579275182e6096118a603e08b79cf138c55cef6e3c28ff9d9321dd8666",
+    "dense_dev_queries": "e604b1cea6d1b91b9a7e29a338b62ab98b178068d8813150985455bc4275ac5c",
+    "demo_corpus": "3c6c0f5aeb4435a640fa6c9cbbd09c721a1d5c0deb7c38507c2f857e6015c62c"
+  },
   "queue_sha256": "a3c00122ff6698bdd7daa687bd328dec38f884d007f2c7bd556e0ab720326944",
   "processed_manifest_sha256": "9bacd37e2ef55c0c51c8be77c37d5db04758dd951df53c092d3c2fa04c94bd4f"
 }

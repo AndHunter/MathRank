@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+pytest.importorskip("torch")
+
 from src.models.encoder import EncoderSpec
 from src.retrieval.base import Document
 from src.retrieval.dense import DenseRetriever

@@ -1,8 +1,24 @@
 # MathRank
 
+[![Version](https://img.shields.io/badge/version-1.0.1-146b68)](CHANGELOG.md) [![CI](https://github.com/AndHunter/MathRank/actions/workflows/ci.yml/badge.svg)](https://github.com/AndHunter/MathRank/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
 **Mathematical problem retrieval, from controlled experiments to a versioned search service.** MathRank compares lexical, mathematics-aware, dense, symbolic, and learning-to-rank methods for finding equivalent problem statements. Its final benchmark evaluates **15 frozen configurations on 117,088 documents and 15,000 shared queries** from MathNet-Retrieve. Math BM25 with notation normalization reaches **18.75% hard Recall@10**, versus **10.46%** for ordinary BM25: **+8.29 percentage points** (paired 95% bootstrap CI **[7.74, 8.85]**). Three E5 encoders were actually fine-tuned; hard-negative training and the full hybrid did not improve on the strongest sparse baseline.
 
 [Русская версия](README.ru.md) · [Local demo](#production-api-and-demo) · [Technical report](reports/technical_report.md) · [Full results](reports/final_results.csv)
+
+**Main result:** Math-aware BM25 raised official hard Recall@10 from **10.46% to 18.75%** on the pinned MathNet-Retrieve benchmark. The hard-negative E5 and full hybrid results were worse; both are reported below.
+
+![Working MathRank web demo](docs/assets/demo.png)
+
+**Quick start (CPU, original CC0 demo corpus):**
+
+```bash
+python -m pip install -e ".[serve]"
+python scripts/reproduce.py service
+python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+```
+
+Open `http://127.0.0.1:8000/`. This is a local address; no public demo is currently hosted. [Public hosting configuration](docs/public_deployment.md) is available for operators.
 
 ![Research and serving architecture](docs/assets/architecture.svg)
 
@@ -58,11 +74,19 @@ The [source CSV](reports/final_results.csv) contains all **15** configurations a
 
 ![Official recall across tiers](docs/assets/official_tiers.png)
 
+![All 15 configurations](docs/assets/all_15_recall.png)
+
 ### Ablation study and error analysis
 
 Math BM25 improves on BM25 by **+8.29 pp** hard Recall@10, 95% CI **[7.74, 8.85]**. Canonicalizing variables instead of keeping notation *reduces* hard R@10 by **2.64 pp** versus raw Math BM25. E5-B hard negatives underperform the equal-budget E5-A random-negative control by **3.43 pp**. The full hybrid loses **0.88 pp** to standalone symbolic retrieval and **14.53 pp** to Math BM25 notation on hard R@10. These are paired comparisons on this test; the three fine-tunes used one training seed.
 
 ![Paired ablations](docs/assets/ablation.png)
+
+![Negative mining strategies](docs/assets/negative_mining.png)
+
+![Notation normalization](docs/assets/notation_normalization.png)
+
+![Quality and comparable compute](docs/assets/quality_compute_comparable.png)
 
 The controlled 120-query dev set gave symbolic and hybrid retrieval 100% Recall@10. On official hard qrels they scored 5.09% and 4.21%. These panels use different corpora and labels, so the gap describes a **transfer failure**, not a paired effect estimate. In the official test, sparse retrieval found hard gold at top 10 where E5-C did not on 2,738 queries; the reverse occurred on 46. Fusion/reranking lost a component's hard top-10 hit on 2,681 queries. The [error report](reports/error_analysis.md) documents near misses and cases where the same aggregate score hides different rankings.
 
@@ -86,31 +110,21 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --workers 1 --no
 
 For Docker: `docker compose up --build -d`, then open the same local URL. Docker binds to `127.0.0.1` by default. [Deployment guide](docs/deployment.md) covers index lifecycle and optional models; [API reference](docs/api.md) includes request and response examples.
 
-![MathRank demo interface](docs/assets/demo.png)
-
 ## Installation and reproducibility
 
 Python **3.11** is recommended for the pinned CPU Docker image. Run commands from the repository root. Full research reproduction requires sufficient disk/RAM and a separate, explicit download of pinned upstream datasets and model weights; these are **not** in Git. Consult each source's license and attribution before redistribution.
 
 ```bash
-python -m pip install -e ".[test,serve,dense,ranking]"
-python scripts/download_data.py
-python scripts/audit_data.py
-python scripts/prepare_data.py
-python scripts/run_baselines.py
-python scripts/build_training_dataset.py
-python scripts/train_encoder.py
-python scripts/evaluate_encoder.py
-python scripts/build_ranking_dataset.py
-python scripts/train_ranker.py
-python scripts/run_hybrid_experiments.py
-python scripts/freeze_final_benchmark.py
-python scripts/run_final_benchmark.py --official
-python scripts/analyze_final_results.py
-python -m pytest -q
+python -m pip install -e ".[test,serve,lint]"
+python scripts/reproduce.py smoke
+python -m pytest -q tests --ignore=tests/e2e
+ruff format --check .
+ruff check .
 ```
 
-The final benchmark is a **reproduction command**, not a tuning loop; do not use its qrels for further configuration selection. Stage protocols and configs describe frozen settings and data checks. The full run can take many hours and needs the pinned local E5 snapshots and trained checkpoints. For a lightweight CPU-only installation, use `[serve]` and the local demo commands above. Regenerate publication figures with `python scripts/build_release_figures.py`. The [research log](docs/research_log.ru.md) retains stage-by-stage commands and artifact paths.
+For research, install `.[research]` and run named stages with `scripts/reproduce.py`: `data`, `classical`, `dense`, `symbolic`, `mining`, `finetuning`, and `hybrid`. Use `--dry-run` to list commands. The sealed official stage needs tag `v1.0.0`, external pinned artifacts, and an explicit `--allow-official` flag. The [reproducibility guide](docs/reproducibility.md) explains the clean-clone procedure, Windows commands, resource needs and the historical code-hash boundary. The final benchmark is a **reproduction command**, not a tuning loop. Regenerate publication figures from saved CSVs with `python scripts/build_release_figures.py` and `python scripts/build_portfolio_figures.py`. The [research log](docs/research_log.ru.md) retains stage-by-stage artifact paths. A [new independent benchmark](docs/independent_benchmark.md) has an unreviewed 12-query annotation pilot; it does not yet support new quality claims or fine-tuning.
+
+See also the [Stage 12 code audit](reports/code_audit.md), [interview Q&A](docs/interview_questions.md), [citation file](CITATION.cff), and [self-hosted public deployment guide](docs/public_deployment.md).
 
 ## Project documents and release
 

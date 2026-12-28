@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathRank independent benchmark review</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:auto;padding:1rem;color:#173044;background:#f7fafb}
+    h1{font-size:1.55rem} .card{background:white;border:1px solid #d6e0e5;border-radius:12px;padding:1rem;margin:1rem 0}
+    .math{font-size:1.12rem;white-space:pre-wrap} label{display:block;margin:.5rem 0} fieldset{border:1px solid #d6e0e5;border-radius:8px;margin:.7rem 0}
+    input[type=text],textarea{box-sizing:border-box;width:100%;padding:.55rem;border:1px solid #9aabb4;border-radius:6px}
+    button{padding:.6rem 1rem;margin:.5rem .3rem .5rem 0;background:#146b68;color:white;border:0;border-radius:6px;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed} .muted{color:#5a6e78} .warning{background:#fff5e7;padding:.7rem;border-radius:8px}
+  </style>
+</head>
+<body>
+  <h1>Independent benchmark review · pilot</h1>
+  <p class="warning">These 12 authored drafts have no expert gold labels and are not an evaluation set. Review both mathematical equivalence and similarity of solution method separately. Work independently of another reviewer.</p>
+  <label>Open the fixed candidate file <input id="queue" type="file" accept=".json,application/json"></label>
+  <label>Reviewer ID <input id="reviewer" type="text" placeholder="e.g. reviewer_01" maxlength="40"></label>
+  <div id="work" hidden>
+    <p id="progress" class="muted"></p>
+    <div class="card"><strong>Query</strong><p id="query-text" class="math"></p></div>
+    <div class="card"><strong>Candidate</strong><p id="candidate-text" class="math"></p></div>
+    <form id="review-form">
+      <fieldset><legend>Same mathematical task / answer set?</legend>
+        <label><input type="radio" name="equivalence" value="equivalent" required> Equivalent</label>
+        <label><input type="radio" name="equivalence" value="non_equivalent"> Non-equivalent</label>
+        <label><input type="radio" name="equivalence" value="uncertain"> Uncertain</label>
+      </fieldset>
+      <fieldset><legend>Same solution method / mathematical structure?</legend>
+        <label><input type="radio" name="method_similarity" value="same" required> Same</label>
+        <label><input type="radio" name="method_similarity" value="different"> Different</label>
+        <label><input type="radio" name="method_similarity" value="uncertain"> Uncertain</label>
+      </fieldset>
+      <label>Reason or ambiguity (required) <textarea id="reason" rows="3" required></textarea></label>
+      <button type="submit">Save and next</button><button type="button" id="previous">Previous</button><button type="button" id="export">Export review JSON</button>
+    </form>
+    <p id="message" role="status" class="muted"></p>
+  </div>
+  <script>
+  "use strict";
+  const $ = id => document.getElementById(id);
+  let queue, pairs=[], answers={}, position=0;
+  function show(){
+    const pair=pairs[position]; if(!pair)return;
+    $("progress").textContent=`Pair ${position+1}/${pairs.length} · ${pair.query_id} / ${pair.document_id} · ${pair.focus}`;
+    $("query-text").textContent=pair.query; $("candidate-text").textContent=pair.document;
+    const answer=answers[`${pair.query_id}:${pair.document_id}`]||{};
+    for(const input of document.querySelectorAll('input[type="radio"]')) input.checked=answer[input.name]===input.value;
+    $("reason").value=answer.reason||""; $("previous").disabled=position===0;
+    $("message").textContent=`${Object.keys(answers).length}/${pairs.length} saved`;
+  }
+  $("queue").addEventListener("change",async event=>{
+    try{
+      queue=JSON.parse(await event.target.files[0].text());
+      if(queue.status!=="unreviewed_author_drafts"||!Array.isArray(queue.queries))throw Error("Unexpected queue format");
+      pairs=queue.queries.flatMap(q=>q.candidates.map(c=>({query_id:q.query_id,document_id:c.document_id,family_id:q.family_id,focus:q.focus,query:q.text,document:c.text})));
+      answers={}; position=0; $("work").hidden=false; show();
+    }catch(error){$("work").hidden=true; alert(error.message);}
+  });
+  $("review-form").addEventListener("submit",event=>{
+    event.preventDefault(); const pair=pairs[position];
+    answers[`${pair.query_id}:${pair.document_id}`]={query_id:pair.query_id,document_id:pair.document_id,equivalence:document.querySelector('input[name="equivalence"]:checked').value,method_similarity:document.querySelector('input[name="method_similarity"]:checked').value,reason:$("reason").value.trim()};
+    if(position<pairs.length-1)position++; show();
+  });
+  $("previous").addEventListener("click",()=>{if(position>0){position--;show();}});
+  $("export").addEventListener("click",()=>{
+    const reviewer=$("reviewer").value.trim();
+    if(!/^[A-Za-z0-9_-]{3,40}$/.test(reviewer)){alert("Enter a reviewer ID of 3–40 letters, digits, _ or -.");return;}
+    if(Object.keys(answers).length!==pairs.length){alert("Review every pair before export.");return;}
+    const payload={queue_version:queue.version,reviewer_id:reviewer,reviews:pairs.map(p=>answers[`${p.query_id}:${p.document_id}`])};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+    const link=document.createElement("a");link.href=url;link.download=`${queue.version}-${reviewer}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  </script>
+</body>
+</html>

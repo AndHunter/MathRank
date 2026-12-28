@@ -2,13 +2,10 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
-import torch
 
 from src.evaluation.benchmark import load_verified_dev
-from src.models.encoder import EncoderSpec, FrozenEncoder, normalize_math_text
 from src.preprocessing.dense_dev import build_dense_dev
 from src.retrieval.base import Document
-from src.retrieval.dense import DenseRetriever, corpus_sha256
 from src.retrieval.vector_index import VectorIndex, l2_normalize
 
 
@@ -71,6 +68,9 @@ def test_invalid_vectors_rejected():
 
 
 def test_encoder_pooling_and_math_notation_without_weights(tmp_path):
+    torch = pytest.importorskip("torch")
+    from src.models.encoder import EncoderSpec, FrozenEncoder, normalize_math_text
+
     base = dict(
         model_id="intfloat/multilingual-e5-small",
         revision="a" * 40,
@@ -96,6 +96,10 @@ def test_encoder_pooling_and_math_notation_without_weights(tmp_path):
 
 
 def test_embedding_cache_key_depends_on_revision_and_corpus(tmp_path):
+    pytest.importorskip("torch")
+    from src.models.encoder import EncoderSpec
+    from src.retrieval.dense import DenseRetriever, corpus_sha256
+
     one = EncoderSpec(
         "intfloat/multilingual-e5-small", "a" * 40, "e5", 512, 2, device="cpu"
     )

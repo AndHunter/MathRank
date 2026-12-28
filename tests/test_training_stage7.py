@@ -3,7 +3,8 @@
 from pathlib import Path
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 
 from src.training.dataset import internal_split, load_experiments
 from src.training.losses import local_info_nce

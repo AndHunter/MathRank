@@ -10,7 +10,6 @@ from src.features.ranking_features import (
     BASE_FEATURES,
     RankingFeatureExtractor,
 )
-from src.ranking.catboost_ranker import GroupRanker
 from src.ranking.symbolic_confidence import whole_task_proven
 from src.retrieval.base import BaseRetriever, Document, SearchHit
 from src.retrieval.fusion import fuse
@@ -134,6 +133,9 @@ def test_whole_task_priority_rejects_partial_or_unsupported_proofs():
 
 
 def test_ranker_rejects_interleaved_or_overlapping_groups():
+    pytest.importorskip("catboost")
+    from src.ranking.catboost_ranker import GroupRanker
+
     features = ("score",)
     train = pd.DataFrame(
         {

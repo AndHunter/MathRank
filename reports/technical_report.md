@@ -69,3 +69,13 @@ The [error audit](error_analysis.md) reports **2,445** cases where Full Hybrid's
 4. The post-benchmark decision to serve Math BM25 is an engineering choice based on the completed test, **not** an independently evaluated new model selection.
 
 Useful follow-up studies require a new, expert-reviewed and contamination-audited test set; multiple training seeds; controlled operator/constraint minimal pairs; verified multilingual equivalents; parser-coverage interventions; and candidate-recall diagnostics before reranker changes. These are research questions, not completed project claims.
+
+## Stage 12 engineering and research status (v1.0.1)
+
+The immutable Stage 9 metrics above remain the scientific result. Broad Ruff formatting, a complete-code CI gate, coverage reporting, a tiny offline retrieval smoke run, a clean-clone service guide, and a self-hosted public Compose profile improve engineering reproducibility. Exact final experiment source bytes remain at tag `v1.0.0`; its freeze pins 21 file hashes, 17 of which differ in the formatted v1.0.1 tree. [The code audit](code_audit.md) and [reproducibility guide](../docs/reproducibility.md) explain this distinction. Neither a new model nor a new official-test selection was performed.
+
+An [independent benchmark annotation pilot](../docs/independent_benchmark.md) now offers 12 authored draft queries and 36 pair judgments with separate equivalence and method-similarity questions, two-reviewer validation, agreement statistics, adjudication queue and family-level split logic. **It has zero expert-verified queries at release time** and no metric should be reported from it. Human annotation, cross-corpus leakage review and a larger fixed judged pool must precede the proposed 200–500-query study and any multi-seed encoder fine-tuning.
+
+![All 15 frozen systems across tiers](../docs/assets/all_15_recall.png)
+
+![Negative mining ablation](../docs/assets/negative_mining.png)

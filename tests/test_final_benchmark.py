@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+pytest.importorskip("torch")
+
 from scripts.analyze_final_results import _per_query, bootstrap_mean
 from src.evaluation.final_runner import (
     FinalRunner,

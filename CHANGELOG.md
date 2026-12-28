@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] — 2026-12-28
+
+- Extended Ruff formatting and lint checks to all Python scripts, source, tests and notebook code cells; expanded CI with coverage, offline retrieval smoke, browser tests, Docker smoke and failure artifacts on current Node 24 actions.
+- Documented clean-clone service reproduction, historical freeze code hashes, code/rights audit, citation, public self-hosting configuration, and portfolio research figures.
+- Added an original 12-query annotation workflow pilot with independent dual review, agreement reporting and conservative qrel export. It has **no expert labels or new benchmark metrics**; no new model training was done.
+- Kept v1.0.0, all frozen Stage 9 results and checkpoints unchanged. Exact Stage 9 source bytes remain available at tag v1.0.0.
+
 ## [1.0.0] — 2026-12-27
 
 - Added a responsive FastAPI-hosted research demo with locally bundled KaTeX, method comparison, actual search timings, sample queries, and safe text rendering.

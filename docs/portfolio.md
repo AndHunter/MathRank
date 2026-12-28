@@ -1,5 +1,11 @@
 # MathRank — portfolio material
 
+## Personal-site project description
+
+**MathRank · Mathematical search from research to a CPU service.** I built a leakage-audited retrieval study and a FastAPI demo that compares lexical, symbolic, dense and hybrid methods. In a frozen 15-system evaluation on 117,088 MathNet-Retrieve documents and 15,000 shared queries, math-aware BM25 reached 18.75% hard Recall@10 versus 10.46% for ordinary BM25 (+8.29 percentage points; paired 95% CI [7.74, 8.85]). Equal-budget hard-negative E5 and CatBoost hybrid experiments did not beat the strongest sparse baseline, and I report those failures. The public CPU demo serves 48 independently authored CC0 prompts with versioned indexes, checksums, Docker and CI. The primary method was selected after the official benchmark and awaits a new expert-verified independent test.
+
+**Role and evidence:** solo implementation across data preparation, leakage checks, baselines, fine-tuning, fixed-pool ranking, evaluation, API and release engineering. [Code and demo instructions](../README.md) · [Frozen result table](../reports/final_results.csv) · [Research protocol](evaluation_protocol.md) · [Code audit](../reports/code_audit.md) · [Independent benchmark plan](independent_benchmark.md).
+
 ## Short description · English
 
 MathRank is an end-to-end mathematical information retrieval project: leakage-audited data preparation, classical and dense baselines, verified contrastive fine-tuning, symbolic parsing, candidate fusion, CatBoost learning to rank, a frozen 15-system benchmark, and a versioned FastAPI demo. On 117,088 documents and 15,000 shared MathNet-Retrieve queries, mathematics-aware BM25 reached 18.75% hard Recall@10, +8.29 percentage points over BM25 (paired 95% CI [7.74, 8.85]). The project also reports negative hard-negative and hybrid results rather than concealing them.

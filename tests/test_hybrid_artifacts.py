@@ -2,16 +2,26 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from src.features.equivalence import canonical_signature
 from src.preprocessing.math_parser import parse_problem
-from src.ranking.workflow import sha256
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
 
 ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "data/processed/ranking/ranking_corpus.parquet").exists(),
+    reason="Stage 8 research Parquet is intentionally excluded from Git",
+)
 
 
 def test_ranking_data_manifest_and_independence():

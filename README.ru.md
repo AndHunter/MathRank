@@ -1,5 +1,9 @@
 # MathRank
 
+[![Версия](https://img.shields.io/badge/version-1.0.1-146b68)](CHANGELOG.md) [![CI](https://github.com/AndHunter/MathRank/actions/workflows/ci.yml/badge.svg)](https://github.com/AndHunter/MathRank/actions/workflows/ci.yml) [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
+![Рабочий веб-интерфейс MathRank](docs/assets/demo.png)
+
 **Поиск математически эквивалентных задач: от контролируемых экспериментов до версионируемого сервиса.** На итоговом MathNet-Retrieve исследованы **15 заранее зафиксированных конфигураций**, **117 088 документов** и **15 000 общих запросов**. Math BM25 с нормализацией обозначений получил **18,75% hard Recall@10**, обычный BM25 — **10,46%**: разница **+8,29 процентного пункта** (парный 95% bootstrap-интервал **[7,74; 8,85]**). Реально дообучены три варианта E5; обучение на hard negatives и полный гибрид не превзошли сильный разреженный метод.
 
 [English README](README.md) · [Технический отчёт](reports/technical_report.md) · [Все результаты](reports/final_results.csv)
@@ -72,22 +76,22 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --workers 1 --no
 Для полного исследования рекомендуется Python 3.11 и достаточно памяти/дискового места. Большие данные и веса отдельно скачиваются по закреплённым ревизиям и не хранятся в Git. Проверяйте права и атрибуцию исходных задач. Команды выполнять из корня репозитория:
 
 ```bash
-python -m pip install -e ".[test,serve,dense,ranking]"
-python scripts/download_data.py
-python scripts/audit_data.py
-python scripts/prepare_data.py
-python scripts/run_baselines.py
-python scripts/build_training_dataset.py
-python scripts/train_encoder.py
-python scripts/evaluate_encoder.py
-python scripts/build_ranking_dataset.py
-python scripts/train_ranker.py
-python scripts/run_hybrid_experiments.py
-python scripts/freeze_final_benchmark.py
-python scripts/run_final_benchmark.py --official
-python scripts/analyze_final_results.py
-python -m pytest -q
+python -m pip install -e ".[test,serve,lint]"
+python scripts/reproduce.py smoke
+python -m pytest -q tests --ignore=tests/e2e
+ruff format --check .
+ruff check .
 ```
+
+Для полного исследования установите `.[research]` и запускайте этапы через `python scripts/reproduce.py`: `data`, `classical`, `dense`, `symbolic`, `mining`, `finetuning`, `hybrid`. Ключ `--dry-run` показывает команды без выполнения. Точное воспроизведение зафиксированного итогового эксперимента требует тега `v1.0.0`, внешних данных и весов, а также явного `--allow-official`; официальный тест не служит для подбора параметров. Подробности для Windows и Linux, контрольные суммы и ограничения приведены в [руководстве по воспроизводимости](docs/reproducibility.md). [Новый независимый бенчмарк](docs/independent_benchmark.md) пока содержит только 12 непроверенных черновых запросов для пилота разметки: новых метрик и дообучения по нему нет.
+
+![Recall@10 всех 15 конфигураций](docs/assets/all_15_recall.png)
+
+![Сравнение стратегий negative mining](docs/assets/negative_mining.png)
+
+![Влияние нормализации математической нотации](docs/assets/notation_normalization.png)
+
+Дополнительные материалы: [аудит кода](reports/code_audit.md), [40 вопросов для собеседования](docs/interview_questions.md), [файл цитирования](CITATION.cff), [план независимого бенчмарка](docs/independent_benchmark.md) и [конфигурация публичного размещения](docs/public_deployment.md).
 
 Официальный прогон предназначен для **воспроизведения**, а не настройки параметров. Он может занимать много часов и требует закреплённых снимков моделей и обученных чекпоинтов. Лёгкий запуск сервиса требует только `[serve]`. Графики пересоздаются командой `python scripts/build_release_figures.py`. [Журнал этапов](docs/research_log.ru.md) сохраняет подробные команды.
 

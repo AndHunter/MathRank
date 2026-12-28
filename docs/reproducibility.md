@@ -11,7 +11,7 @@ Use Python 3.11 or newer. From the repository root on Linux/macOS:
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[serve,test,lint]'
+python -m pip install -e '.[serve,test,lint,research]'
 python scripts/reproduce.py smoke
 python scripts/reproduce.py service
 python -m pytest -q tests --ignore=tests/e2e
@@ -20,11 +20,11 @@ ruff check .
 python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
-On Windows PowerShell, replace activation with `.venv\Scripts\Activate.ps1`; use `python -m pip install -e ".[serve,test,lint]"`; run the subsequent commands unchanged. `docker compose up --build -d` is an alternative CPU service path. The default profile uses only the 48 original CC0 demo prompts in `data/demo/problems_v1.jsonl`, never official qrels.
+On Windows PowerShell, replace activation with `.venv\Scripts\Activate.ps1`; use `python -m pip install -e ".[serve,test,lint,research]"`; run the subsequent commands unchanged. For the service alone, `.[serve]` is sufficient. `docker compose up --build -d` is an alternative CPU service path. The default profile uses only the 48 original CC0 demo prompts in `data/demo/problems_v1.jsonl`, never official qrels.
 
 ## Research stages and prerequisites
 
-`scripts/reproduce.py STAGE [--dry-run]` prints and runs the named sequence, using the active Python and `PYTHONHASHSEED=0`. Run `--dry-run` first. The script does not silently download models for the service or run the sealed official benchmark. Install `.[research]` for frozen dense/ranking experiments and `.[training]` for fine-tuning. These groups are convenient version ranges, **not an exact lock**; `requirements-serving.lock` pins the CPU serving environment. Exact historical package versions, hardware and model revisions are recorded in the per-stage manifests and Stage 9 freeze. Research users should create an environment from those recorded versions if byte-level replication matters.
+`scripts/reproduce.py STAGE [--dry-run]` prints and runs the named sequence, using the active Python and `PYTHONHASHSEED=0`. Run `--dry-run` first. The script does not silently download models for the service or run the sealed official benchmark. Install `.[research]` for data/classical/symbolic work; add `.[dense]` for frozen vector inference, `.[training]` for fine-tuning, and `.[ranking]` for CatBoost. These groups are convenient version ranges, **not an exact lock**; `requirements-serving.lock` pins the CPU serving environment. Exact historical package versions, hardware and model revisions are recorded in the per-stage manifests and Stage 9 freeze. Research users should create an environment from those recorded versions if byte-level replication matters.
 
 | Stage | Command | Inputs / practical budget |
 | --- | --- | --- |

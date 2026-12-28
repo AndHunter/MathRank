@@ -1,0 +1,18 @@
+{
+  "queue_version": "pilot-v0",
+  "status": "lexical_screen_only",
+  "source_rows": {
+    "mathnet": 27817,
+    "mathnet_retrieve_corpus": 117088,
+    "baseline_dev_corpus": 360,
+    "baseline_dev_queries": 120,
+    "dense_dev_corpus": 240,
+    "dense_dev_queries": 80,
+    "demo_corpus": 48
+  },
+  "match_counts": {},
+  "matches": [],
+  "limitations": "Rare paraphrases and semantic equivalents may evade lexical screening; expert provenance review remains required.",
+  "queue_sha256": "a3c00122ff6698bdd7daa687bd328dec38f884d007f2c7bd556e0ab720326944",
+  "processed_manifest_sha256": "9bacd37e2ef55c0c51c8be77c37d5db04758dd951df53c092d3c2fa04c94bd4f"
+}

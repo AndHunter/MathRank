@@ -11,7 +11,8 @@ BASE = Path(__file__).resolve().parents[1] / "data/processed/training"
 
 
 @pytest.mark.skipif(
-    not (BASE / "manifest.json").exists(), reason="Build Stage 6 artifacts first"
+    not (BASE / "groups.parquet").exists() or not (BASE / "pairs.parquet").exists(),
+    reason="Build Stage 6 Parquet artifacts first; they are excluded from Git",
 )
 def test_training_manifest_and_balanced_design():
     manifest = json.loads((BASE / "manifest.json").read_text(encoding="utf-8"))
@@ -40,7 +41,9 @@ def test_training_manifest_and_balanced_design():
 
 
 @pytest.mark.skipif(
-    not (BASE / "manifest.json").exists(), reason="Build Stage 6 artifacts first"
+    not (BASE / "pairs.parquet").exists()
+    or not (BASE / "manual_review_queue.parquet").exists(),
+    reason="Build Stage 6 Parquet artifacts first; they are excluded from Git",
 )
 def test_real_review_queue_is_not_supervised():
     pairs = pd.read_parquet(BASE / "pairs.parquet")

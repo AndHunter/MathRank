@@ -12,17 +12,22 @@ LABELS = {"equivalent", "non_equivalent", "uncertain"}
 METHODS = {"same", "different", "uncertain"}
 
 
-def split_for_family(family_id: str) -> str:
-    value = (
-        int(
-            hashlib.sha256(f"mathrank-independent-v1:{family_id}".encode()).hexdigest()[
-                :8
-            ],
-            16,
-        )
-        % 10
+def family_splits(families: list[str]) -> dict[str, str]:
+    unique = sorted(
+        set(families),
+        key=lambda family: hashlib.sha256(
+            f"mathrank-independent-v1:{family}".encode()
+        ).hexdigest(),
     )
-    return "train" if value < 6 else "dev" if value < 8 else "test"
+    n = len(unique)
+    if n < 3:
+        raise ValueError("At least three independent families are required")
+    train_end = max(1, round(0.6 * n))
+    dev_end = min(n - 1, train_end + max(1, round(0.2 * n)))
+    return {
+        family: "train" if index < train_end else "dev" if index < dev_end else "test"
+        for index, family in enumerate(unique)
+    }
 
 
 def validate_review(review: dict, queue: dict) -> dict[tuple[str, str], dict]:
@@ -68,6 +73,7 @@ def export(queue: dict, first: dict, second: dict) -> dict:
     left = validate_review(first, queue)
     right = validate_review(second, queue)
     eligible, adjudication, qrels = [], [], []
+    splits = family_splits([q["family_id"] for q in queue["queries"]])
     for query in queue["queries"]:
         qid = query["query_id"]
         ids = [(qid, c["document_id"]) for c in query["candidates"]]
@@ -96,7 +102,7 @@ def export(queue: dict, first: dict, second: dict) -> dict:
         if not positive:
             adjudication.append({"query_id": qid, "issue": "no agreed positive"})
             continue
-        split = split_for_family(query["family_id"])
+        split = splits[query["family_id"]]
         eligible.append(
             {
                 "query_id": qid,
@@ -140,8 +146,8 @@ def main() -> None:
     second = json.loads(args.review_2.read_text(encoding="utf-8"))
     result = export(queue, first, second)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    args.output.write_bytes(
+        (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
     print(
         f"Eligible queries: {len(result['eligible_queries'])}; adjudication items: {len(result['adjudication'])}"

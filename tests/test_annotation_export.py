@@ -3,9 +3,12 @@
 import json
 from pathlib import Path
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 import pytest
 
-from scripts.export_annotations import export, split_for_family
+from scripts.audit_annotation_queue import screen
+from scripts.export_annotations import export, family_splits
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,4 +54,29 @@ def test_disagreement_excludes_entire_query_from_qrels():
     assert not any(row["query_id"] == "q01" for row in result["qrels"])
     assert result["adjudication"][0]["query_id"] == "q01"
     assert {row["split"] for row in result["qrels"]} <= {"train", "dev", "test"}
-    assert split_for_family("linear_system") == split_for_family("linear_system")
+    families = [row["family_id"] for row in queue["queries"]]
+    assert set(family_splits(families).values()) == {"train", "dev", "test"}
+    assert family_splits(families) == family_splits(list(reversed(families)))
+
+
+def test_leakage_screen_catches_exact_text_without_word_tokens(tmp_path):
+    queue = {
+        "version": "test",
+        "queries": [
+            {
+                "query_id": "q",
+                "text": "x=1",
+                "candidates": [{"document_id": "d", "text": "y=2"}],
+            }
+        ],
+    }
+    source = tmp_path / "source.parquet"
+    pq.write_table(
+        pa.Table.from_pylist(
+            [{"id": "external", "raw_text": "x=1", "match_text": "x=1"}]
+        ),
+        source,
+    )
+    result = screen(queue, {"source": source})
+    assert result["match_counts"] == {"exact_text": 1}
+    assert result["matches"][0]["draft_id"] == "q"

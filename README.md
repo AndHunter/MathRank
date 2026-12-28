@@ -115,14 +115,14 @@ For Docker: `docker compose up --build -d`, then open the same local URL. Docker
 Python **3.11** is recommended for the pinned CPU Docker image. Run commands from the repository root. Full research reproduction requires sufficient disk/RAM and a separate, explicit download of pinned upstream datasets and model weights; these are **not** in Git. Consult each source's license and attribution before redistribution.
 
 ```bash
-python -m pip install -e ".[test,serve,lint]"
+python -m pip install -e ".[test,serve,lint,research]"
 python scripts/reproduce.py smoke
 python -m pytest -q tests --ignore=tests/e2e
 ruff format --check .
 ruff check .
 ```
 
-For research, install `.[research]` and run named stages with `scripts/reproduce.py`: `data`, `classical`, `dense`, `symbolic`, `mining`, `finetuning`, and `hybrid`. Use `--dry-run` to list commands. The sealed official stage needs tag `v1.0.0`, external pinned artifacts, and an explicit `--allow-official` flag. The [reproducibility guide](docs/reproducibility.md) explains the clean-clone procedure, Windows commands, resource needs and the historical code-hash boundary. The final benchmark is a **reproduction command**, not a tuning loop. Regenerate publication figures from saved CSVs with `python scripts/build_release_figures.py` and `python scripts/build_portfolio_figures.py`. The [research log](docs/research_log.ru.md) retains stage-by-stage artifact paths. A [new independent benchmark](docs/independent_benchmark.md) has an unreviewed 12-query annotation pilot; it does not yet support new quality claims or fine-tuning.
+For research, install `.[research]` and run named stages with `scripts/reproduce.py`: `data`, `classical`, `symbolic`, and `mining`. Dense inference additionally needs `.[dense]`, fine-tuning `.[training]`, and hybrid ranking `.[ranking]`. Use `--dry-run` to list commands. The sealed official stage needs tag `v1.0.0`, external pinned artifacts, and an explicit `--allow-official` flag. The [reproducibility guide](docs/reproducibility.md) explains the clean-clone procedure, Windows commands, resource needs and the historical code-hash boundary. The final benchmark is a **reproduction command**, not a tuning loop. Regenerate publication figures from saved CSVs with `python scripts/build_release_figures.py` and `python scripts/build_portfolio_figures.py`. The [research log](docs/research_log.ru.md) retains stage-by-stage artifact paths. A [new independent benchmark](docs/independent_benchmark.md) has an unreviewed 12-query annotation pilot; it does not yet support new quality claims or fine-tuning.
 
 See also the [Stage 12 code audit](reports/code_audit.md), [interview Q&A](docs/interview_questions.md), [citation file](CITATION.cff), and [self-hosted public deployment guide](docs/public_deployment.md).
 

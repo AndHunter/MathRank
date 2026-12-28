@@ -1,0 +1,9 @@
+{
+  "sparse_rescues_dense": 2738,
+  "dense_rescues_sparse": 46,
+  "symbolic_rescues_both": 379,
+  "hybrid_loses_to_component": 2681,
+  "reranker_improves_rrf": 223,
+  "reranker_hurts_rrf": 898,
+  "hybrid_near_miss_top1_and_hard_miss": 2445
+}

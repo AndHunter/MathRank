@@ -1,0 +1,572 @@
+group_id,query,candidate_source_task_id,candidate_text,method,rank,score,verification_method,review_status,review_note
+ec8a61373ea2c0b6aed9,Rewrite $\left(x + 1004 y\right)^{2}$ in an equivalent simplified form.,0fyn,"Problem:
+Finde alle Funktionen $f: \mathbb{R} \rightarrow \mathbb{R}$, die für alle reellen $x, y$ die folgende Gleichung erfüllen:
+$$
+f\left(x^{4}+y^{4}\right)=x f\left(x^{3}\right)+y^{2} f\left(y^{2}\right)
+$$",bm25,1,18.26274871826172,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+ec8a61373ea2c0b6aed9,Rewrite $\left(x + 1004 y\right)^{2}$ in an equivalent simplified form.,0hp6,"Problem:
+
+a. Prove that for all real numbers $x$ and $y$,
+$$
+x^{2}-2 y^{2}=-\left[(x+2 y)^{2}-2(x+y)^{2}\right] .
+$$
+
+b. How many positive integer solutions does the equation $x^{2}-2 y^{2}=1$ have?
+
+c. How many positive integer solutions does the equation $x^{2}-2 y^{2}=5$ have?",math_bm25,1,44.99238586425781,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+ec8a61373ea2c0b6aed9,Rewrite $\left(x + 1004 y\right)^{2}$ in an equivalent simplified form.,024v,"Problem:
+
+Se $x + y = 1$ e $x^{2} + y^{2} = 2$, calcule $x^{3} + y^{3}$.",e5,1,0.8814929723739624,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+ec8a61373ea2c0b6aed9,Rewrite $\left(x + 1004 y\right)^{2}$ in an equivalent simplified form.,0i32,"Problem:
+What is the sum of the coefficients of the expansion $(x+2y-1)^6$?",symbolic,1,0.5192307692307693,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2a81e3b4732c01d42521,Give a simplified expression equivalent to $\left(366 x - y\right)^{2}$.,08nt,"Problem:
+Find the largest possible value of the expression $\left|\sqrt{x^{2}+4x+8}-\sqrt{x^{2}+8x+17}\right|$ where $x$ is a real number.",bm25,1,19.90488052368164,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2a81e3b4732c01d42521,Give a simplified expression equivalent to $\left(366 x - y\right)^{2}$.,03hx,"Problem:
+Let $P(x, y)$ be a polynomial in two variables $x, y$ such that $P(x, y) = P(y, x)$ for every $x, y$ (for example, the polynomial $x^{2} - 2 x y + y^{2}$ satisfies this condition). Given that $(x - y)$ is a factor of $P(x, y)$, show that $(x - y)^{2}$ is a factor of $P(x, y)$.",math_bm25,1,49.26890182495117,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2a81e3b4732c01d42521,Give a simplified expression equivalent to $\left(366 x - y\right)^{2}$.,0aor,"Problem:
+Solve the system of equations:
+$$
+\left\{\begin{array}{l}
+x + y + \sqrt{x y} = 28 \\
+x^{2} + y^{2} + x y = 336
+\end{array}\right.
+$$",e5,1,0.8707271218299866,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2a81e3b4732c01d42521,Give a simplified expression equivalent to $\left(366 x - y\right)^{2}$.,0bbu,"Find all the functions $f: \mathbb{Z} \to \mathbb{N}$ fulfilling the conditions:
+i) $f(m+n) = f(m)+f(n)+2mn$, for every integers $m, n$;
+ii) $f(f(x))-f(1)$ is a perfect square for each integer $x$.",symbolic,1,0.5217948717948718,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+888e42a685db1cf821ae,Simplify $\left(394 x - 6 y\right) \left(394 x + 6 y\right)$.,025t,"Problem:
+Se $(x, y)$ é uma solução do sistema
+$$
+\left\{\begin{array}{l}
+x y=6 \\
+x^{2} y+x y^{2}+x+y=63
+\end{array}\right.
+$$
+determine o valor de $x^{2}+y^{2}$.",bm25,1,17.518434524536133,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+888e42a685db1cf821ae,Simplify $\left(394 x - 6 y\right) \left(394 x + 6 y\right)$.,0amw,"Problem:
+Let $f$ be a quadratic function of $x$. If $2y$ is a root of $f(x-y)$, and $3y$ is a root of $f(x+y)$, what is the product of the roots of $f(x)$?
+
+(a) $6y^{2}$
+(b) $5y^{2}$
+(c) $4y^{2}$
+(d) $3y^{2}$",math_bm25,1,36.22318649291992,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+888e42a685db1cf821ae,Simplify $\left(394 x - 6 y\right) \left(394 x + 6 y\right)$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8865250945091248,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+888e42a685db1cf821ae,Simplify $\left(394 x - 6 y\right) \left(394 x + 6 y\right)$.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.4680253284501088,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0acc74b4294f43752b46,Rewrite $\left(x + 34 y\right) \left(x + 951 y\right)$ in an equivalent simplified form.,0cb4,"Find the real numbers $x$, $y$, $z > 0$ for which
+$$
+xyz \le \min \left\{ 4 \left(x - \frac{1}{y}\right), 4 \left(y - \frac{1}{z}\right), 4 \left(z - \frac{1}{x}\right) \right\}.
+$$",bm25,1,17.16658592224121,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0acc74b4294f43752b46,Rewrite $\left(x + 34 y\right) \left(x + 951 y\right)$ in an equivalent simplified form.,0f8z,"Problem:
+
+Find the least possible value of $(x + y)(y + z)$ for positive reals satisfying $(x + y + z)xyz = 1$.",math_bm25,1,34.258460998535156,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0acc74b4294f43752b46,Rewrite $\left(x + 34 y\right) \left(x + 951 y\right)$ in an equivalent simplified form.,0iww,"Problem:
+Simplify: $i^{0} + i^{1} + \cdots + i^{2009}$.",e5,1,0.8759594559669495,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0acc74b4294f43752b46,Rewrite $\left(x + 34 y\right) \left(x + 951 y\right)$ in an equivalent simplified form.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.5076848537938016,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+97943819ddf74c3518fe,Simplify $1432 x + 47256 y$.,0iww,"Problem:
+Simplify: $i^{0} + i^{1} + \cdots + i^{2009}$.",bm25,1,11.04270076751709,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+97943819ddf74c3518fe,Simplify $1432 x + 47256 y$.,0iw8,"Problem:
+
+If $\tan x + \tan y = 4$ and $\cot x + \cot y = 5$, compute $\tan(x+y)$.",math_bm25,1,15.732392311096191,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+97943819ddf74c3518fe,Simplify $1432 x + 47256 y$.,0ici,"Problem:
+Simplify $\prod_{k=1}^{2004} \sin (2 \pi k / 4009)$.",e5,1,0.8695015907287598,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+97943819ddf74c3518fe,Simplify $1432 x + 47256 y$.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f3ea24e6782885653ba0,Give a simplified expression equivalent to $64 x + 1280 y$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,14.230037689208984,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f3ea24e6782885653ba0,Give a simplified expression equivalent to $64 x + 1280 y$.,0idw,"Problem:
+Let $x$ be a real number such that $x^{3} + 4x = 8$. Determine the value of $x^{7} + 64x^{2}$.",math_bm25,1,22.541940689086914,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f3ea24e6782885653ba0,Give a simplified expression equivalent to $64 x + 1280 y$.,04c7,Calculate $144^{\log_5 1000} : 10^{6\log_5 12}$.,e5,1,0.8530653119087219,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f3ea24e6782885653ba0,Give a simplified expression equivalent to $64 x + 1280 y$.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+682cf405fc5642d6dd88,Give a simplified expression equivalent to $8 x + 26 y + \left(x + 623 y\right)^{2}$.,08nt,"Problem:
+Find the largest possible value of the expression $\left|\sqrt{x^{2}+4x+8}-\sqrt{x^{2}+8x+17}\right|$ where $x$ is a real number.",bm25,1,23.81704330444336,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+682cf405fc5642d6dd88,Give a simplified expression equivalent to $8 x + 26 y + \left(x + 623 y\right)^{2}$.,031m,"Problem:
+Find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ such that
+$$
+f\left(x^{2}+y+f(y)\right)=2 y+(f(x))^{2}
+$$
+for any $x, y \in \mathbb{R}$.",math_bm25,1,49.09401321411133,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+682cf405fc5642d6dd88,Give a simplified expression equivalent to $8 x + 26 y + \left(x + 623 y\right)^{2}$.,0imi,"Problem:
+
+Two real numbers $x$ and $y$ are such that $8 y^{4} + 4 x^{2} y^{2} + 4 x y^{2} + 2 x^{3} + 2 y^{2} + 2 x = x^{2} + 1$. Find all possible values of $x + 2 y^{2}$.",e5,1,0.8794366717338562,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+682cf405fc5642d6dd88,Give a simplified expression equivalent to $8 x + 26 y + \left(x + 623 y\right)^{2}$.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.4510383582764712,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+458749b01eb6a565b9d2,Simplify $18937 x^{2} + 14714 x y + 264 y^{2}$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",bm25,1,12.672531127929688,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+458749b01eb6a565b9d2,Simplify $18937 x^{2} + 14714 x y + 264 y^{2}$.,0ebl,"Problem:
+
+Za realni števili $x$ in $y$ velja
+$$
+x^{3}+x^{2}+x y+x+y+2=0 \quad \text{in} \quad y^{3}-y^{2}+3 y-x=0
+$$
+Določi vrednost izraza $x-y$.",math_bm25,1,47.57342529296875,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+458749b01eb6a565b9d2,Simplify $18937 x^{2} + 14714 x y + 264 y^{2}$.,0i1k,"Problem:
+Find $x-y$, given that $x^{4} = y^{4} + 24$, $x^{2} + y^{2} = 6$, and $x + y = 3$.",e5,1,0.8780274391174316,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+458749b01eb6a565b9d2,Simplify $18937 x^{2} + 14714 x y + 264 y^{2}$.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5688284598488248,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+43b3039d022d76976da8,Give a simplified expression equivalent to $\left(x + 720 y\right)^{2}$.,08nt,"Problem:
+Find the largest possible value of the expression $\left|\sqrt{x^{2}+4x+8}-\sqrt{x^{2}+8x+17}\right|$ where $x$ is a real number.",bm25,1,19.90488052368164,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+43b3039d022d76976da8,Give a simplified expression equivalent to $\left(x + 720 y\right)^{2}$.,0hp6,"Problem:
+
+a. Prove that for all real numbers $x$ and $y$,
+$$
+x^{2}-2 y^{2}=-\left[(x+2 y)^{2}-2(x+y)^{2}\right] .
+$$
+
+b. How many positive integer solutions does the equation $x^{2}-2 y^{2}=1$ have?
+
+c. How many positive integer solutions does the equation $x^{2}-2 y^{2}=5$ have?",math_bm25,1,45.37240982055664,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+43b3039d022d76976da8,Give a simplified expression equivalent to $\left(x + 720 y\right)^{2}$.,0110,"Problem:
+For all positive real numbers $x$ and $y$ let
+$$
+f(x, y) = \min \left(x, \frac{y}{x^{2} + y^{2}}\right).
+$$
+Show that there exist $x_{0}$ and $y_{0}$ such that $f(x, y) \leqslant f\left(x_{0}, y_{0}\right)$ for all positive $x$ and $y$, and find $f\left(x_{0}, y_{0}\right)$.",e5,1,0.8862085342407227,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+43b3039d022d76976da8,Give a simplified expression equivalent to $\left(x + 720 y\right)^{2}$.,0i32,"Problem:
+What is the sum of the coefficients of the expansion $(x+2y-1)^6$?",symbolic,1,0.5192307692307693,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d0931de3c7387747c1e0,Simplify $1048576 x^{2} - 2048 x y + y^{2}$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",bm25,1,12.672531127929688,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d0931de3c7387747c1e0,Simplify $1048576 x^{2} - 2048 x y + y^{2}$.,0ebl,"Problem:
+
+Za realni števili $x$ in $y$ velja
+$$
+x^{3}+x^{2}+x y+x+y+2=0 \quad \text{in} \quad y^{3}-y^{2}+3 y-x=0
+$$
+Določi vrednost izraza $x-y$.",math_bm25,1,52.867095947265625,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d0931de3c7387747c1e0,Simplify $1048576 x^{2} - 2048 x y + y^{2}$.,0iww,"Problem:
+Simplify: $i^{0} + i^{1} + \cdots + i^{2009}$.",e5,1,0.8817474246025085,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d0931de3c7387747c1e0,Simplify $1048576 x^{2} - 2048 x y + y^{2}$.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.5521535212532531,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+77475aa19917f45919c7,Rewrite $356409 x^{2} - 196 y^{2}$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,14.043025016784668,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+77475aa19917f45919c7,Rewrite $356409 x^{2} - 196 y^{2}$ in an equivalent simplified form.,0hp6,"Problem:
+
+a. Prove that for all real numbers $x$ and $y$,
+$$
+x^{2}-2 y^{2}=-\left[(x+2 y)^{2}-2(x+y)^{2}\right] .
+$$
+
+b. How many positive integer solutions does the equation $x^{2}-2 y^{2}=1$ have?
+
+c. How many positive integer solutions does the equation $x^{2}-2 y^{2}=5$ have?",math_bm25,1,41.986534118652344,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+77475aa19917f45919c7,Rewrite $356409 x^{2} - 196 y^{2}$ in an equivalent simplified form.,0ici,"Problem:
+Simplify $\prod_{k=1}^{2004} \sin (2 \pi k / 4009)$.",e5,1,0.8705090284347534,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+77475aa19917f45919c7,Rewrite $356409 x^{2} - 196 y^{2}$ in an equivalent simplified form.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5669909899500739,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d869be3a7c55264f415c,Rewrite $\left(x + 11 y\right) \left(x + 1557 y\right)$ in an equivalent simplified form.,0hta,"Problem:
+Prove that
+$$
+tan \left(\frac{3 \pi}{11}\right)+4 \sin \left(\frac{2 \pi}{11}\right)=\sqrt{11}
+$$",bm25,1,17.514476776123047,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d869be3a7c55264f415c,Rewrite $\left(x + 11 y\right) \left(x + 1557 y\right)$ in an equivalent simplified form.,0f8z,"Problem:
+
+Find the least possible value of $(x + y)(y + z)$ for positive reals satisfying $(x + y + z)xyz = 1$.",math_bm25,1,34.258460998535156,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d869be3a7c55264f415c,Rewrite $\left(x + 11 y\right) \left(x + 1557 y\right)$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8772163987159729,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+d869be3a7c55264f415c,Rewrite $\left(x + 11 y\right) \left(x + 1557 y\right)$ in an equivalent simplified form.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.5076848537938016,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f25e427f8bbc4ad2daca,Rewrite $557 x + 15680 y$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,12.674504280090332,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f25e427f8bbc4ad2daca,Rewrite $557 x + 15680 y$ in an equivalent simplified form.,0izy,"Problem:
+Find two lines of symmetry of the graph of the function $y = x + \frac{1}{x}$. Express your answer as two equations of the form $y = a x + b$.",math_bm25,1,18.534374237060547,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f25e427f8bbc4ad2daca,Rewrite $557 x + 15680 y$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8788144588470459,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f25e427f8bbc4ad2daca,Rewrite $557 x + 15680 y$ in an equivalent simplified form.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9f3af83e21c97687801e,Rewrite $352 x + 7744 y$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,12.674504280090332,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9f3af83e21c97687801e,Rewrite $352 x + 7744 y$ in an equivalent simplified form.,0izy,"Problem:
+Find two lines of symmetry of the graph of the function $y = x + \frac{1}{x}$. Express your answer as two equations of the form $y = a x + b$.",math_bm25,1,18.534374237060547,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9f3af83e21c97687801e,Rewrite $352 x + 7744 y$ in an equivalent simplified form.,0i7l,"Problem:
+Simplify $\sqrt[2003]{2 \sqrt{11}-3 \sqrt{5}} \cdot \sqrt[4006]{89+12 \sqrt{55}}$.",e5,1,0.8648327589035034,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9f3af83e21c97687801e,Rewrite $352 x + 7744 y$ in an equivalent simplified form.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0a53ac3be1d5fa2ff427,Give a simplified expression equivalent to $x^{2} + 3262 x y + 31 x + 2660161 y^{2} + 31 y$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,16.1796932220459,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0a53ac3be1d5fa2ff427,Give a simplified expression equivalent to $x^{2} + 3262 x y + 31 x + 2660161 y^{2} + 31 y$.,024v,"Problem:
+
+Se $x + y = 1$ e $x^{2} + y^{2} = 2$, calcule $x^{3} + y^{3}$.",e5,1,0.8814302086830139,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+0a53ac3be1d5fa2ff427,Give a simplified expression equivalent to $x^{2} + 3262 x y + 31 x + 2660161 y^{2} + 31 y$.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5349894717530557,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+02dcc3d398333c105291,Simplify $29628 x^{2} + 34908 x y + 399 y^{2}$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",bm25,1,12.672531127929688,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+02dcc3d398333c105291,Simplify $29628 x^{2} + 34908 x y + 399 y^{2}$.,0ebl,"Problem:
+
+Za realni števili $x$ in $y$ velja
+$$
+x^{3}+x^{2}+x y+x+y+2=0 \quad \text{in} \quad y^{3}-y^{2}+3 y-x=0
+$$
+Določi vrednost izraza $x-y$.",math_bm25,1,47.57342529296875,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+02dcc3d398333c105291,Simplify $29628 x^{2} + 34908 x y + 399 y^{2}$.,0i1k,"Problem:
+Find $x-y$, given that $x^{4} = y^{4} + 24$, $x^{2} + y^{2} = 6$, and $x + y = 3$.",e5,1,0.8818883299827576,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+02dcc3d398333c105291,Simplify $29628 x^{2} + 34908 x y + 399 y^{2}$.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5688284598488248,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+3efb890325d2165a3ca1,Give a simplified expression equivalent to $x^{2} + 1220 x y + 372100 y^{2}$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,16.1796932220459,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+3efb890325d2165a3ca1,Give a simplified expression equivalent to $x^{2} + 1220 x y + 372100 y^{2}$.,0iir,"Problem:
+Find all real solutions $(x, y)$ of the system $x^{2}+y=12=y^{2}+x$.",e5,1,0.8794339895248413,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+3efb890325d2165a3ca1,Give a simplified expression equivalent to $x^{2} + 1220 x y + 372100 y^{2}$.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.5521535212532531,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2c7c817d0a90b9d4e059,Simplify $243049 x^{2} - 986 x y + y^{2}$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",bm25,1,12.672531127929688,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2c7c817d0a90b9d4e059,Simplify $243049 x^{2} - 986 x y + y^{2}$.,0ebl,"Problem:
+
+Za realni števili $x$ in $y$ velja
+$$
+x^{3}+x^{2}+x y+x+y+2=0 \quad \text{in} \quad y^{3}-y^{2}+3 y-x=0
+$$
+Določi vrednost izraza $x-y$.",math_bm25,1,52.867095947265625,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+2c7c817d0a90b9d4e059,Simplify $243049 x^{2} - 986 x y + y^{2}$.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.5521535212532531,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+a3b8d34366b2e476e03a,Rewrite $2399401 x^{2} - 441 y^{2}$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,14.043025016784668,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+a3b8d34366b2e476e03a,Rewrite $2399401 x^{2} - 441 y^{2}$ in an equivalent simplified form.,0hp6,"Problem:
+
+a. Prove that for all real numbers $x$ and $y$,
+$$
+x^{2}-2 y^{2}=-\left[(x+2 y)^{2}-2(x+y)^{2}\right] .
+$$
+
+b. How many positive integer solutions does the equation $x^{2}-2 y^{2}=1$ have?
+
+c. How many positive integer solutions does the equation $x^{2}-2 y^{2}=5$ have?",math_bm25,1,41.986534118652344,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+a3b8d34366b2e476e03a,Rewrite $2399401 x^{2} - 441 y^{2}$ in an equivalent simplified form.,0ici,"Problem:
+Simplify $\prod_{k=1}^{2004} \sin (2 \pi k / 4009)$.",e5,1,0.8767504692077637,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+a3b8d34366b2e476e03a,Rewrite $2399401 x^{2} - 441 y^{2}$ in an equivalent simplified form.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5669909899500739,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b66f35ab44d659396b27,Simplify $\left(x + 2 y\right) \left(x + 1113 y\right)$.,0fyn,"Problem:
+Finde alle Funktionen $f: \mathbb{R} \rightarrow \mathbb{R}$, die für alle reellen $x, y$ die folgende Gleichung erfüllen:
+$$
+f\left(x^{4}+y^{4}\right)=x f\left(x^{3}\right)+y^{2} f\left(y^{2}\right)
+$$",bm25,1,18.26274871826172,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b66f35ab44d659396b27,Simplify $\left(x + 2 y\right) \left(x + 1113 y\right)$.,0ej0,"Problem:
+
+Naj za števili $x$ in $y$ velja zveza $(x+2y)^2 - 3y(y-1) = (2x+y)^2 - 3x(x+1)$. Kolikšna je njuna vsota $x+y$?
+
+(A) $-100$
+(B) $-1$
+(C) $0$
+(D) $1$
+(E) se ne da enolično določiti",math_bm25,1,38.4346923828125,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b66f35ab44d659396b27,Simplify $\left(x + 2 y\right) \left(x + 1113 y\right)$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8869292736053467,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b66f35ab44d659396b27,Simplify $\left(x + 2 y\right) \left(x + 1113 y\right)$.,0hip,"Problem:
+Prove that
+$$
+n(n+1)(2 n+1)
+$$
+is always divisible by $6$, for $n$ a positive integer.",symbolic,1,0.5749070736846347,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b47e7e86a9c409cef964,Give a simplified expression equivalent to $1332 x + 5673 y$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,14.230037689208984,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b47e7e86a9c409cef964,Give a simplified expression equivalent to $1332 x + 5673 y$.,0l9l,"Find the least value and the greatest value of the expression
+$$
+P = x + y
+$$
+where $x, y$ are real numbers satisfying the condition
+$$
+x - 3\sqrt{x + 1} = 3\sqrt{y + 2} - y.
+$$",math_bm25,1,20.66225242614746,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b47e7e86a9c409cef964,Give a simplified expression equivalent to $1332 x + 5673 y$.,0i7l,"Problem:
+Simplify $\sqrt[2003]{2 \sqrt{11}-3 \sqrt{5}} \cdot \sqrt[4006]{89+12 \sqrt{55}}$.",e5,1,0.8541222810745239,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+b47e7e86a9c409cef964,Give a simplified expression equivalent to $1332 x + 5673 y$.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f4a0cb05c9839786ea7c,Give a simplified expression equivalent to $1855 x + 38955 y$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,14.230037689208984,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f4a0cb05c9839786ea7c,Give a simplified expression equivalent to $1855 x + 38955 y$.,0l9l,"Find the least value and the greatest value of the expression
+$$
+P = x + y
+$$
+where $x, y$ are real numbers satisfying the condition
+$$
+x - 3\sqrt{x + 1} = 3\sqrt{y + 2} - y.
+$$",math_bm25,1,20.66225242614746,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f4a0cb05c9839786ea7c,Give a simplified expression equivalent to $1855 x + 38955 y$.,0i7l,"Problem:
+Simplify $\sqrt[2003]{2 \sqrt{11}-3 \sqrt{5}} \cdot \sqrt[4006]{89+12 \sqrt{55}}$.",e5,1,0.8577078580856323,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f4a0cb05c9839786ea7c,Give a simplified expression equivalent to $1855 x + 38955 y$.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+975481ed458684bc6967,Rewrite $x^{2} + 1906 x y + 14 x + 908209 y^{2} + 29 y$ in an equivalent simplified form.,0hib,"The positive integers $x$, $y$ satisfy the conditions:
+$$
+\{\sqrt{x^2 + 2y}\} > \frac{2}{3}, \{\sqrt{y^2 + 2x}\} > \frac{2}{3}.
+$$
+Prove that $x = y$.
+Here, $\{a\} \in [0; 1)$ denotes the fractional part of the number $a$, that is, there exists an integer $n$ for which the equality $a = n + \{a\}$ holds. For example, $\{3.14\} = 0.14$.",bm25,1,16.48546028137207,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+975481ed458684bc6967,Rewrite $x^{2} + 1906 x y + 14 x + 908209 y^{2} + 29 y$ in an equivalent simplified form.,0ebl,"Problem:
+
+Za realni števili $x$ in $y$ velja
+$$
+x^{3}+x^{2}+x y+x+y+2=0 \quad \text{in} \quad y^{3}-y^{2}+3 y-x=0
+$$
+Določi vrednost izraza $x-y$.",math_bm25,1,51.36770248413086,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+975481ed458684bc6967,Rewrite $x^{2} + 1906 x y + 14 x + 908209 y^{2} + 29 y$ in an equivalent simplified form.,0iww,"Problem:
+Simplify: $i^{0} + i^{1} + \cdots + i^{2009}$.",e5,1,0.8799416422843933,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+975481ed458684bc6967,Rewrite $x^{2} + 1906 x y + 14 x + 908209 y^{2} + 29 y$ in an equivalent simplified form.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5167089287666304,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+13d48d4adcbd94a76c60,Give a simplified expression equivalent to $\left(34 x + 3 y\right) \left(1954 x + 26 y\right)$.,0iff,"Problem:
+There are three pairs of real numbers $\left(x_{1}, y_{1}\right),\left(x_{2}, y_{2}\right)$, and $\left(x_{3}, y_{3}\right)$ that satisfy both $x^{3}-3 x y^{2}=2005$ and $y^{3}-3 x^{2} y=2004$. Compute $\left(1-\frac{x_{1}}{y_{1}}\right)\left(1-\frac{x_{2}}{y_{2}}\right)\left(1-\frac{x_{3}}{y_{3}}\right)$.",bm25,1,19.37109375,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+13d48d4adcbd94a76c60,Give a simplified expression equivalent to $\left(34 x + 3 y\right) \left(1954 x + 26 y\right)$.,0b9o,"Find the real numbers $x$ and $y$ such that
+$$
+(x^2 - x + 1)(3y^2 - 2y + 3) - 2 = 0.
+$$",math_bm25,1,37.0435791015625,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+13d48d4adcbd94a76c60,Give a simplified expression equivalent to $\left(34 x + 3 y\right) \left(1954 x + 26 y\right)$.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.4556070277965141,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+6fc7602df7d6142ce002,Simplify $\left(x + 283 y\right)^{2}$.,0fyn,"Problem:
+Finde alle Funktionen $f: \mathbb{R} \rightarrow \mathbb{R}$, die für alle reellen $x, y$ die folgende Gleichung erfüllen:
+$$
+f\left(x^{4}+y^{4}\right)=x f\left(x^{3}\right)+y^{2} f\left(y^{2}\right)
+$$",bm25,1,18.26274871826172,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+6fc7602df7d6142ce002,Simplify $\left(x + 283 y\right)^{2}$.,0hp6,"Problem:
+
+a. Prove that for all real numbers $x$ and $y$,
+$$
+x^{2}-2 y^{2}=-\left[(x+2 y)^{2}-2(x+y)^{2}\right] .
+$$
+
+b. How many positive integer solutions does the equation $x^{2}-2 y^{2}=1$ have?
+
+c. How many positive integer solutions does the equation $x^{2}-2 y^{2}=5$ have?",math_bm25,1,44.99238586425781,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+6fc7602df7d6142ce002,Simplify $\left(x + 283 y\right)^{2}$.,0aor,"Problem:
+Solve the system of equations:
+$$
+\left\{\begin{array}{l}
+x + y + \sqrt{x y} = 28 \\
+x^{2} + y^{2} + x y = 336
+\end{array}\right.
+$$",e5,1,0.9056011438369751,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+6fc7602df7d6142ce002,Simplify $\left(x + 283 y\right)^{2}$.,0i32,"Problem:
+What is the sum of the coefficients of the expansion $(x+2y-1)^6$?",symbolic,1,0.5192307692307693,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e304617022732fb06145,Simplify $\left(783 x - y\right)^{2}$.,0fyn,"Problem:
+Finde alle Funktionen $f: \mathbb{R} \rightarrow \mathbb{R}$, die für alle reellen $x, y$ die folgende Gleichung erfüllen:
+$$
+f\left(x^{4}+y^{4}\right)=x f\left(x^{3}\right)+y^{2} f\left(y^{2}\right)
+$$",bm25,1,18.26274871826172,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e304617022732fb06145,Simplify $\left(783 x - y\right)^{2}$.,03hx,"Problem:
+Let $P(x, y)$ be a polynomial in two variables $x, y$ such that $P(x, y) = P(y, x)$ for every $x, y$ (for example, the polynomial $x^{2} - 2 x y + y^{2}$ satisfies this condition). Given that $(x - y)$ is a factor of $P(x, y)$, show that $(x - y)^{2}$ is a factor of $P(x, y)$.",math_bm25,1,48.58095932006836,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e304617022732fb06145,Simplify $\left(783 x - y\right)^{2}$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8759080767631531,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e304617022732fb06145,Simplify $\left(783 x - y\right)^{2}$.,0bbu,"Find all the functions $f: \mathbb{Z} \to \mathbb{N}$ fulfilling the conditions:
+i) $f(m+n) = f(m)+f(n)+2mn$, for every integers $m, n$;
+ii) $f(f(x))-f(1)$ is a perfect square for each integer $x$.",symbolic,1,0.5217948717948718,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+cb078397e9aac1c93739,Rewrite $\left(1885 x - 35 y\right) \left(1885 x + 35 y\right)$ in an equivalent simplified form.,0cb4,"Find the real numbers $x$, $y$, $z > 0$ for which
+$$
+xyz \le \min \left\{ 4 \left(x - \frac{1}{y}\right), 4 \left(y - \frac{1}{z}\right), 4 \left(z - \frac{1}{x}\right) \right\}.
+$$",bm25,1,17.16658592224121,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+cb078397e9aac1c93739,Rewrite $\left(1885 x - 35 y\right) \left(1885 x + 35 y\right)$ in an equivalent simplified form.,0h4i,"**Can real numbers $x$, $y$, $z$ satisfy**
+$$
+\frac{1}{(x-y)(x+y)} + \frac{1}{(y-z)(y+z)} + \frac{1}{(z-x)(z+x)} = 0?
+$$",math_bm25,1,35.56095504760742,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+cb078397e9aac1c93739,Rewrite $\left(1885 x - 35 y\right) \left(1885 x + 35 y\right)$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8736202716827393,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+cb078397e9aac1c93739,Rewrite $\left(1885 x - 35 y\right) \left(1885 x + 35 y\right)$ in an equivalent simplified form.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.4680253284501088,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+364b1132044d068a0fbb,Rewrite $\left(x + 12 y\right) \left(x + 1812 y\right)$ in an equivalent simplified form.,0i0e,"Problem:
+Find all the roots of $\left(x^{2}+3 x+2\right)\left(x^{2}-7 x+12\right)\left(x^{2}-2 x-1\right)+24=0$.",bm25,1,18.285964965820312,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+364b1132044d068a0fbb,Rewrite $\left(x + 12 y\right) \left(x + 1812 y\right)$ in an equivalent simplified form.,03f1,"Find all pairs $(x, y)$ of real numbers for which
+$$
+4y^4 + x^4 + 12y^3 + 5x^2(y^2 + 1) + y^2 + 4 = 12y.
+$$",math_bm25,1,43.27967834472656,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+364b1132044d068a0fbb,Rewrite $\left(x + 12 y\right) \left(x + 1812 y\right)$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8824315071105957,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+364b1132044d068a0fbb,Rewrite $\left(x + 12 y\right) \left(x + 1812 y\right)$ in an equivalent simplified form.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.5076848537938016,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+745cc3e908c4e383bc4d,Rewrite $1335 x + 8378 y$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,12.674504280090332,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+745cc3e908c4e383bc4d,Rewrite $1335 x + 8378 y$ in an equivalent simplified form.,0izy,"Problem:
+Find two lines of symmetry of the graph of the function $y = x + \frac{1}{x}$. Express your answer as two equations of the form $y = a x + b$.",math_bm25,1,18.534374237060547,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+745cc3e908c4e383bc4d,Rewrite $1335 x + 8378 y$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8619388341903687,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+745cc3e908c4e383bc4d,Rewrite $1335 x + 8378 y$ in an equivalent simplified form.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+bfd96d4aa122d68281aa,Rewrite $727 x + 17448 y$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,12.674504280090332,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+bfd96d4aa122d68281aa,Rewrite $727 x + 17448 y$ in an equivalent simplified form.,0izy,"Problem:
+Find two lines of symmetry of the graph of the function $y = x + \frac{1}{x}$. Express your answer as two equations of the form $y = a x + b$.",math_bm25,1,18.534374237060547,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+bfd96d4aa122d68281aa,Rewrite $727 x + 17448 y$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8618576526641846,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+bfd96d4aa122d68281aa,Rewrite $727 x + 17448 y$ in an equivalent simplified form.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+03fe739553b208918fb6,Rewrite $29 x + 34 y + \left(x + 1430 y\right)^{2}$ in an equivalent simplified form.,0fyn,"Problem:
+Finde alle Funktionen $f: \mathbb{R} \rightarrow \mathbb{R}$, die für alle reellen $x, y$ die folgende Gleichung erfüllen:
+$$
+f\left(x^{4}+y^{4}\right)=x f\left(x^{3}\right)+y^{2} f\left(y^{2}\right)
+$$",bm25,1,18.26274871826172,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+03fe739553b208918fb6,Rewrite $29 x + 34 y + \left(x + 1430 y\right)^{2}$ in an equivalent simplified form.,031m,"Problem:
+Find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ such that
+$$
+f\left(x^{2}+y+f(y)\right)=2 y+(f(x))^{2}
+$$
+for any $x, y \in \mathbb{R}$.",math_bm25,1,49.09401321411133,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+03fe739553b208918fb6,Rewrite $29 x + 34 y + \left(x + 1430 y\right)^{2}$ in an equivalent simplified form.,0aor,"Problem:
+Solve the system of equations:
+$$
+\left\{\begin{array}{l}
+x + y + \sqrt{x y} = 28 \\
+x^{2} + y^{2} + x y = 336
+\end{array}\right.
+$$",e5,1,0.8820101022720337,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+03fe739553b208918fb6,Rewrite $29 x + 34 y + \left(x + 1430 y\right)^{2}$ in an equivalent simplified form.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.4510383582764712,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e003025c3188c5f95c0f,Give a simplified expression equivalent to $32934 x^{2} + 24876 x y + 672 y^{2}$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,16.1796932220459,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e003025c3188c5f95c0f,Give a simplified expression equivalent to $32934 x^{2} + 24876 x y + 672 y^{2}$.,0i1k,"Problem:
+Find $x-y$, given that $x^{4} = y^{4} + 24$, $x^{2} + y^{2} = 6$, and $x + y = 3$.",e5,1,0.8675981163978577,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e003025c3188c5f95c0f,Give a simplified expression equivalent to $32934 x^{2} + 24876 x y + 672 y^{2}$.,0fuk,"Problem:
+Finde alle Funktionen $f: \mathbb{N} \rightarrow \mathbb{N}$, sodass $f(m)^2+f(n)$ ein Teiler ist von $(m^2+n)^2$ für alle $m, n \in \mathbb{N}$.",symbolic,1,0.5688284598488248,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9ae4120de38261d9ef17,Rewrite $x^{2} + 1616 x y + 652864 y^{2}$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,14.043025016784668,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9ae4120de38261d9ef17,Rewrite $x^{2} + 1616 x y + 652864 y^{2}$ in an equivalent simplified form.,08n8,"Problem:
+Find all positive integers $n$ such that the equation $y^{2}+x y+3 x=n\left(x^{2}+x y+3 y\right)$ has at least a solution $(x, y)$ in positive integers.",math_bm25,1,48.695106506347656,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9ae4120de38261d9ef17,Rewrite $x^{2} + 1616 x y + 652864 y^{2}$ in an equivalent simplified form.,024v,"Problem:
+
+Se $x + y = 1$ e $x^{2} + y^{2} = 2$, calcule $x^{3} + y^{3}$.",e5,1,0.8815959692001343,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+9ae4120de38261d9ef17,Rewrite $x^{2} + 1616 x y + 652864 y^{2}$ in an equivalent simplified form.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.5521535212532531,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e27cb64deaf47363f7a1,Give a simplified expression equivalent to $168100 x^{2} - 820 x y + y^{2}$.,00yg,"Problem:
+Find the largest value of the expression
+$$
+x y + x \sqrt{1 - y^{2}} + y \sqrt{1 - x^{2}} - \sqrt{(1 - x^{2})(1 - y^{2})}
+$$",bm25,1,16.1796932220459,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e27cb64deaf47363f7a1,Give a simplified expression equivalent to $168100 x^{2} - 820 x y + y^{2}$.,0aor,"Problem:
+Solve the system of equations:
+$$
+\left\{\begin{array}{l}
+x + y + \sqrt{x y} = 28 \\
+x^{2} + y^{2} + x y = 336
+\end{array}\right.
+$$",e5,1,0.8836328983306885,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+e27cb64deaf47363f7a1,Give a simplified expression equivalent to $168100 x^{2} - 820 x y + y^{2}$.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.5521535212532531,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+da24184864f328bd033f,Simplify $\left(1792 x - 11 y\right) \left(1792 x + 11 y\right)$.,0hta,"Problem:
+Prove that
+$$
+tan \left(\frac{3 \pi}{11}\right)+4 \sin \left(\frac{2 \pi}{11}\right)=\sqrt{11}
+$$",bm25,1,17.514476776123047,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+da24184864f328bd033f,Simplify $\left(1792 x - 11 y\right) \left(1792 x + 11 y\right)$.,0h4i,"**Can real numbers $x$, $y$, $z$ satisfy**
+$$
+\frac{1}{(x-y)(x+y)} + \frac{1}{(y-z)(y+z)} + \frac{1}{(z-x)(z+x)} = 0?
+$$",math_bm25,1,35.56095504760742,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+da24184864f328bd033f,Simplify $\left(1792 x - 11 y\right) \left(1792 x + 11 y\right)$.,0iww,"Problem:
+Simplify: $i^{0} + i^{1} + \cdots + i^{2009}$.",e5,1,0.878960132598877,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+da24184864f328bd033f,Simplify $\left(1792 x - 11 y\right) \left(1792 x + 11 y\right)$.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.4680253284501088,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+81f50f1349f4fa96ec9b,Rewrite $\left(x + 17 y\right) \left(x + 1793 y\right)$ in an equivalent simplified form.,0dgc,"Find the number of integer solutions of the equation
+$$
+\left\lfloor \frac{x}{7} \right\rfloor = \left\lfloor \frac{x}{12} \right\rfloor + \left\lfloor \frac{x}{17} \right\rfloor.
+$$",bm25,1,19.074861526489258,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+81f50f1349f4fa96ec9b,Rewrite $\left(x + 17 y\right) \left(x + 1793 y\right)$ in an equivalent simplified form.,0f8z,"Problem:
+
+Find the least possible value of $(x + y)(y + z)$ for positive reals satisfying $(x + y + z)xyz = 1$.",math_bm25,1,34.258460998535156,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+81f50f1349f4fa96ec9b,Rewrite $\left(x + 17 y\right) \left(x + 1793 y\right)$ in an equivalent simplified form.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.5076848537938016,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+29c613eba7f8f3ae20c7,Rewrite $743 x + 18595 y$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,12.674504280090332,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+29c613eba7f8f3ae20c7,Rewrite $743 x + 18595 y$ in an equivalent simplified form.,0izy,"Problem:
+Find two lines of symmetry of the graph of the function $y = x + \frac{1}{x}$. Express your answer as two equations of the form $y = a x + b$.",math_bm25,1,18.534374237060547,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+29c613eba7f8f3ae20c7,Rewrite $743 x + 18595 y$ in an equivalent simplified form.,0i7l,"Problem:
+Simplify $\sqrt[2003]{2 \sqrt{11}-3 \sqrt{5}} \cdot \sqrt[4006]{89+12 \sqrt{55}}$.",e5,1,0.8682159781455994,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+29c613eba7f8f3ae20c7,Rewrite $743 x + 18595 y$ in an equivalent simplified form.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+07f9b1b669e89b35d142,Rewrite $174 x + 4002 y$ in an equivalent simplified form.,06uo,"Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.
+
+Note: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form
+$$
+f(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .
+$$",bm25,1,12.674504280090332,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+07f9b1b669e89b35d142,Rewrite $174 x + 4002 y$ in an equivalent simplified form.,0izy,"Problem:
+Find two lines of symmetry of the graph of the function $y = x + \frac{1}{x}$. Express your answer as two equations of the form $y = a x + b$.",math_bm25,1,18.534374237060547,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+07f9b1b669e89b35d142,Rewrite $174 x + 4002 y$ in an equivalent simplified form.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8711820840835571,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+07f9b1b669e89b35d142,Rewrite $174 x + 4002 y$ in an equivalent simplified form.,033i,"Problem:
+Let $a$, $b$, $c$ and $d$ be positive integers such that there are exactly $2004$ ordered pairs $(x, y)$, $x, y \in (0,1)$, for which $a x + b y$ and $c x + d y$ are integers. If $(a, c) = 6$, find $(b, d)$.",symbolic,1,0.5149999999999999,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+56100e20a8ceafc6d9f2,Simplify $15 x + 28 y + \left(x + 1350 y\right)^{2}$.,0aor,"Problem:
+Solve the system of equations:
+$$
+\left\{\begin{array}{l}
+x + y + \sqrt{x y} = 28 \\
+x^{2} + y^{2} + x y = 336
+\end{array}\right.
+$$",bm25,1,23.5120792388916,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+56100e20a8ceafc6d9f2,Simplify $15 x + 28 y + \left(x + 1350 y\right)^{2}$.,031m,"Problem:
+Find all functions $f: \mathbb{R} \rightarrow \mathbb{R}$ such that
+$$
+f\left(x^{2}+y+f(y)\right)=2 y+(f(x))^{2}
+$$
+for any $x, y \in \mathbb{R}$.",math_bm25,1,49.09401321411133,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+56100e20a8ceafc6d9f2,Simplify $15 x + 28 y + \left(x + 1350 y\right)^{2}$.,0i9f,"Problem:
+Simplify: $2 \sqrt{1.5+\sqrt{2}}-(1.5+\sqrt{2})$.",e5,1,0.8983482122421265,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+56100e20a8ceafc6d9f2,Simplify $15 x + 28 y + \left(x + 1350 y\right)^{2}$.,05dm,"Problem:
+
+Determine all real constants $t$ such that whenever $a, b, c$ are the lengths of the sides of a triangle, then so are $a^{2}+b c t$, $b^{2}+c a t$, $c^{2}+a b t$.",symbolic,1,0.4510383582764712,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f24de0c14003f04d9d08,Rewrite $\left(28 x + 10 y\right) \left(1639 x + 13 y\right)$ in an equivalent simplified form.,0aor,"Problem:
+Solve the system of equations:
+$$
+\left\{\begin{array}{l}
+x + y + \sqrt{x y} = 28 \\
+x^{2} + y^{2} + x y = 336
+\end{array}\right.
+$$",bm25,1,21.812070846557617,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f24de0c14003f04d9d08,Rewrite $\left(28 x + 10 y\right) \left(1639 x + 13 y\right)$ in an equivalent simplified form.,0dbg,"Prove that there are no positive integers $x$, $y$, $z$ such that
+$$
+(3x + 4y)(4x + 5y) = 7^{z}
+$$",math_bm25,1,30.446672439575195,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance
+f24de0c14003f04d9d08,Rewrite $\left(28 x + 10 y\right) \left(1639 x + 13 y\right)$ in an equivalent simplified form.,03n0,"Problem:
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(n)+n)$ is a prime number for infinitely many integers $n$.",symbolic,1,0.4556070277965141,unverified_full_problem,pending,Formula-level match cannot establish full Olympiad task relevance

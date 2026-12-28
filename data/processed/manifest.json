@@ -1,0 +1,113 @@
+{
+  "format_version": 1,
+  "raw_revisions": {
+    "ShadenA/MathNet": "33e6b3bc254e6f0f0c1479b4252f5e9dd551d56c",
+    "ShadenA/MathNet-Retrieve": "f3ecc756a7487c1a08d7a4bde1158d4091dbeabc"
+  },
+  "config_sha256": "1f4e09d5a31b4d350d5cfba5e9a88130b367c2f232d413aa687a4c5248cb565f",
+  "code_sha256": {
+    "scripts/prepare_data.py": "5db6c9c8a8bb6cdf23bdcb4ca6a702d1597d40dc3d4d24dd62d266b56daf3a3e",
+    "src/preprocessing/text.py": "59175661da91bb68e409d8d22bf67086c3c59450ad51dc2438ca47fc6ff37a91",
+    "src/preprocessing/leakage.py": "391203bccda069f32afaa42cf8849600756ab87a1477a394c1db054859ccedb0",
+    "src/preprocessing/pilot.py": "6ba693defd0d83ed9a39ba7d0808a4ac9658e3d9937e3264d8431d235cbd735a"
+  },
+  "python_version": "3.13.5",
+  "package_versions": {
+    "pyarrow": "20.0.0",
+    "rapidfuzz": "3.14.3",
+    "sympy": "1.14.0",
+    "PyYAML": "6.0.2"
+  },
+  "seed": 20261225,
+  "files": [
+    {
+      "path": "mathnet_all.parquet",
+      "rows": 27817,
+      "size": 40609191,
+      "sha256": "96d27055fa1e0c9e6c5db8cf3e4e2c15d7b8065614d6bbeac92b600a1cb2ad05"
+    },
+    {
+      "path": "mathnet_train.parquet",
+      "rows": 7644,
+      "size": 10724131,
+      "sha256": "38b76efaf5fe62c3bbaa2839e8a8677597e39de03d1273dc754975e366048d41"
+    },
+    {
+      "path": "mathnet_dev.parquet",
+      "rows": 881,
+      "size": 1285351,
+      "sha256": "917d4a8dcd1b944a4ceaa945f766bd1afeb0bc3e37aa77838be5f04fd43bb72c"
+    },
+    {
+      "path": "retrieve_corpus.parquet",
+      "rows": 117088,
+      "size": 36208300,
+      "sha256": "78a2daa6832425cde82eafaf41211e2fd6cee482677e59e82e3045a593d00d06"
+    },
+    {
+      "path": "retrieve_queries.parquet",
+      "rows": 15000,
+      "size": 6732650,
+      "sha256": "faab3f211ee5daed2f24f6f21d959b4ece5def9dd41e57cd3872ac90bc0153ed"
+    },
+    {
+      "path": "retrieve_qrels.parquet",
+      "rows": 45000,
+      "size": 544166,
+      "sha256": "fad1d4b0b47b17843b3250c399069880bb9fcd245883d5a5d1bc59177fcfd861"
+    },
+    {
+      "path": "leakage_matches.parquet",
+      "rows": 35535,
+      "size": 547031,
+      "sha256": "3c2b61c8dbf8f6527ab5d0c09a88129c997451681b6c0cf1990bb032b819117d"
+    },
+    {
+      "path": "core_duplicate_links.parquet",
+      "rows": 1912,
+      "size": 15492,
+      "sha256": "eeeacaf0e74d6f746e426e7e867be188ec28bb81d35f73dfb0bc236cece5c16d"
+    },
+    {
+      "path": "pilot/queries.parquet",
+      "rows": 44,
+      "size": 6533,
+      "sha256": "2a243bd809deb62c43ab973f8fbd35a55d2c29083f81c999d6c908280e586d67"
+    },
+    {
+      "path": "pilot/corpus.parquet",
+      "rows": 132,
+      "size": 13733,
+      "sha256": "f28b7c26d8fdc8e09115e098ae4313b56f423a0f34e7aae2419b8b4574db9202"
+    },
+    {
+      "path": "pilot/verified_qrels.parquet",
+      "rows": 24,
+      "size": 1696,
+      "sha256": "5d6b3dd087e191ec4ab74d26a944a2944daa56638fe1a35183eaf70a2416938e"
+    },
+    {
+      "path": "pilot/pending_qrels.parquet",
+      "rows": 20,
+      "size": 1716,
+      "sha256": "d359dd1898a7a412e69fbad23adc67c07bb18ad555d00f4f0c47b467c21a2b78"
+    }
+  ],
+  "splits": {
+    "counts": {
+      "train": 7644,
+      "excluded": 19292,
+      "dev": 881
+    },
+    "group_counts": {
+      "train": 7521,
+      "excluded": 13495,
+      "dev": 863
+    },
+    "exclusion": {
+      "group_closure": 2203,
+      "direct": 17089
+    },
+    "group_overlap": 0
+  }
+}

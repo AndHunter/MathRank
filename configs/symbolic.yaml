@@ -1,0 +1,20 @@
+seed: 20261225
+top_k: 100
+warmup_queries: 5
+candidate_limit: 160
+datasets:
+  - id: original_120
+    path: data/processed/baseline_dev
+  - id: supplemental_80
+    path: data/processed/dense_dev
+comparison_models:
+  - tfidf_word_1
+  - math_bm25_raw
+  - e5_raw
+  - qwen3_raw
+  - ast_similarity
+  - symbolic_retrieval
+reuse_dense_results: true
+dense_manifest: reports/dense_manifest.json
+real_dev: data/processed/mathnet_dev.parquet
+manual_review: reports/manual_review.csv

@@ -1,0 +1,31 @@
+{
+  "freeze_id": "b7ae6c8eca637e63",
+  "rankings_manifest_sha256": "2bef237cb20ab43f83bae73dcd8cb06f3746ad17f5c769aaa8c3ee96f86db062",
+  "qrels_sha256": {
+    "easy": "aa89ada06096f6047fd06eb0c02a2e9c7450ff664fb8fdc04074de55558634fe",
+    "medium": "94668c34d7eee509e5095a4669a246dea80fbcc683c15e385822df0bf48582ba",
+    "hard": "5c2e8a350b81ca2519b0d29ec56e55523fc4bacfbb248621a8fd2f65580ef6b9"
+  },
+  "outputs_sha256": {
+    "final_results.csv": "40d97d78154ff66858bc0c9978ccb40f158f908dc739314f79da4db01e734704",
+    "final_ablation.csv": "b5625406c02b6fab8ec308595d79c152c62b15ec019bea077e44a8e70bd84f9b",
+    "final_h5_diagnostic.json": "da78c2fcf1cdfd765a6ea235bd8fe4b2763ea4a3e56b6f8128d74a34325a3847"
+  },
+  "per_query_files_sha256": {
+    "bm25.parquet": "73d23a841517981a6f9e8a801d87579d50bfcabae03a1e2699f60bbb7b2fbe48",
+    "e5_a.parquet": "9a3009ca86e904e8de1d299a54c662df1c4314f4656ebd43ea364b295e829451",
+    "e5_b.parquet": "98cc2a720aac241c55ac859b2ab74564bdd7a8e5d1c37ffb5bc3e3b5ba9bab7e",
+    "e5_c.parquet": "849b7613240f38036c683bbdbd4ed190caefb60fed99779c45aaa420e43f3f24",
+    "frozen_e5.parquet": "d1412637e84191aae36c7dbf4d0e9b9276c98a754bfc25d7bd1898a4dbb5d550",
+    "full_hybrid.parquet": "6911c2986b5b33c843b2a1a850709d552cc003992de7711adb46e5e077ed3af2",
+    "math_bm25_notation.parquet": "a22a403b16a9721199fa704516b3d0b49b7fcbb34362ce55595b90903e1f5eba",
+    "math_bm25_raw.parquet": "fd05ac418933d809584a472e9e99a1e0180d550e5042c921faa0b96376783672",
+    "math_bm25_variables.parquet": "3a3b75f4b22aa2569a3ec22c928bd129526ec914c85be6cb0ae5916eedc403de",
+    "ranker_all_retrieval.parquet": "3e5d9305d9260357502e19094c5c14208e9517e429045e8b8e108ae83ed162ac",
+    "ranker_math.parquet": "7e36b858b1181226cfb08d7221986f49428a8ef76431fc851b4fb88d3d2e1910",
+    "ranker_text.parquet": "3ab95f5615bc48743c640a665c9ad8407ce10b566f14eaee5cc036e117bd1f0e",
+    "rrf_all.parquet": "4aeb277a8c981966d022296e8f300a5a7ccd0c418ced9fe9687c890d5691114e",
+    "symbolic.parquet": "f2cc7a0df6a22ed8cc976c636f17cc6ce16405ed7de9cdef69d3c7b9e4173b1d",
+    "tfidf_word.parquet": "5681b82c439e85e28bcd0ca94eccb7089b046a96ab3aaa80cce3c49317943286"
+  }
+}

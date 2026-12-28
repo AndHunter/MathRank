@@ -1,0 +1,54 @@
+{
+  "config_sha256": "6c3a718455475486b87d7254db3d83d87c3aab112c2bc558e54d189c2dbd0228",
+  "stage2_manifest_sha256": "9bacd37e2ef55c0c51c8be77c37d5db04758dd951df53c092d3c2fa04c94bd4f",
+  "verified_dev_manifest_sha256": "117ba24e7940018924a92fbf90e22a01aebf6cf2f49e8b3637d42ebf74be751c",
+  "seed": 20261225,
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 12,
+  "package_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.16.0",
+    "scikit-learn": "1.7.0",
+    "psutil": "7.2.2",
+    "sympy": "1.14.0",
+    "pyarrow": "20.0.0"
+  },
+  "code_sha256": {
+    "scripts/run_baselines.py": "5cf13fbaa7d970a028b1c717501365ba67c8b7abca26208861bdf777ab784ee1",
+    "src/preprocessing/verified_dev.py": "8d681b9fbb731764a09f6c4ac8060755176b9c5beea70e569eb239dcb1a055e1",
+    "src/preprocessing/math_tokenizer.py": "ee5a2dee2f2eb2d04eb6e8e93666ce67a1453ad2e85a613b0cc6b7d63860a286",
+    "src/retrieval/base.py": "195d6e6954322e83cc091afa3347c69ec5bb473e88a7460ee253d32727e48480",
+    "src/retrieval/tfidf.py": "79aa22e7e1def09224c48bf55c192c487a570b7ecfef46e57b7474779e0a0e6e",
+    "src/retrieval/bm25.py": "7d3d178d304ea263df2263d5ae6a0ea2a2ecb1190c984b9c33360c54b91e01ed",
+    "src/evaluation/metrics.py": "9189fb71b6bede5893301f7c98f665a1a0a85f6ce8c10026c4daf6b8ab4caba8",
+    "src/evaluation/benchmark.py": "27a990eb3be79e67068b656ab7122d6c744466b493ed65a5f615cdbb6635e2fa"
+  },
+  "experiments": [
+    "tfidf_word_1",
+    "tfidf_word_12",
+    "tfidf_char_35",
+    "tfidf_char_26",
+    "bm25_default",
+    "bm25_k1_16",
+    "bm25_b_05",
+    "math_bm25_raw",
+    "math_bm25_notation",
+    "math_bm25_variables"
+  ],
+  "index_sha256": {
+    "tfidf_word_1": "fc2d3f6cc82b7ab3092b023d705e5211b9cd4a169cc4e633595031ca3053c70f",
+    "tfidf_word_12": "3e0b0824f255eefdfd5caa5037ff0ece46f3f208cc17011a48c9eafebce2c1cb",
+    "tfidf_char_35": "07900b0885d785199a9d3cbd7e52409e43ce694e9dd17f02a8e8d506e8d72b93",
+    "tfidf_char_26": "bddc9b18a47907e46e2e1816bd53652c82d3f8cf34d9a6a9b478becbbd1aff0d",
+    "bm25_default": "e62648b7078e84c2d46445606b56dbcf851501b37399435d0e4f24b4e0176a6c",
+    "bm25_k1_16": "7627a10542a90713ca8b89b8ba8c6650c41f3bc57ea4e06705ee645c7ffc5a56",
+    "bm25_b_05": "8c9bf62bf30a32b75bf24c6c8f8f2980adca58ac98e10da8a13668a8c75333fb",
+    "math_bm25_raw": "f6e71f1b75b19e005386271b592dfb177cc94aaa4887eb56cfa3361de054fde1",
+    "math_bm25_notation": "5f04841d2d082f8313d57fb51c22d56bd784f3f426fae16f52576e661f4921bf",
+    "math_bm25_variables": "cf5421e7d19585f6c25369f4280527478c49a1b94efc14e93436b6f91d1260e4"
+  },
+  "results_sha256": "fb3d83dc7a8050c4a1c7afe4e2aa8ab3c28fe3912b8f85d94ebf683559e00a08",
+  "per_query_sha256": "72e6cc67b079944ccebcc80e7241f7ca65d56cd924952b1a803ccac482849d58",
+  "predictions_sha256": "8c870fe61dcc3bc1a2fece39581b804b0564096dfc766063cfc28cce4028cccf"
+}

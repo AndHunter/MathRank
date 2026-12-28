@@ -1,0 +1,11 @@
+{
+  "device": "xpu",
+  "microbatch_size": 8,
+  "loss": 0.8803175687789917,
+  "gradient_norm": 5.559359073638916,
+  "weights_changed": true,
+  "seconds": 3.020594200000005,
+  "peak_vram_mb": 2896.6298828125,
+  "cosine_positive": 0.902258038520813,
+  "cosine_negative": 0.8830792903900146
+}

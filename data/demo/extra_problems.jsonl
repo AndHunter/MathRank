@@ -1,0 +1,24 @@
+{"id":"demo-alg-025","text":"Solve the inequality $3x-5<7$ over the real numbers.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-026","text":"Find the real numbers $x$ satisfying $|x-4|=3$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-027","text":"Simplify the expression $(x^2-9)/(x-3)$ for $x\\ne3$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-028","text":"Solve the system $x+y=8$ and $x-y=2$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-029","text":"Find the roots of $2x^2+3x-2=0$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-030","text":"For $x>0$, solve $\\log_2 x=5$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-031","text":"Solve $3^{x}=27$ for the real variable $x$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-032","text":"Determine the vertex of the parabola $y=x^2-6x+5$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-033","text":"Find the hypotenuse of a right triangle whose legs have lengths $5$ and $12$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-034","text":"Compute the volume of a sphere with radius $r=3$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-035","text":"A rectangle has sides $7$ and $11$. Find its perimeter.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-036","text":"Find the distance between $(1,2)$ and $(4,6)$ in the plane.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-calc-037","text":"Differentiate $f(x)=\\sin x+2x^2$ with respect to $x$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-calc-038","text":"Evaluate the definite integral $\\int_0^1 2x\\,dx$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-calc-039","text":"Find the limit $\\lim_{x\\to0} \\sin(x)/x$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-calc-040","text":"Find all stationary points of $f(x)=x^3-3x$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-041","text":"Compute the greatest common divisor of $84$ and $126$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-042","text":"Find the least positive integer $n$ such that $n\\equiv2\\pmod5$ and $n\\equiv1\\pmod3$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-043","text":"Determine whether $97$ is a prime number.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-044","text":"Find the sum of the first $20$ positive integers.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-prob-045","text":"A fair die is rolled once. What is the probability of an even outcome?","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-prob-046","text":"Two fair coins are tossed. What is the probability of exactly one head?","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-comb-047","text":"How many distinct ways can three books be arranged on a shelf?","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-comb-048","text":"How many $2$-element subsets does a $6$-element set have?","source":"MathRank original demo examples","license":"CC0-1.0"}

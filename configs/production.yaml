@@ -1,0 +1,46 @@
+application:
+  name: MathRank
+  version: 1.0.0
+  default_method: math_bm25
+corpus:
+  path: data/demo/problems_v1.jsonl
+  max_document_chars: 4096
+index:
+  root: data/serving_indices
+methods:
+  math_bm25:
+    enabled: true
+    k1: 1.2
+    b: 0.75
+    normalize_notation: true
+    canonicalize_variables: false
+  symbolic:
+    enabled: true
+    candidate_limit: 160
+  e5:
+    enabled: false
+    model_id: intfloat/multilingual-e5-small
+    revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+    weights_sha256: 1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477
+    max_length: 512
+    batch_size: 16
+    device: cpu
+    model_cache: data/model_cache/hub
+    embedding_cache: data/serving_cache/embeddings
+  hybrid:
+    enabled: false
+    e5_c_export: data/checkpoints/stage7/C_mixed_seed20261225/export
+    e5_c_weights_sha256: dd488aa7a68595b2e99f449811147f94d9ef1ff9b1440c1ac464f8ec417d5b47
+    ranker_path: data/checkpoints/stage8/with_math_PairLogit.cbm
+    ranker_sha256: 0b0903a2969312078e29c0d82217f21e1c8fb1e254ba848ccfea7a6add463bc2
+    source_k: 100
+    candidate_budget: 200
+    rrf_k: 60
+    proof_priority: true
+security:
+  max_query_chars: 2048
+  max_latex_chars: 512
+  max_top_k: 100
+  max_inflight: 4
+  request_timeout_seconds: 10
+  queue_timeout_seconds: 1

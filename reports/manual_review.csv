@@ -1,0 +1,250 @@
+query_id,source_id,query_text,positive_text,hard_negative_text,random_negative_text,review_status,reviewer,notes,query_parse_status,positive_parse_status,hard_negative_parse_status,symbolic_positive_verdict,symbolic_hard_verdict,symbolic_review_note
+olympiad_02aq,02aq,"Problem:
+
+Circunferência e triângulo retângulo - Inscreve-se uma circunferência num triângulo retângulo. $O$ ponto de tangência divide a hipotenusa em dois segmentos de comprimentos $6~\mathrm{cm}$ e $7~\mathrm{cm}$. Calcule a área do triângulo.","Solve the following problem:
+Problem:
+
+Circunferência e triângulo retângulo - Inscreve-se uma circunferência num triângulo retângulo. $O$ ponto de tangência divide a hipotenusa em dois segmentos de comprimentos $6~\mathrm{cm}$ e $7~\mathrm{cm}$. Calcule a área do triângulo.","Let $ABC$ be a scalene acute angled triangle with $AB < AC < BC$ and circumcenter $c(O, R)$. The ex-circle ($c_A$) corresponding to the vertex $A$, has center $I$ and is tangent to the sides $BC$, $AC$, $AB$ at $D$, $E$, $Z$, respectively. The line $AI$ intersects the circle $c(O, R)$ at $M$ and the circumcircle, say $(c_1)$, of the triangle $AZE$ intersects the circle ($c$) at $K$. The circumcircle, say $(c_2)$, of the triangle $OKM$ intersects the circle ($c_1$) at point $N$. Prove that the lines $AN$ and $KI$ intersect at a point of the circle ($c$).","There are $n$ cities in a country, where $n \geq 100$ is a positive integer. Some pairs of cities are connected by (two-way) flights. For two cities $A$ and $B$, a path is a sequence of distinct cities $C_0, C_1, C_2, \ldots, C_k, C_{k+1}$, such that there are flights between $C_i$ and $C_{i+1}$ for every $0 \leq i \leq k$, with $C_0 = A$ and $C_{k+1} = B$.
+A long path between $A$ and $B$ is defined as a path such that no other path has more vertices. Similarly, a short path is defined as a path with the fewest vertices. In particular, if $A$ and $B$ have a direct flight, that is the shortest path.
+Assume that for any pair of cities $A$ and $B$ in the country, there exist a long path and a short path between them that have no cities in common (except $A$ and $B$). For a given $n$, find all possible numbers of flights in the country.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,unsupported,Equivalent,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_0kcn,0kcn,"Problem:
+
+Let $T$ be a trapezoid with two right angles and side lengths $4, 4, 5$, and $\sqrt{17}$. Two line segments are drawn, connecting the midpoints of opposite sides of $T$ and dividing $T$ into 4 regions. If the difference between the areas of the largest and smallest of these regions is $d$, compute $240 d$.","Solve the following problem:
+Problem:
+
+Let $T$ be a trapezoid with two right angles and side lengths $4, 4, 5$, and $\sqrt{17}$. Two line segments are drawn, connecting the midpoints of opposite sides of $T$ and dividing $T$ into 4 regions. If the difference between the areas of the largest and smallest of these regions is $d$, compute $240 d$.","Problem:
+
+Soient $ABC$ un triangle, $D, E$ les pieds des hauteurs issues de $A$ et $B$ respectivement. La droite $(DE)$ rencontre le cercle circonscrit à $ABC$ en deux points $P$ et $Q$. Soient $A'$, $B'$ les symétriques de $A$ et $B$ par rapport à $(BC)$ et $(AC)$ respectivement. Montrer que $A'$, $B'$, $P$, $Q$ sont cocycliques.","Alice fills the fields of an $n \times n$ board with numbers from $1$ to $n^{2}$, each number being used exactly once. She then counts the total number of good paths on the board. A good path is a sequence of fields of arbitrary length (including $1$) such that:
+(i) The first field in the sequence is one that is only adjacent to fields with larger numbers,
+(ii) Each subsequent field in the sequence is adjacent to the previous field,
+(iii) The numbers written on the fields in the sequence are in increasing order.
+
+Two fields are considered adjacent if they share a common side. Find the smallest possible number of good paths Alice can obtain, as a function of $n$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,unsupported,Equivalent,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_052s,052s,"Circles $c_1, c_2$ with centers $O_1, O_2$, respectively, intersect at points $P$ and $Q$ and touch circle $c$ internally at points $A_1$ and $A_2$, respectively. Line $PQ$ intersects circle $c$ at points $B$ and $D$. Lines $A_1B$ and $A_1D$ intersect circle $c_1$ the second time at points $E_1$ and $F_1$, respectively, and lines $A_2B$ and $A_2D$ intersect circle $c_2$ the second time at points $E_2$ and $F_2$, respectively. Prove that $E_1, E_2, F_1, F_2$ lie on a circle whose center coincides with the midpoint of line segment $O_1O_2$.","Solve the following problem:
+Circles $c_1, c_2$ with centers $O_1, O_2$, respectively, intersect at points $P$ and $Q$ and touch circle $c$ internally at points $A_1$ and $A_2$, respectively. Line $PQ$ intersects circle $c$ at points $B$ and $D$. Lines $A_1B$ and $A_1D$ intersect circle $c_1$ the second time at points $E_1$ and $F_1$, respectively, and lines $A_2B$ and $A_2D$ intersect circle $c_2$ the second time at points $E_2$ and $F_2$, respectively. Prove that $E_1, E_2, F_1, F_2$ lie on a circle whose center coincides with the midpoint of line segment $O_1O_2$.","The altitudes $AA_1$, $BB_1$ and $CC_1$ are drawn in the acute triangle $ABC$. The bisector of the angle $AA_1C$ intersects the segments $CC_1$ and $CA$ at $E$ and $D$ respectively. The bisector of the angle $AA_1B$ intersects the segments $BB_1$ and $BA$ at $F$ and $G$ respectively. The circumcircles of the triangles $FA_1D$ and $EA_1G$ intersect at $A_1$ and $X$.
+Prove that $\angle BXC = 90^\circ$.","Problem:
+A $n$-trønder walk is a walk starting at $(0,0)$, ending at $(2 n, 0)$ with no self intersection and not leaving the first quadrant, where every step is one of the vectors $(1,1)$, $(1,-1)$ or $(-1,1)$.
+
+![](attached_image_1.png)
+
+(The figure shows the possible 2-trønder walks.)
+Find the number of $n$-trønder walks.",pending,,Verify equivalence and both non-equivalence judgments.,unsupported,unsupported,unsupported,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_004y,004y,"Dos equipos, $A$ y $B$, disputan el territorio limitado por una circunferencia.
+$A$ tiene $n$ banderas azules y $B$ tiene $n$ banderas blancas ($n \ge 2$, fijo). Juegan alternadamente y $A$ comienza el juego. Cada equipo, en su turno, coloca una de sus banderas en un punto de la circunferencia que no se haya usado en una jugada anterior. Cada bandera, una vez colocada, no se puede cambiar de lugar.
+Una vez colocadas las $2n$ banderas se reparte el territorio entre los dos equipos. Un punto del territorio es del equipo $A$ si la bandera más próxima a él es azul, y es del equipo $B$ si la bandera más próxima a él es blanca. Si la bandera azul más próxima a un punto está a la misma distancia que la bandera blanca más próxima a ese punto, entonces el punto es neutro (no es de $A$ ni de $B$). Un equipo gana el juego si sus puntos cubren un área mayor que el área cubierta por los puntos del otro equipo. Hay empate si ambos cubren áreas iguales.
+Demostrar que, para todo $n$, el equipo $B$ tiene estrategia para ganar el juego.","Solve the following problem:
+Dos equipos, $A$ y $B$, disputan el territorio limitado por una circunferencia.
+$A$ tiene $n$ banderas azules y $B$ tiene $n$ banderas blancas ($n \ge 2$, fijo). Juegan alternadamente y $A$ comienza el juego. Cada equipo, en su turno, coloca una de sus banderas en un punto de la circunferencia que no se haya usado en una jugada anterior. Cada bandera, una vez colocada, no se puede cambiar de lugar.
+Una vez colocadas las $2n$ banderas se reparte el territorio entre los dos equipos. Un punto del territorio es del equipo $A$ si la bandera más próxima a él es azul, y es del equipo $B$ si la bandera más próxima a él es blanca. Si la bandera azul más próxima a un punto está a la misma distancia que la bandera blanca más próxima a ese punto, entonces el punto es neutro (no es de $A$ ni de $B$). Un equipo gana el juego si sus puntos cubren un área mayor que el área cubierta por los puntos del otro equipo. Hay empate si ambos cubren áreas iguales.
+Demostrar que, para todo $n$, el equipo $B$ tiene estrategia para ganar el juego.","Let $a$ and $n$ be two fixed positive integers.
+a) Prove that there exist $n$ positive integers $a_1, a_2, \dots, a_n$ such that
+$$
+1 + \frac{1}{a} = \left(1 + \frac{1}{a_1}\right) \left(1 + \frac{1}{a_2}\right) \dots \left(1 + \frac{1}{a_n}\right).
+$$
+
+b) Prove that $1 + \frac{1}{a}$ has only finitely many possible representations as in the point a).","Let $n$ be a positive integer. Prove that the polynomial
+$$(X^3 + X + 1)^n + 5X^2 + 30X + 5$$
+is irreducible in $\mathbb{Z}[X]$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_022d,022d,"Problem:
+
+Em uma circunferência de raio $10~\mathrm{cm}$, o segmento $AB$ é um diâmetro e o segmento $AC$ é uma corda de $12~\mathrm{cm}$. Determine a distância entre os pontos $B$ e $C$.","Solve the following problem:
+Problem:
+
+Em uma circunferência de raio $10~\mathrm{cm}$, o segmento $AB$ é um diâmetro e o segmento $AC$ é uma corda de $12~\mathrm{cm}$. Determine a distância entre os pontos $B$ e $C$.","Let $\triangle ABC$ be a right triangle with $\angle A = 90^\circ$ and $BC = 38$. There exist points $K$ and $L$ inside the triangle such that
+$$
+AK = AL = BK = CL = KL = 14.
+$$
+The area of the quadrilateral $BKLC$ can be expressed as $n\sqrt{3}$ for some positive integer $n$. Find $n$.","Problem:
+A function $f$ from the positive integers to the positive integers is called Canadian if it satisfies
+$$
+\operatorname{gcd}(f(f(x)), f(x+y)) = \operatorname{gcd}(x, y)
+$$
+for all pairs of positive integers $x$ and $y$.
+Find all positive integers $m$ such that $f(m) = m$ for all Canadian functions $f$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_09ud,09ud,"Problem:
+Laat $x$ en $y$ positieve reële getallen zijn.
+
+a) Bewijs: als $x^{3}-y^{3} \geq 4 x$, dan geldt $x^{2}>2 y$.
+
+b) Bewijs: als $x^{5}-y^{3} \geq 2 x$, dan geldt $x^{3} \geq 2 y$.","Solve the following problem:
+Problem:
+Laat $x$ en $y$ positieve reële getallen zijn.
+
+a) Bewijs: als $x^{3}-y^{3} \geq 4 x$, dan geldt $x^{2}>2 y$.
+
+b) Bewijs: als $x^{5}-y^{3} \geq 2 x$, dan geldt $x^{3} \geq 2 y$.","Problem:
+Find all real numbers $a$ such that $4[a n]=n+[a[a n]]$ for any positive integer $n$ ($[x]$ denotes the largest integer less than or equal to $x$).","Problem:
+
+Let $\triangle ABC$ be equilateral, and let $D, E, F$ be points on sides $BC, CA, AB$ respectively, with $FA=9$, $AE=EC=6$, $CD=4$. Determine the measure (in degrees) of $\angle DEF$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_00hn,00hn,"Let $\mathbb{Z}$ denote the set of all integers. Find all polynomials $P(x)$ with integer coefficients that satisfy the following property:
+For any infinite sequence $a_{1}, a_{2}, \ldots$ of integers in which each integer in $\mathbb{Z}$ appears exactly once, there exist indices $i<j$ and an integer $k$ such that $a_{i}+a_{i+1}+\cdots+a_{j}=P(k)$.","Solve the following problem:
+Let $\mathbb{Z}$ denote the set of all integers. Find all polynomials $P(x)$ with integer coefficients that satisfy the following property:
+For any infinite sequence $a_{1}, a_{2}, \ldots$ of integers in which each integer in $\mathbb{Z}$ appears exactly once, there exist indices $i<j$ and an integer $k$ such that $a_{i}+a_{i+1}+\cdots+a_{j}=P(k)$.","Problem:
+Determine all complex numbers $w$ such that
+$$
+10|w|^{2}=2|w+2|^{2}+\left|w^{2}+1ight|^{2}+20 .
+$$","Can the number $1$ be represented as a sum of $2005$ different terms, each one of the form $\frac{1}{3n-1}$ with a positive integer $n$?",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_0bvc,0bvc,"The continuous functions $f, g: [0, \infty) \to [0, \infty)$ have the properties:
+(i) $f(0) = g(0) = 0$;
+(ii) $g(x) \neq 0$, for every $x > 0$;
+(iii) $f(x + g(f(x))) = f(x)$, for every $x \ge 0$.
+Show that $f(x) = 0$, for every $x \ge 0$.","Solve the following problem:
+The continuous functions $f, g: [0, \infty) \to [0, \infty)$ have the properties:
+(i) $f(0) = g(0) = 0$;
+(ii) $g(x) \neq 0$, for every $x > 0$;
+(iii) $f(x + g(f(x))) = f(x)$, for every $x \ge 0$.
+Show that $f(x) = 0$, for every $x \ge 0$.","A quadratic function $f$ sends any interval $I$ of length 1 to an interval $f(I)$ of length at least 1.
+Prove that for any interval $J$ of length 2, the length of the interval $f(J)$ is at least 4.","Problem:
+
+Soit $ABC$ un triangle et $H$ son orthocentre. Le cercle circonscrit de $ABH$, de centre $O$, recoupe la droite $(BC)$ en $D$, la droite $(DH)$ intersecte la droite $(AC)$ en $P$. Montrer que le centre du cercle circonscrit de $APD$ est sur le cercle circonscrit de $ODB$.
+
+![](attached_image_1.png)",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_05xx,05xx,"Problem:
+
+Montrer qu'il existe une infinité de couples $(m, n)$ d'entiers strictement positifs distincts tels que $m!n!$ soit un carré parfait.","Solve the following problem:
+Problem:
+
+Montrer qu'il existe une infinité de couples $(m, n)$ d'entiers strictement positifs distincts tels que $m!n!$ soit un carré parfait.","Problem:
+A function $f$ from the positive integers to the positive integers is called Canadian if it satisfies
+$$
+\operatorname{gcd}(f(f(x)), f(x+y)) = \operatorname{gcd}(x, y)
+$$
+for all pairs of positive integers $x$ and $y$.
+Find all positive integers $m$ such that $f(m) = m$ for all Canadian functions $f$.","Let $ABC$ be an acute, non-isosceles triangle with circumcenter $O$, incenter $I$ and $(I)$ tangent to $BC$, $CA$, $AB$ at $D$, $E$, $F$ respectively. Suppose that $EF$ cuts $(O)$ at $P$, $Q$. Prove that $(PQD)$ bisects segment $BC$.",pending,,Verify equivalence and both non-equivalence judgments.,unsupported,unsupported,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_03qq,03qq,"Define a hook to be a figure made up of six unit squares as shown in the diagram or any of the figures obtained by applying rotations and reflections to this figure.
+![](attached_image_1.png)
+Determine all $m \times n$ rectangles that can be covered with hooks so that
+* the rectangle is covered without gaps and without overlaps;
+* no part of a hook covers area outside the rectangle.","Solve the following problem:
+Define a hook to be a figure made up of six unit squares as shown in the diagram or any of the figures obtained by applying rotations and reflections to this figure.
+![](attached_image_1.png)
+Determine all $m \times n$ rectangles that can be covered with hooks so that
+* the rectangle is covered without gaps and without overlaps;
+* no part of a hook covers area outside the rectangle.",Consider a lattice of side length $1$ equilateral triangles forming a regular hexagon of side length $n$. Show that the number of ways of simultaneously selecting six vertices of the lattice to form the vertices of a regular hexagon is a perfect square.,"Problem:
+
+Soit $ABCD$ un parallélogramme. La bissectrice intérieure de l'angle $\widehat{BAC}$ coupe le segment $[BC]$ en $E$ tandis que sa bissectrice extérieure coupe la droite $(CD)$ en $F$. Soit $M$ le milieu du segment $[AE]$.
+
+Démontrer que les droites $(EF)$ et $(BM)$ sont parallèles.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Non-equivalent,Parser verdict is diagnostic only; expert review remains required
+olympiad_00z3,00z3,"Problem:
+
+The real numbers $a$, $b$ and $c$ satisfy the inequalities $|a| \geq |b+c|$, $|b| \geq |c+a|$ and $|c| \geq |a+b|$. Prove that $a+b+c=0$.","Solve the following problem:
+Problem:
+
+The real numbers $a$, $b$ and $c$ satisfy the inequalities $|a| \geq |b+c|$, $|b| \geq |c+a|$ and $|c| \geq |a+b|$. Prove that $a+b+c=0$.","Given two distinct square-free positive integers $a$ and $b$, show that
+$$
+|\{n\sqrt{a}\} - \{n\sqrt{b}\}| > c n^{-3},
+$$
+for some positive constant $c$ and all positive integers $n$.","Is it possible to fill in a table $7 \times 7$ with $24$ ones and $25$ zeros so that:
+1) for each cell containing one, sum of numbers in neighbour cells equals one,
+2) for each cell containing zero, sum of numbers in neighbour cells does not equal one?
+(Two cells are neighbours if they have a common side.)",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_09yj,09yj,"A positive integer $n$ is called *divisor primary* if for every positive divisor $d$ of $n$ at least one of the numbers $d-1$ and $d+1$ is prime. For example, $8$ is divisor primary, because its positive divisors $1$, $2$, $4$, and $8$ each differ by $1$ from a prime number ($2$, $3$, $5$, and $7$, respectively), while $9$ is not divisor primary, because the divisor $9$ does not differ by $1$ from a prime number (both $8$ and $10$ are composite).
+Determine the largest divisor primary number.","Solve the following problem:
+A positive integer $n$ is called *divisor primary* if for every positive divisor $d$ of $n$ at least one of the numbers $d-1$ and $d+1$ is prime. For example, $8$ is divisor primary, because its positive divisors $1$, $2$, $4$, and $8$ each differ by $1$ from a prime number ($2$, $3$, $5$, and $7$, respectively), while $9$ is not divisor primary, because the divisor $9$ does not differ by $1$ from a prime number (both $8$ and $10$ are composite).
+Determine the largest divisor primary number.","Problem:
+Let $N$ be the number of ordered pairs $(x, y)$ of integers such that
+$$
+x^2 + x y + y^2 \leq 2007
+$$
+Remember, integers may be positive, negative, or zero!
+
+a. Prove that $N$ is odd.
+
+b. Prove that $N$ is not divisible by $3$.","Suppose there are 5 cards, each one of which has a distinct number from the set $\{2, 3, 4, 5, 6\}$ written on it. When these cards are placed in line from left to right randomly, what is the probability that for each $i$, $1 \leq i \leq 5$ the number written on the card placed on the $i$-th spot from the left is greater than or equal to $i$?",pending,,Verify equivalence and both non-equivalence judgments.,unsupported,unsupported,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_09zi,09zi,"Kjell has a large piece of graph paper of $100 \times 100$ squares.
+How many squares can Kjell colour at most without there being three coloured squares in a row, all directly next to each other or all directly above each other?","Solve the following problem:
+Kjell has a large piece of graph paper of $100 \times 100$ squares.
+How many squares can Kjell colour at most without there being three coloured squares in a row, all directly next to each other or all directly above each other?",A figure is called *polyomino* if it is formed by joining one or more $1 \times 1$ squares edge to edge. It is known that a rectangle which is not a square can be split into 8 pairwise distinct polyominos. Polyominos are considered equal if one can be transformed into another by translations and rotations. What is the smallest area of such a rectangle?,"Problem:
+
+A regular hexagon is inscribed in another regular hexagon such that each vertex of the inscribed hexagon divides a side of the original hexagon into two parts in the ratio $2:1$. Find the ratio of the area of the inscribed hexagon to the area of the larger hexagon.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Non-equivalent,Parser verdict is diagnostic only; expert review remains required
+olympiad_0iis,0iis,"Problem:
+
+What is the probability that two cards randomly selected (without replacement) from a standard 52-card deck are neither of the same value nor the same suit?","Solve the following problem:
+Problem:
+
+What is the probability that two cards randomly selected (without replacement) from a standard 52-card deck are neither of the same value nor the same suit?","Problem:
+Let $\pi$ be a randomly chosen permutation of the numbers from $1$ through $2012$. Find the probability that $\pi(\pi(2012)) = 2012$.","Problem:
+
+Square $ABCD$ is inscribed in circle $\omega$ with radius $10$. Four additional squares are drawn inside $\omega$ but outside $ABCD$ such that the lengths of their diagonals are as large as possible. A sixth square is drawn by connecting the centers of the four aforementioned small squares. Find the area of the sixth square.",pending,,Verify equivalence and both non-equivalence judgments.,unsupported,unsupported,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_08hh,08hh,"Problem:
+Find all integers $n$ for which the number $\log_{2n-1}(n^2+2)$ is rational.","Solve the following problem:
+Problem:
+Find all integers $n$ for which the number $\log_{2n-1}(n^2+2)$ is rational.","Problem:
+Let $S_{0}$ be a unit square in the Cartesian plane with horizontal and vertical sides. For any $n>0$, the shape $S_{n}$ is formed by adjoining 9 copies of $S_{n-1}$ in a $3 \times 3$ grid, and then removing the center copy. For example, $S_{3}$ is shown below:
+![](attached_image_1.png)
+Let $a_{n}$ be the expected value of $|x-x'|+|y-y'|$, where $(x, y)$ and $(x', y')$ are two points chosen randomly within $S_{n}$. There exist relatively prime positive integers $a$ and $b$ such that
+$$
+\lim_{n \rightarrow \infty} \frac{a_{n}}{3^{n}}=\frac{a}{b} .
+$$
+Compute $100 a+b$.","Problem:
+Se consideră un cerc $C(O)$ şi o coardă $[MN]$ a acestui cerc. În unul dintre segmentele circulare determinate de coarda $[MN]$ se înscriu două cercuri $C_1(O_1)$ şi $C_2(O_2)$, $O_1 \neq O_2$, care sunt tangente la cercul $C(O)$ în punctele $A$ şi $B$, iar la coarda $[MN]$ - în punctele $C$ şi $D$, respectiv. Să se demonstreze că punctele $A, B, C$ şi $D$ aparţin unui cerc.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_0aog,0aog,"Problem:
+
+The vertices $D$, $E$ and $F$ of the rectangle are midpoints of the sides of $\triangle ABC$. If the area of $\triangle ABC$ is $48$, find the area of the rectangle.
+
+![](attached_image_1.png)
+
+(a) 12
+(b) 24
+(c) 6
+(d) $12 \sqrt{2}$","Solve the following problem:
+Problem:
+
+The vertices $D$, $E$ and $F$ of the rectangle are midpoints of the sides of $\triangle ABC$. If the area of $\triangle ABC$ is $48$, find the area of the rectangle.
+
+![](attached_image_1.png)
+
+(a) 12
+(b) 24
+(c) 6
+(d) $12 \sqrt{2}$","Let $\omega$ be the circumcircle of a scalene triangle $ABC$. The tangents to $\omega$ at $A$ and $C$ meet in $P$, and the line $BP$ intersects $\omega$ in $D$. Let $BB'$ be a diameter of $\omega$. The exterior angle bisector of $\angle ABC$ and the lines $B'A$ and $B'C$ intersect in $A'$ and $C'$, respectively. Prove that $A', B', C', D$ are cyclic.","If $1 < k_1 < k_2 < \dots < k_n$ and $a_1, a_2, \dots, a_n$ are integers such that for every integer $N$, $k_i \mid N - a_i$ for some $1 \le i \le n$, find the smallest possible value of $n$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,unsupported,Equivalent,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_0kqm,0kqm,"Problem:
+A sequence that starts with a positive number has the property that each of the following terms is the perimeter of the square with area equal to the preceding term. If the first three terms form an arithmetic sequence, what are the possible values for the first term of the sequence? (Having a common difference of 0 is allowed.)","Solve the following problem:
+Problem:
+A sequence that starts with a positive number has the property that each of the following terms is the perimeter of the square with area equal to the preceding term. If the first three terms form an arithmetic sequence, what are the possible values for the first term of the sequence? (Having a common difference of 0 is allowed.)","Problem:
+
+Suppose $S$ is a finite set with a binary operation $\star$ - that is, for any elements $a, b$ of $S$, there is defined an element $a \star b$ of $S$. It is given that $(a \star b) \star(a \star b)=b \star a$ for all $a, b \in S$.
+
+Prove that $a \star b=b \star a$ for all $a, b \in S$.","Problem:
+
+Two die are made so that the chances of getting an even sum is twice that of getting an odd sum. What is the probability of getting an odd sum in a single roll of these two die?
+
+(a) $\frac{1}{9}$
+(b) $\frac{2}{9}$
+(c) $\frac{4}{9}$
+(d) $\frac{5}{9}$",pending,,Verify equivalence and both non-equivalence judgments.,unsupported,unsupported,parsed,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_0ie3,0ie3,"Problem:
+
+How many real numbers $x$ are solutions to the following equation?
+$$
+|x-1|=|x-2|+|x-3|
+$$","Solve the following problem:
+Problem:
+
+How many real numbers $x$ are solutions to the following equation?
+$$
+|x-1|=|x-2|+|x-3|
+$$","Problem:
+
+How many subsets of the set $\{1,2,3, \ldots, 9\}$ do not contain consecutive odd integers?","Problem:
+
+A polygonal line connects two opposite vertices of a cube with side $2$. Each segment of the line has length $3$ and each vertex lies on the faces (or edges) of the cube. What is the smallest number of segments the line can have?",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,unsupported,Unknown,Unknown,Parser verdict is diagnostic only; expert review remains required
+olympiad_04cj,04cj,"Find all solutions of the equation $m! + 2 = n^2$, where $m$ and $n$ are positive integers.","Solve the following problem:
+Find all solutions of the equation $m! + 2 = n^2$, where $m$ and $n$ are positive integers.","Problem:
+
+The number $\overline{1 a b 76}$ is divisible by $72$. List down all the possible values of $a+b$.","Problem:
+Find the sum of the $x$-coordinates of the distinct points of intersection of the plane curves given by $x^{2}=x+y+4$ and $y^{2}=y-15 x+36$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Non-equivalent,Parser verdict is diagnostic only; expert review remains required
+olympiad_0i3q,0i3q,"Problem:
+
+A point on a circle inscribed in a square is $1$ and $2$ units from the two closest sides of the square. Find the area of the square.","Solve the following problem:
+Problem:
+
+A point on a circle inscribed in a square is $1$ and $2$ units from the two closest sides of the square. Find the area of the square.","Problem:
+
+Let $ABC$ be an equilateral triangle of altitude $1$. A circle with radius $1$ and center on the same side of $AB$ as $C$ rolls along the segment $AB$. Prove that the arc of the circle that is inside the triangle always has the same length.","Problem:
+
+For any integer $x$, let
+$$
+  f(x) = 100! \left(1 + x + \frac{x^{2}}{2!} + \frac{x^{3}}{3!} + \dots + \frac{x^{100}}{100!}\right).
+$$
+A positive integer $a$ is chosen such that $f(a) - 20$ is divisible by $101^{2}$. Compute the remainder when $f(a + 101)$ is divided by $101^{2}$.",pending,,Verify equivalence and both non-equivalence judgments.,parsed,parsed,parsed,Equivalent,Equivalent,Parser verdict is diagnostic only; expert review remains required

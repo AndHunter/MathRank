@@ -1,0 +1,174 @@
+{
+  "group_counts": {
+    "internal_train": 896,
+    "internal_validation": 104,
+    "holdout": 80,
+    "mathnet_dev": 863
+  },
+  "pairwise_source_group_overlap": 0,
+  "train_holdout_signature_overlap": 0,
+  "unverified_real_pairs_excluded": 152,
+  "internal_train_groups": 896,
+  "internal_validation_groups": 104,
+  "templates": {
+    "train_templates": [
+      "bilinear_product",
+      "binomial_product",
+      "common_factor",
+      "difference_squares",
+      "distributed_linear",
+      "shifted_square",
+      "square_difference",
+      "square_sum"
+    ],
+    "holdout_templates": [
+      "difference_of_binomial_squares",
+      "mixed_quadratic_shift"
+    ],
+    "existing_dev_templates": {
+      "original_120": [
+        "expansion",
+        "linear_equation",
+        "linear_inequality",
+        "rational_domain"
+      ],
+      "supplemental_80": [
+        "absolute_interval",
+        "linear_system",
+        "quadratic_roots",
+        "trigonometric_identity"
+      ]
+    },
+    "exact_template_name_overlap_train_holdout": [],
+    "exact_template_name_overlap_existing_dev": [],
+    "operator_profiles": {
+      "train": {
+        "distributed_linear": [
+          "Add",
+          "Mul"
+        ],
+        "common_factor": [
+          "Add",
+          "Mul"
+        ],
+        "shifted_square": [
+          "Add",
+          "Mul",
+          "Pow"
+        ],
+        "binomial_product": [
+          "Add",
+          "Mul"
+        ],
+        "square_difference": [
+          "Add",
+          "Mul",
+          "Pow"
+        ],
+        "square_sum": [
+          "Add",
+          "Mul",
+          "Pow"
+        ],
+        "bilinear_product": [
+          "Add",
+          "Mul",
+          "Pow"
+        ],
+        "difference_squares": [
+          "Add",
+          "Mul"
+        ]
+      },
+      "holdout": {
+        "difference_of_binomial_squares": [
+          "Add",
+          "Mul",
+          "Pow"
+        ],
+        "mixed_quadratic_shift": [
+          "Add",
+          "Mul"
+        ]
+      }
+    },
+    "max_structural_overlap_by_template": {
+      "holdout": {
+        "difference_of_binomial_squares": {
+          "train_template": "bilinear_product",
+          "structural_similarity": 0.773
+        },
+        "mixed_quadratic_shift": {
+          "train_template": "distributed_linear",
+          "structural_similarity": 0.625
+        }
+      },
+      "existing_dev": {
+        "expansion": {
+          "train_template": "binomial_product",
+          "structural_similarity": 0.667
+        },
+        "linear_equation": {
+          "train_template": "distributed_linear",
+          "structural_similarity": 0.379
+        },
+        "rational_domain": {
+          "train_template": "distributed_linear",
+          "structural_similarity": 0.375
+        },
+        "linear_inequality": {
+          "train_template": "distributed_linear",
+          "structural_similarity": 0.379
+        },
+        "quadratic_roots": {
+          "train_template": "square_sum",
+          "structural_similarity": 0.458
+        },
+        "absolute_interval": {
+          "train_template": "distributed_linear",
+          "structural_similarity": 0.125
+        },
+        "trigonometric_identity": {
+          "train_template": "shifted_square",
+          "structural_similarity": 0.294
+        },
+        "linear_system": {
+          "train_template": "distributed_linear",
+          "structural_similarity": 0.372
+        }
+      }
+    },
+    "interpretation": "All controlled groups share basic bivariate polynomial primitives; holdout has new formulas but is not a new mathematical domain."
+  },
+  "dataset_checksums": {
+    "A_random": {
+      "all": "a89b348039dbe70dcadf6705cfe1ff39b0fbec2407336a57a257af8e169e059b",
+      "internal_train": "345975ba847a26f1dd8eb5c5a6f47ece3ba89f514e3b9e427b43718c1adedeec",
+      "internal_validation": "b589262c2da583d21c656f2a5a4363df783a74d4b4e28ec9b29afa98ca6c6d90"
+    },
+    "B_hard": {
+      "all": "cec4687f065b0f019c4da1549c93e096fcb3a0915e3e483a073bdf7d29fa604a",
+      "internal_train": "34389e22e490ee2ebf699388e994e0ca33ff50754f0e6e99398323f1d9e91658",
+      "internal_validation": "c70f587b458e9ae1f1cac3808fbdfcb35b2a64d87c075107d5d877221884d1a9"
+    },
+    "C_mixed": {
+      "all": "c626616ec71288fa9a362f33d5d1637e6e6c7cd9d10a3144b617d33ed10d2983",
+      "internal_train": "374b7ae5eb7b450f703038a3ea25290e424ef893e79d2480ce3820786c319aa1",
+      "internal_validation": "982c5f6d67b3c180272d07cd3b7d1493ac4f770a7454df8cc6fe4b610f2b7be7"
+    }
+  },
+  "stage6_manifest_sha256": "aa0e2f5f6457a859eb45eb82519cc7126c06aa39edd48ce477644d33cd709067",
+  "stage6_file_checksums": {
+    "groups.parquet": "0c67539d881a7b9693e809161a25d60da0cb6a597e0dd69127dd0944f864d6b9",
+    "holdout_groups.parquet": "b9a3d032de829bfecda8837a2841db7001620e9e22a7e3d2521611884009eff8",
+    "holdout_pairs.parquet": "5b62ddbc1a37353db3b328184b0da5b2ba7d3c98eec8b2ac513516d3c2f40220",
+    "pairs.parquet": "4a2823b18eaabcf8c14cf94514a8c87719887395023b056ab42bbc2aa60a798e",
+    "triplets.parquet": "6829e86d8660f2839fe6355c1b0c4b49eb58f4b1bb0347756a6d3a09acd14310",
+    "mining_candidates.parquet": "1dad33192190ee10583ce9caf38c697e053d2b3cadd80dd3d5bab5a29329583d",
+    "manual_review_queue.parquet": "03fab7ccfc3bc165dd0690fba3a3e41547c410b169ac524ccff704f40ba45eaf",
+    "batch_mask_keys.parquet": "7a7ed78b0db3f6709e2ff045bf20a62d043052236b3652329d6a6461dab564d1",
+    "dataset_quality.json": "ab4e2367c1a8589946393bcc73af8d0652034bcde1b15fed9a2f85680ea905da"
+  },
+  "internal_train_ids_sha256": "4412b87a5c74eb2cf3f13b2493896bd1445b5eba3e2efc5f915f042b65c3ceec",
+  "internal_validation_ids_sha256": "9c06089ebf599610f378488363a31a98159a4c70ca854d5116440291dd72e19f"
+}

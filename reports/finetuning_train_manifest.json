@@ -1,0 +1,85 @@
+{
+  "config_sha256": "f23a2f0bfd754999d02415e66475550c027530949248b34a6b48e432cb372aab",
+  "data_manifest_sha256": "aa0e2f5f6457a859eb45eb82519cc7126c06aa39edd48ce477644d33cd709067",
+  "initial_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "initial_weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "seeds": [
+    20261225
+  ],
+  "device": "xpu",
+  "train_groups": 896,
+  "validation_groups": 104,
+  "holdout_groups_untouched_during_training": 80,
+  "temperature": 0.05,
+  "effective_batch_size": 16,
+  "microbatch_size": 8,
+  "optimizer": "AdamW",
+  "epochs": 1,
+  "summaries": [
+    {
+      "dataset_id": "A_random",
+      "seed": 20261225,
+      "best_step": 56,
+      "best_validation_loss": 0.46108245333799946,
+      "total_updates": 56,
+      "training_seconds_this_invocation": 0.35791770000014367,
+      "training_seconds_total_logged": 30.53272240000001,
+      "peak_rss_mb": 2413.7421875,
+      "peak_vram_mb": 1345.3203125,
+      "device": "xpu",
+      "export_path": "data/checkpoints/stage7/A_random_seed20261225/export",
+      "export_weights_sha256": "579375dc1b1c4e59d8e3bf91de1e25d3c426e1482de9dd11511d52afb7ea05c5",
+      "train_groups": 896,
+      "validation_groups": 104,
+      "warmup_steps": 6
+    },
+    {
+      "dataset_id": "B_hard",
+      "seed": 20261225,
+      "best_step": 56,
+      "best_validation_loss": 0.2908991707059053,
+      "total_updates": 56,
+      "training_seconds_this_invocation": 0.3554483000000346,
+      "training_seconds_total_logged": 29.848794899999803,
+      "peak_rss_mb": 2431.76171875,
+      "peak_vram_mb": 1345.3203125,
+      "device": "xpu",
+      "export_path": "data/checkpoints/stage7/B_hard_seed20261225/export",
+      "export_weights_sha256": "8b625e9355b354b3ab363ad7a614746b30a9e5489abcd7daddbb249b573afdcd",
+      "train_groups": 896,
+      "validation_groups": 104,
+      "warmup_steps": 6
+    },
+    {
+      "dataset_id": "C_mixed",
+      "seed": 20261225,
+      "best_step": 56,
+      "best_validation_loss": 0.4414978623390198,
+      "total_updates": 56,
+      "training_seconds_this_invocation": 0.939976599999909,
+      "training_seconds_total_logged": 30.022588799999994,
+      "peak_rss_mb": 2427.796875,
+      "peak_vram_mb": 1345.3203125,
+      "device": "xpu",
+      "export_path": "data/checkpoints/stage7/C_mixed_seed20261225/export",
+      "export_weights_sha256": "dd488aa7a68595b2e99f449811147f94d9ef1ff9b1440c1ac464f8ec417d5b47",
+      "train_groups": 896,
+      "validation_groups": 104,
+      "warmup_steps": 6
+    }
+  ],
+  "logs": {
+    "reports\\training_runs\\A_random_seed20261225.csv": "f21b8968ee7c72205ac515ec5cf2b604f4140a221b0e41f1e244b8021b6886f6",
+    "reports\\training_runs\\A_random_seed20261225.json": "92d93caeadedbd130c336dc95e7efdec6664a2bf71549519fde09071abcc0af8",
+    "reports\\training_runs\\B_hard_seed20261225.csv": "9a34a7a405a7d1d62a346b5f9c3b1219fb34f3acfc8a116cb7199ba4e9fb7569",
+    "reports\\training_runs\\B_hard_seed20261225.json": "48eeb937c7babf8aa8d6dbd5550276b938f795fa7dc5e698bfc5aa2145472f9c",
+    "reports\\training_runs\\C_mixed_seed20261225.csv": "9af95d3e250c64a4258624c6b045577f93e6a48f712e6b36ec72368cc2b87f88",
+    "reports\\training_runs\\C_mixed_seed20261225.json": "3e1caef6c1fd819ff3166feb82a24072db9bdf109962079f6a936fd86440e869"
+  },
+  "code_sha256": {
+    "src\\training\\dataset.py": "e5ec2cbb1938e39a5d1861d1fc12bb12be1d81ab5dcc8bf2a4892834f9f93925",
+    "src\\training\\losses.py": "ababc97da715ff90afb66209a2df20246fd0c0cc02768f6aafb9608a4f4f417e",
+    "src\\training\\trainer.py": "9230d5c33f9d3c770fd5c0652f0e892d6f0174f6184d7500283ae06d70be04e3",
+    "scripts\\train_encoder.py": "b1ab830898e6907b9c2d12106b825a83866ba06931ce7fae8b86c8d8058e5b46"
+  }
+}

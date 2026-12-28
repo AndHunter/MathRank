@@ -1,0 +1,230 @@
+{
+  "length_and_cosine": [
+    {
+      "label": 0,
+      "negative_type": "easy",
+      "query_chars": 64.478,
+      "document_chars": 65.2565,
+      "cosine_mean": 0.8703870147764683,
+      "cosine_p50": 0.8707612156867981
+    },
+    {
+      "label": 0,
+      "negative_type": "hard",
+      "query_chars": 64.478,
+      "document_chars": 62.77466666666667,
+      "cosine_mean": 0.9088233616153399,
+      "cosine_p50": 0.9120089113712311
+    },
+    {
+      "label": 0,
+      "negative_type": "medium",
+      "query_chars": 64.478,
+      "document_chars": 65.349,
+      "cosine_mean": 0.8784637135863305,
+      "cosine_p50": 0.8784704208374023
+    },
+    {
+      "label": 1,
+      "negative_type": "",
+      "query_chars": 64.478,
+      "document_chars": 65.43,
+      "cosine_mean": 0.8894949905872345,
+      "cosine_p50": 0.886829137802124
+    }
+  ],
+  "wording_by_label": [
+    {
+      "label": 0,
+      "wording": "Give a simplified expression equivalent to ",
+      "count": 2040
+    },
+    {
+      "label": 0,
+      "wording": "Rewrite ",
+      "count": 1968
+    },
+    {
+      "label": 0,
+      "wording": "Simplify ",
+      "count": 1992
+    },
+    {
+      "label": 1,
+      "wording": "Give a simplified expression equivalent to ",
+      "count": 329
+    },
+    {
+      "label": 1,
+      "wording": "Rewrite ",
+      "count": 352
+    },
+    {
+      "label": 1,
+      "wording": "Simplify ",
+      "count": 319
+    }
+  ],
+  "pair_verification": {
+    "pairs": 7000,
+    "unique_query_document_pairs": 6998,
+    "conflicting_pairs": 0,
+    "source_overlap": 0,
+    "dev_signature_overlap": 0
+  },
+  "duplicate_audit": {
+    "exact_duplicate_document_texts": 0,
+    "cross_group_near_duplicate_pairs": 40349,
+    "candidate_pairs_checked": 431000,
+    "cross_split_near_duplicate_pairs": 5,
+    "existing_dev_near_duplicate_pairs": 0,
+    "train_holdout_near_duplicate_pairs": 5,
+    "near_example_indices": [
+      [
+        1470,
+        1690
+      ],
+      [
+        144,
+        278
+      ],
+      [
+        1956,
+        3811
+      ],
+      [
+        219,
+        1337
+      ],
+      [
+        2085,
+        2878
+      ],
+      [
+        1546,
+        2600
+      ],
+      [
+        322,
+        1034
+      ],
+      [
+        2148,
+        3176
+      ],
+      [
+        299,
+        1989
+      ],
+      [
+        385,
+        1763
+      ],
+      [
+        1668,
+        2724
+      ],
+      [
+        1785,
+        2453
+      ],
+      [
+        2427,
+        2859
+      ],
+      [
+        1315,
+        2689
+      ],
+      [
+        2908,
+        3132
+      ],
+      [
+        3172,
+        3363
+      ],
+      [
+        2429,
+        2501
+      ],
+      [
+        2285,
+        2752
+      ],
+      [
+        2360,
+        2680
+      ],
+      [
+        1910,
+        2070
+      ]
+    ],
+    "cross_split_example_indices": [
+      [
+        2667,
+        4208
+      ],
+      [
+        956,
+        4025
+      ],
+      [
+        1674,
+        4250
+      ],
+      [
+        1851,
+        4265
+      ],
+      [
+        1148,
+        4242
+      ]
+    ]
+  },
+  "controlled_mining": {
+    "index_build_seconds": {
+      "bm25": 0.03677319999997053,
+      "math_bm25": 0.10605219999990823,
+      "symbolic": 4.835584700000027,
+      "e5": 10.869503000000009
+    },
+    "controlled_documents": 2997,
+    "retrieval_candidates": 75207,
+    "selected": 1000,
+    "e5_device": "xpu",
+    "e5_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "e5_peak_vram_mb": 464.94873046875
+  },
+  "real_manual_queue": {
+    "real_train_corpus": 7644,
+    "queries_sampled": 40,
+    "queued_pairs": 152,
+    "index_build_seconds": {
+      "bm25": 0.5020099999999275,
+      "math_bm25": 0.9268356999999696,
+      "symbolic": 7.043766299999902,
+      "e5": 2.8649450000000343
+    }
+  },
+  "supervised_programmatically_verified_rate": 1.0,
+  "manual_review_share_of_all_proposed_pairs": 0.021252796420581657,
+  "source_train_tasks": 7644,
+  "source_dev_tasks": 881,
+  "train_templates": [
+    "bilinear_product",
+    "binomial_product",
+    "common_factor",
+    "difference_squares",
+    "distributed_linear",
+    "shifted_square",
+    "square_difference",
+    "square_sum"
+  ],
+  "holdout_templates": [
+    "difference_of_binomial_squares",
+    "mixed_quadratic_shift"
+  ]
+}

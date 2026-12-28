@@ -1,0 +1,17 @@
+{
+  "dataset_id": "C_mixed",
+  "seed": 20261225,
+  "best_step": 56,
+  "best_validation_loss": 0.4414978623390198,
+  "total_updates": 56,
+  "training_seconds_this_invocation": 0.939976599999909,
+  "training_seconds_total_logged": 30.022588799999994,
+  "peak_rss_mb": 2427.796875,
+  "peak_vram_mb": 1345.3203125,
+  "device": "xpu",
+  "export_path": "data/checkpoints/stage7/C_mixed_seed20261225/export",
+  "export_weights_sha256": "dd488aa7a68595b2e99f449811147f94d9ef1ff9b1440c1ac464f8ec417d5b47",
+  "train_groups": 896,
+  "validation_groups": 104,
+  "warmup_steps": 6
+}

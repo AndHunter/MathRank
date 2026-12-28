@@ -1,0 +1,82 @@
+{
+  "seed": 20261226,
+  "config_sha256": "62eb381f0ff289a8da3596aef706f03b83d0fde11f6d7bfde2b27159bbab77d8",
+  "ranker_train_manifest_sha256": "0105384d2499f38dd8574595832fc9f7d37c0769ca2728bedba77f1e5ddac093",
+  "datasets": {
+    "original_120": {
+      "dev_manifest_sha256": "117ba24e7940018924a92fbf90e22a01aebf6cf2f49e8b3637d42ebf74be751c",
+      "features_sha256": "25b4e6de8df66efcb92a76de3eb71047e302036a6cf58f960daf49ea8bfc55ce",
+      "candidates_sha256": "21061dc8afe3dd006b25c1376e853ff647f5239988aaddde2fdb2905e763fb76",
+      "build_seconds_by_retriever": {
+        "math_bm25": 0.012318900000536814,
+        "e5_c": 10.002206500001193,
+        "symbolic": 1.3344964999996591,
+        "bm25": 0.0032293999975081533,
+        "frozen_e5": 2.5380291000001307
+      }
+    },
+    "supplemental_80": {
+      "dev_manifest_sha256": "9de32146b86754b21486f0e124151be0bbd11061851293166c7f7093e6f168ac",
+      "features_sha256": "f3987b1c5027351728c4e5f358003802f2d5677f0fbfd4ff4f5e00de5a3d5b6a",
+      "candidates_sha256": "6a71cf5cf9f61f8307b33b2a3ab2db9d74fbf19ac292afc274d0fc274a05e6ad",
+      "build_seconds_by_retriever": {
+        "math_bm25": 0.008106599998427555,
+        "e5_c": 2.8717623999982607,
+        "symbolic": 1.5488125999982003,
+        "bm25": 0.001985799997783033,
+        "frozen_e5": 2.58865909999804
+      }
+    }
+  },
+  "outputs": {
+    "hybrid_bootstrap.csv": "dc9063d2b2987f51a2502486f9a5ad90a71344c0ab25eb702772b937111df11a",
+    "hybrid_by_support.csv": "0bb0685e0a28a4df36ec4c9bf438dabf6c12ae4ff2f2f6ba1b71385e346f9a83",
+    "hybrid_coverage.csv": "42275b77a5ae8e36da6684185b684e91e93a984f2e608b84af029f87136d1c9f",
+    "hybrid_per_query.csv": "bd5d8584ee139f9ff9b3fb296e4f0e511b4191ca58d0720e2c5f64c575de6a1e",
+    "hybrid_results.csv": "4fe98f755343528b13618eae70e7d606afc077ae3b67e3ac1589b9451ea37cb2",
+    "hybrid_predictions.jsonl": "ac611c7d0e49282b4e901c895a7083c51c4c5a805d1a3a3b36357cae4f1d2359",
+    "hybrid_examples.json": "c5fe508277dd58002775f7438260c617bc5f7b676a91a2d687e3f46903f93dd5"
+  },
+  "figures": {
+    "61_hybrid_quality.png": "e9a7faea7afa9a6b0c862baff3ce883066b279a3441f18922755a9e50fc3d11e",
+    "62_hybrid_latency.png": "003be3cfd5f4c568f3c827f1f9b5392575f6a8229676ab02f12f352c0825af4e",
+    "63_candidate_coverage.png": "c3e7f85fc17305081d2f9f31de622006b061f637867135626f97ceb8dad21e86",
+    "64_ranker_features.png": "6081982ade78d096b8481c577bf955bb92c636248f4c2f1e714108b6e909a3c6"
+  },
+  "final_artifacts_sha256": {
+    "configs/ranking.yaml": "62eb381f0ff289a8da3596aef706f03b83d0fde11f6d7bfde2b27159bbab77d8",
+    "src/retrieval/fusion.py": "cdfdafe14e21c1ac11cec67a61cc73db3f49d09685534b4df6ca0ccaa1e453a6",
+    "src/retrieval/hybrid.py": "2d42dbaad15a527397728fa6e468400a2cb60dbe216a2cb1df758acfd0fffa12",
+    "src/features/ranking_features.py": "97031ef98fd54c7b8b56cbf2487ea180e690c07186d0332f364aad88a9a589f6",
+    "src/ranking/catboost_ranker.py": "4aeb7a385432f15a89ef3b89cf2a159473b5e18ae5831f234fd5fdb5dfd47047",
+    "src/ranking/symbolic_confidence.py": "9d2aa37c995cbe147b17b74bda40f10fbb13436c58d834f080e1d3f8ec9afb52",
+    "src/ranking/workflow.py": "eb8fdb5390b1976af0c3fbc7c078f62095f3933069e672dcb2e9e78a25c9fa33",
+    "scripts/build_ranking_dataset.py": "82500ed614698de8cfed7b1a2c95fbecc92d6a696fb4c62ca841c90c62b773d9",
+    "scripts/train_ranker.py": "d0f0e0e71bbf814af3ba4c2294bcc916ff60f5fb13167b4aec2a217d57beaa51",
+    "scripts/run_hybrid_experiments.py": "608c853c38208b0a9cf715a9c08684a13ae7426b2ff8786299af6b818bed0977",
+    "scripts/measure_hybrid_artifacts.py": "ca01d1ea8c28d1397a960f25f0ea70abe123a5d598a13d29a71ba87f70e15eb0",
+    "scripts/build_hybrid_notebook.py": "348a14c892b1f6c184cb566a22aaf251c03d977f89ac1bb70320ad549584e8a9",
+    "scripts/finalize_hybrid_manifest.py": "cc2fc68d5e1e44a08d730687375b0e86903a29575e332ce02856a24f69141a6b",
+    "docs/hybrid_protocol.md": "bee34add573652326bc77b788914b9aa8bc9df8efc22a1649f9789b94093d1ca",
+    "reports/hybrid_report.md": "82f8ab70a9c807b90c431b43985a53bb727947e76c6e0dfec8bfefa6f2ddbafb",
+    "reports/hybrid_sizes.json": "bccd6b3713ff4fece0134988638ec9986af367086d8a31120293956beafa9160",
+    "reports/stage8_real_review.csv": "3dc5d6578a829c5050e020bf0a7d3a9c682546358619ae41cc66adc17d048f87",
+    "notebooks/07_hybrid_ranking.ipynb": "1ef9b77eebbc1b32d20ddb614bff766d40c1ba472199ee18d651271ab2ad01fa",
+    "tests/test_hybrid_ranking.py": "2e4f4d4168babdc28e6a14c23ba19871cf8e066e8c6bb87196ac69bf4f5c3c73",
+    "tests/test_hybrid_artifacts.py": "150d13234bb29735ff8f968b50945cdff941f7bf30491d04530e656f150cc005",
+    "pyproject.toml": "6294e244a8536ac28685fc7bc53a441c06994ef343ca722eb75f83cd08b45691",
+    "README.md": "c9365e17bd326a60e95ab581272cc2d18ab07524423ad7999c7728520762a714"
+  },
+  "dependency_versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "pyarrow": "20.0.0",
+    "scikit-learn": "1.7.0",
+    "sympy": "1.14.0",
+    "catboost": "1.2.8",
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0",
+    "faiss-cpu": "1.16.1"
+  },
+  "python_version": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]"
+}

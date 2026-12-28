@@ -1,0 +1,26 @@
+{
+  "purpose": "Redact machine-local absolute checkpoint paths for public release",
+  "original_freeze_id": "b7ae6c8eca637e63",
+  "freeze_id_note": "Historical pre-test label retained; public metadata bytes differ only by portable path redaction and dependent hashes",
+  "before_sha256": {
+    "reports/training_runs/A_random_seed20261225.json": "858b16270e168fccb41632bb11ba15e36882cbb134abb97cd9bd1606e4f40218",
+    "reports/training_runs/B_hard_seed20261225.json": "21cc84d3810de746597aeca5a581a8b34cbb55dc2aae7ceef5282d45736e387a",
+    "reports/training_runs/C_mixed_seed20261225.json": "1d334efe442965c41edc0239fa758c0de43ef84c5c018239a494d8b452b5a278",
+    "reports/finetuning_train_manifest.json": "240132ec26c02654298ccb488ad3456cf4aab3be528c2f74fbd47f996bd8bd51",
+    "reports/finetuning_manifest.json": "b03401d2d83eed4475d3b97bc139871c20a990ffcd687207dfb9606c0087d661",
+    "reports/final_experiment_manifest.json": "b578ac02c2d3d7a4e685c077089326d1f25c237ee8c98f7542b540c4ea6f41bc"
+  },
+  "after_sha256": {
+    "reports/training_runs/A_random_seed20261225.json": "92d93caeadedbd130c336dc95e7efdec6664a2bf71549519fde09071abcc0af8",
+    "reports/training_runs/B_hard_seed20261225.json": "48eeb937c7babf8aa8d6dbd5550276b938f795fa7dc5e698bfc5aa2145472f9c",
+    "reports/training_runs/C_mixed_seed20261225.json": "3e1caef6c1fd819ff3166feb82a24072db9bdf109962079f6a936fd86440e869",
+    "reports/finetuning_train_manifest.json": "e00e04b9778c8afbe2dc7fc962e979afc5f7cf6e6a408c3ef713e9248d7a2897",
+    "reports/finetuning_manifest.json": "eddec6a55755f32e85e0c2c054c108f533d50b48926517b4ea1af430e15dfd03",
+    "reports/final_experiment_manifest.json": "d9bf8fc4b648b51cee7e8e2ecf2ec7ce47aeb2c33520f691380a0759287b23c1"
+  },
+  "unchanged_research_payloads": [
+    "reports/final_results.csv",
+    "reports/final_ablation.csv",
+    "reports/final_metrics_manifest.json"
+  ]
+}

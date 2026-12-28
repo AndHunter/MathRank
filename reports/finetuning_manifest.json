@@ -1,0 +1,55 @@
+{
+  "config_sha256": "f23a2f0bfd754999d02415e66475550c027530949248b34a6b48e432cb372aab",
+  "train_manifest_sha256": "e00e04b9778c8afbe2dc7fc962e979afc5f7cf6e6a408c3ef713e9248d7a2897",
+  "stage6_manifest_sha256": "aa0e2f5f6457a859eb45eb82519cc7126c06aa39edd48ce477644d33cd709067",
+  "training_data_audit_sha256": "ce0f0a50b39cd5f6bda772c9a851b5ddad9881c1cad8594964dc338552134739",
+  "smoke_sha256": "b12bdf6dbc51b6376c65e24cfe7a88ab7ee0537232adfcb1307f02df2401c44a",
+  "dev_manifests": {
+    "original_120": "117ba24e7940018924a92fbf90e22a01aebf6cf2f49e8b3637d42ebf74be751c",
+    "supplemental_80": "9de32146b86754b21486f0e124151be0bbd11061851293166c7f7093e6f168ac"
+  },
+  "selected_encoder": "C_mixed",
+  "models": [
+    {
+      "model_id": "frozen_e5",
+      "local_path": "",
+      "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+    },
+    {
+      "model_id": "A_random",
+      "local_path": "data/checkpoints/stage7/A_random_seed20261225/export",
+      "weights_sha256": "579375dc1b1c4e59d8e3bf91de1e25d3c426e1482de9dd11511d52afb7ea05c5"
+    },
+    {
+      "model_id": "B_hard",
+      "local_path": "data/checkpoints/stage7/B_hard_seed20261225/export",
+      "weights_sha256": "8b625e9355b354b3ab363ad7a614746b30a9e5489abcd7daddbb249b573afdcd"
+    },
+    {
+      "model_id": "C_mixed",
+      "local_path": "data/checkpoints/stage7/C_mixed_seed20261225/export",
+      "weights_sha256": "dd488aa7a68595b2e99f449811147f94d9ef1ff9b1440c1ac464f8ec417d5b47"
+    }
+  ],
+  "outputs": {
+    "finetuning_results.csv": "adb0e2d0037e41be5c93b5fd1bdc22cc4ab492bf354235a8ebd2c15f9a3ef233",
+    "finetuning_per_query.csv": "ae7982e8bd70a1302aa1b991fc1cf22182b565090921f01d78b5b4c1825cd54d",
+    "finetuning_pair_scores.csv": "19606f032f535ae947a3c13d22462f17802b69c508de1d7f26f96c0b7092b1c5",
+    "finetuning_bootstrap.csv": "b089982f90be796dbd1190c9a4d32311af72eff48776e3a28cec7f9d7a1b9068",
+    "finetuning_by_template.csv": "95a7b392c735f922e6522095a19bfff9737f149e8afbadf1bc898f5a3d86b126",
+    "finetuning_predictions.jsonl": "7488d19d3922fa15a6e1bda350ba7963a74b355ab13c14951d93a792be954d75",
+    "selected_encoder.json": "615569e7239a01f007fca0cd84a04ec3e81de50f4a8236789785fea55775b4fa",
+    "training_report.md": "e0468079c1694c85b09d7cefb76f8016d15f6b06a0b0e16c5d35579296e02f9a",
+    "figures/51_finetuning_loss.png": "619fb7eaed78ce8cf698ff0c1e7d068ff91d137381e28b34df5d061055d4d705",
+    "figures/52_finetuning_quality.png": "bd75aa01319bf00fbe8f2e1aec8eac9caa47d658cbd89306769faf2c38b064b2",
+    "figures/53_finetuning_margins.png": "1fe2c551c3bab8ba40caa339c0bdf2c59661ffe97f2c10531d3ed1674d19f076",
+    "figures/54_original_by_template.png": "9c917261ea060b0089e67080cb4b3583e7a0edf7859a6861fb96c2bf97155590",
+    "figures/55_supplemental_by_template.png": "493355ab848c42ef24756d0407d3f4deb9698920d3c6fd840feef9b597df1a04",
+    "figures/56_holdout_by_template.png": "6c5021a8076ddeded02fb4593d9690150ec35ee68761f0c5d951faf8da16e48f"
+  },
+  "code_sha256": {
+    "scripts/evaluate_encoder.py": "f3b2c5fb599b91bc97cf388c0c69dc5cb508282213b06a651190c180209d9429",
+    "src/models/encoder.py": "7c11df6d2eeb054b8d1e862327e6bd4b62061ad52534115d6e92897be8fa28af",
+    "src/retrieval/dense.py": "28f52ef2105001aba5d54c45e711b101ec953fdcb2e02693b8f3ea5b875041e0"
+  }
+}

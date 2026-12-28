@@ -1,0 +1,11 @@
+{
+  "model_id": "C_mixed",
+  "selection_metric": "mean_mrr_at_10_on_two_existing_dev_sets",
+  "scores": {
+    "A_random": 0.09964285714285714,
+    "B_hard": 0.1036954365079365,
+    "C_mixed": 0.16628637566137566,
+    "frozen_e5": 0.02730324074074074
+  },
+  "holdout_used_for_selection": false
+}

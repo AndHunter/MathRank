@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">MathRank research and serving architecture</title>
+  <desc id="desc">MathNet data pass leakage checks and independent split construction; sparse, dense, and symbolic retrievers feed standalone results or a fixed candidate pool and CatBoost reranker. The public FastAPI demo uses a separate authored corpus.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8a9da3" stroke-width="1.7"/></marker></defs>
+  <rect width="1100" height="470" fill="#fbfcfc"/>
+  <text x="42" y="46" fill="#116b63" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">RESEARCH PIPELINE</text>
+  <rect x="42" y="74" width="186" height="93" rx="8" fill="#e9f1f7" stroke="#bfd1dc"/>
+  <text x="58" y="105" fill="#17202a" font-family="Arial,sans-serif" font-size="17" font-weight="700">MathNet</text><text x="58" y="129" fill="#546977" font-family="Arial,sans-serif" font-size="13">source problems</text><text x="58" y="149" fill="#546977" font-family="Arial,sans-serif" font-size="13">pinned revisions</text>
+  <rect x="42" y="187" width="186" height="93" rx="8" fill="#e9f1f7" stroke="#bfd1dc"/>
+  <text x="58" y="218" fill="#17202a" font-family="Arial,sans-serif" font-size="17" font-weight="700">MathNet-Retrieve</text><text x="58" y="242" fill="#546977" font-family="Arial,sans-serif" font-size="13">official corpus + qrels</text><text x="58" y="262" fill="#546977" font-family="Arial,sans-serif" font-size="13">sealed until final test</text>
+  <rect x="275" y="101" width="197" height="143" rx="8" fill="#e8f3f0" stroke="#a8cec2"/>
+  <text x="292" y="133" fill="#17202a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Data engineering</text><text x="292" y="158" fill="#546977" font-family="Arial,sans-serif" font-size="13">leakage / duplicate audit</text><text x="292" y="180" fill="#546977" font-family="Arial,sans-serif" font-size="13">independent train + dev</text><text x="292" y="202" fill="#546977" font-family="Arial,sans-serif" font-size="13">verified synthetic qrels</text>
+  <path d="M229 121H273M229 233H250V216H273" stroke="#8a9da3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="519" y="74" width="232" height="196" rx="8" fill="#fff" stroke="#d7e2e5"/>
+  <text x="537" y="105" fill="#17202a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Retrieval methods</text>
+  <text x="537" y="135" fill="#546977" font-family="Arial,sans-serif" font-size="13">TF-IDF · BM25 · Math BM25</text>
+  <text x="537" y="162" fill="#546977" font-family="Arial,sans-serif" font-size="13">Frozen E5 · E5-A/B/C</text>
+  <text x="537" y="189" fill="#546977" font-family="Arial,sans-serif" font-size="13">Symbolic matching</text>
+  <path d="M537 211H733" stroke="#d7e2e5"/>
+  <text x="537" y="239" fill="#116b63" font-family="Arial,sans-serif" font-size="13" font-weight="700">15 fixed configurations</text>
+  <path d="M473 172H517" stroke="#8a9da3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="799" y="74" width="257" height="93" rx="8" fill="#fff" stroke="#d7e2e5"/>
+  <text x="817" y="104" fill="#17202a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Fusion + reranking</text><text x="817" y="129" fill="#546977" font-family="Arial,sans-serif" font-size="13">fixed pool → RRF → CatBoost</text><text x="817" y="149" fill="#546977" font-family="Arial,sans-serif" font-size="13">matched ablations</text>
+  <rect x="799" y="187" width="257" height="93" rx="8" fill="#fff" stroke="#d7e2e5"/>
+  <text x="817" y="217" fill="#17202a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Final benchmark</text><text x="817" y="242" fill="#546977" font-family="Arial,sans-serif" font-size="13">117,088 docs · 15,000 queries</text><text x="817" y="262" fill="#546977" font-family="Arial,sans-serif" font-size="13">easy / medium / hard</text>
+  <path d="M752 120H797M926 168V185" stroke="#8a9da3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="42" y="336" fill="#116b63" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">PUBLIC DEMO · SEPARATE CORPUS</text>
+  <rect x="42" y="361" width="273" height="66" rx="8" fill="#e8f3f0" stroke="#a8cec2"/><text x="58" y="389" fill="#17202a" font-family="Arial,sans-serif" font-size="16" font-weight="700">48 original CC0 prompts</text><text x="58" y="410" fill="#546977" font-family="Arial,sans-serif" font-size="12">no official test qrels or records</text>
+  <rect x="368" y="361" width="292" height="66" rx="8" fill="#fff" stroke="#d7e2e5"/><text x="384" y="389" fill="#17202a" font-family="Arial,sans-serif" font-size="16" font-weight="700">Versioned search indexes</text><text x="384" y="410" fill="#546977" font-family="Arial,sans-serif" font-size="12">primary Math BM25 · optional methods</text>
+  <rect x="713" y="361" width="343" height="66" rx="8" fill="#fff" stroke="#d7e2e5"/><text x="729" y="389" fill="#17202a" font-family="Arial,sans-serif" font-size="16" font-weight="700">FastAPI + web interface</text><text x="729" y="410" fill="#546977" font-family="Arial,sans-serif" font-size="12">HTTP search · comparison · timings · LaTeX</text>
+  <path d="M316 394H366M661 394H711" stroke="#8a9da3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+</svg>

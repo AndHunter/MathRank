@@ -1,0 +1,27 @@
+{
+  "freeze_id": "b7ae6c8eca637e63",
+  "metrics_manifest_sha256": "d2a9c23d404ba4a2dd25dbedb191c16b1db89ab707c89b7e14d91ab1c09daaf2",
+  "report_files_sha256": {
+    "reports\\final_report.md": "4c31d789dac63ff0da327a91f527d8c9b8d170daa03d10f453d76d679b314a1f",
+    "reports\\error_analysis.md": "d2c335a8f9f6093d56be946575023068deee6a016a9dfe8a7e712f2cfe4e24bf",
+    "reports\\hypotheses_summary.md": "5906dd1548fe3d1f2ae589ed749c8c3cddf1e4ab3fa2e18288853486781825e1",
+    "reports\\final_error_groups.csv": "74e2715e2075e4e9bf4c646458a2c37794f1f94af11536d329beefcfc1bebb4d",
+    "reports\\final_error_examples.csv": "2e24cd0b2a1db2f507b9a39d372f8a2aea9246814e1ee57848d53705aebc8937",
+    "reports\\final_near_miss.csv": "2a036ca2293fe46c26e707d86d43b08d53bafbbc354a67a6318efbad2ce9d629",
+    "reports\\final_ranking_differences.csv": "25e5c1f32398950818937036ed1665060592ee87b31fdc89fed3671c502f4345",
+    "reports\\figures\\final_ablation_ci.png": "c8f6f97f975b27ab53d9d6e09fbf3b55a9e6b20841048897b71777215c126293",
+    "reports\\figures\\final_by_construction.png": "291983345c5d9aa9196987b451a137bccdf420cb0ebfb1f2772d7b912b7d455e",
+    "reports\\figures\\final_by_length.png": "13fbd658ba89e5b5bb5cbc49439432bc5531e8e5545b6b85eedbcd538172fa62",
+    "reports\\figures\\final_by_parser_status.png": "fd96762a00e48be2a83af32c3e7f17966c1d07112fb4cd530243f088c3686dd7",
+    "reports\\figures\\final_hard_quality.png": "4899c029097c614c86c9edc90b1f82efc653deaa59c646fe60dd5aa7aa59749f",
+    "reports\\figures\\final_near_misses.png": "5052e34545f578c47d318496c41d6d4904a4fcde550e50c65873b90538fe878c",
+    "reports\\figures\\final_quality_heatmap.png": "353ea58b3d2c6d4badc0f6af01a5b0a3a9c573d290d27a47ae3f8de6f1b9072b",
+    "reports\\figures\\final_quality_latency.png": "20b8aa2ef519e0bee9f6b6de65705b3904584abdf66be1eaf6189ea1aef22e71"
+  },
+  "report_scripts_sha256": {
+    "scripts\\build_final_figures.py": "0d5b5f6d92ec4fa08ceb7a90b5fef377f6244081a5dc9a078eabf91be0fe858b",
+    "scripts\\write_final_reports.py": "da3244b2bd457f5fb7959539e4d65be280d60df50c27cb940c23dd35c01153aa",
+    "scripts\\build_final_notebook.py": "729c2c8ad282040b1528f0be0f9c1b5d47fdd1c7035bd7e339389b4bb539ac9e"
+  },
+  "notebook_sha256": "55db3fdb822530f0c47922bd4b878e1a3a541f1f83becd156cac79ee3dd38e2b"
+}

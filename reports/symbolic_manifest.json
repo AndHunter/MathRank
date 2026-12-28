@@ -1,0 +1,69 @@
+{
+  "config_sha256": "e9972784f8b2d30573d0b9a94208f6d0681b957b403bb3662007db2bf82916d4",
+  "dense_manifest_sha256": "f179c19b22dbbc0d52b0d26a79375ff8811a00682de5bd8f1b52c6434ae0420d",
+  "dataset_manifests": {
+    "original_120": "117ba24e7940018924a92fbf90e22a01aebf6cf2f49e8b3637d42ebf74be751c",
+    "supplemental_80": "9de32146b86754b21486f0e124151be0bbd11061851293166c7f7093e6f168ac"
+  },
+  "code_sha256": {
+    "src\\preprocessing\\math_parser.py": "54a9eb35255f7635d5b691b20685d34f25dafa992e42037a7ccb0b7364527abd",
+    "src\\features\\math_ast.py": "f38fc89870eae151d4cd9cbfbda57639d233ef8e22e4fb39ff243faff143aa28",
+    "src\\features\\equivalence.py": "7e5ee130bf37e1064a5fca5272b037372253d0ccfee8e736f99634ad8c6e8b8a",
+    "src\\features\\symbolic.py": "12404a7edc6f657d5f2569377f318b30455b820bdb95e0ba1b900651b1cb93a6",
+    "src\\features\\robustness.py": "a4484a5fc0d9d76f03458740698e7bbca8d6a2095fe8a8f93c5bd2d748cf766a",
+    "src\\retrieval\\symbolic.py": "71a58ff67361526d5144180174bb7007a8cf00e341cf38139ac3d7f9918605f2",
+    "scripts\\build_symbolic_notebook.py": "0b18f0b8e77aca7f0ed1416de01c4e47831e267d60b4521b68d4d86d1ee48a4b",
+    "scripts\\run_symbolic_experiments.py": "4fd2b0cada9d9e6178585650f403ea657d0baef1b0fbe39203a8e57923f17493"
+  },
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "sympy": "1.14.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "scikit-learn": "1.7.0",
+    "pyarrow": "20.0.0",
+    "matplotlib": "3.10.8"
+  },
+  "outputs": {
+    "symbolic_results.csv": "8225b1c73d72d30f03584bbe698b4abc515d7a04fd20c07120279df16513c7c5",
+    "symbolic_per_query.csv": "293992b563f32f3d73a6dc8676a8cee71ed621a73a4722de3afa73aa4f7cdead",
+    "symbolic_predictions.jsonl": "55ac65493cd653fe3b700112108887a820a0add87eb45f9ae35bb301552e92ee",
+    "symbolic_pair_diagnostics.csv": "8055b08b859010b88639b5b0ece27f0d9f6db25a32275d557837bf9bd661393f",
+    "symbolic_equivalence_pairs.csv": "dfeecdb1d6c15fff9e6186c4201d44af8724e2155276c14e0dbf0c1f4e3a9fc8",
+    "symbolic_parse_coverage.csv": "b681d68d5c814c9b857a9c87c4a370048fac622ad2379400afab4009b9c5c63d",
+    "real_mathnet_parser_coverage.csv": "eecd177c3b359a9900d21e246f6577264e21ac39133f2e10cea8f51294618a89",
+    "real_mathnet_parser_report.md": "7ce3087a059fece91701b827c9b3f253530eef9aea2305098afbe0fa7c2afc4e",
+    "symbolic_robustness.csv": "b4ad7973e60e705d48045886ddab916c17066ec2ddcc2dd255d601005dcd9840",
+    "symbolic_report.md": "ddc93e5e0dc072f1a3b36793642c189c89e5bd3a8e7f362423ec9a56595c8c39",
+    "figures/31_symbolic_quality.png": "9a228488817ab0c1d110a64751deae4ede4cb06b0a9cffd83d1fa59c2b6af67c",
+    "figures/32_symbolic_latency.png": "e4a08854e589a64eae322f14f53d1d7a5d15c3a200654d6a12d19345678c6ec0",
+    "figures/33_symbolic_verdicts.png": "3867037ce19309efc00efd3397240c24b979bc7ab6ccb703d5666090625dc709",
+    "figures/34_parser_coverage.png": "34905ba7c2aa89c11ec1302fae4418e0843c04e73a471d09280b8da6da0c6838",
+    "figures/35_pair_margin.png": "b5d0e56ec163012c0d60b56385523034b13a255994531ed8886422c12a1c1efb"
+  },
+  "manual_review_sha256": "20c0cdcbabfc0cb534267ca87b73efd87f7fcfa187461754b123a44a8fa2464b",
+  "real_coverage": {
+    "problems": 881,
+    "problem_parse_rate": 0.713961407491487,
+    "canonical_rate": 0.5493757094211124,
+    "formulas": 7303,
+    "formula_parse_rate": 0.48117212104614543,
+    "reasons": {
+      "": 629,
+      "formula_count_limit": 116,
+      "no_supported_formula": 80,
+      "no_math_delimiters": 56
+    }
+  },
+  "manual_review": {
+    "rows": 20,
+    "pending": 20,
+    "verdict_pairs": {
+      "('Equivalent', 'Unknown')": 6,
+      "('Unknown', 'Unknown')": 10,
+      "('Equivalent', 'Non-equivalent')": 3,
+      "('Equivalent', 'Equivalent')": 1
+    }
+  }
+}

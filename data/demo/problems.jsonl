@@ -1,0 +1,24 @@
+{"id":"demo-alg-001","text":"Solve the linear equation $2x+3=11$ for $x$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-002","text":"Find $x$ if $5x-7=18$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-003","text":"Determine all real solutions of $x^2-5x+6=0$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-004","text":"Factor the quadratic polynomial $x^2+7x+12$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-005","text":"Simplify the rational expression $\\frac{x^2-9}{x-3}$ under the constraint $x\\ne3$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-006","text":"For $a>0$, solve the inequality $3a-4>8$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-007","text":"Compute the value of $2^5+3^2$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-008","text":"Find the sum of the first ten positive integers.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-009","text":"Solve the system $x+y=9$ and $x-y=3$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-010","text":"Expand $(x+2)(x-5)$ and collect like terms.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-011","text":"Find the derivative of $f(x)=x^3+2x$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-alg-012","text":"Evaluate the definite integral $\\int_0^1 2x\\,dx$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-001","text":"Find the greatest common divisor of 84 and 126.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-002","text":"Determine whether 97 is a prime number.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-003","text":"Find the remainder when 123 is divided by 7.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-num-004","text":"List the positive divisors of 36.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-001","text":"A rectangle has sides 6 cm and 9 cm. Find its area.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-002","text":"Find the perimeter of a square whose side length is 7 cm.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-003","text":"A right triangle has legs 3 and 4. Find its hypotenuse.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-geo-004","text":"Find the circumference of a circle of radius $r=5$.","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-comb-001","text":"How many ways can three distinct books be arranged on a shelf?","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-comb-002","text":"Choose two students from a group of five. How many unordered pairs are possible?","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-prob-001","text":"A fair die is rolled once. What is the probability of an even result?","source":"MathRank original demo examples","license":"CC0-1.0"}
+{"id":"demo-prob-002","text":"A bag contains three red and two blue balls. What is the probability of drawing a blue ball?","source":"MathRank original demo examples","license":"CC0-1.0"}

@@ -1,0 +1,106 @@
+{
+  "format_version": 1,
+  "seed": 20261225,
+  "generator_version": "controlled_bivariate_v1",
+  "config_sha256": "ab91fdbdbc01c03cefae914c536a93be75e7564c74d4f5fdf7f9b421e16fc753",
+  "stage2_manifest_sha256": "9bacd37e2ef55c0c51c8be77c37d5db04758dd951df53c092d3c2fa04c94bd4f",
+  "source_train_sha256": "38b76efaf5fe62c3bbaa2839e8a8677597e39de03d1273dc754975e366048d41",
+  "source_dev_sha256": "917d4a8dcd1b944a4ceaa945f766bd1afeb0bc3e37aa77838be5f04fd43bb72c",
+  "previous_dev_manifests": {
+    "baseline_dev": "117ba24e7940018924a92fbf90e22a01aebf6cf2f49e8b3637d42ebf74be751c",
+    "dense_dev": "9de32146b86754b21486f0e124151be0bbd11061851293166c7f7093e6f168ac"
+  },
+  "e5": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "family": "e5",
+    "max_length": 512,
+    "batch_size": 16,
+    "device": "auto"
+  },
+  "python": "3.13.5",
+  "versions": {
+    "sympy": "1.14.0",
+    "numpy": "2.2.6",
+    "pyarrow": "20.0.0",
+    "scikit-learn": "1.7.0",
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0"
+  },
+  "code_sha256": {
+    "src\\data\\positive_generation.py": "50df45b37a2855e57669ad44fe2baa5070eb6c20872e8a9c5a3c74b29349cd98",
+    "src\\data\\negative_generation.py": "e6a8c5d4a0c3980786e0324662c02ca376bd3ccaca9d8dfcd486ae715e241caa",
+    "src\\data\\hard_negative_mining.py": "6532050644c89c0dabc976df50c809dfb28744fcc02fa05d43397a5e57568e2f",
+    "src\\data\\pair_validation.py": "9bedfd724e42aa7a769727f4f2418e69c7718d221a487c12f186062b2f9f62ac",
+    "src\\features\\equivalence.py": "7e5ee130bf37e1064a5fca5272b037372253d0ccfee8e736f99634ad8c6e8b8a",
+    "src\\preprocessing\\math_parser.py": "54a9eb35255f7635d5b691b20685d34f25dafa992e42037a7ccb0b7364527abd",
+    "src\\retrieval\\bm25.py": "7d3d178d304ea263df2263d5ae6a0ea2a2ecb1190c984b9c33360c54b91e01ed",
+    "src\\retrieval\\symbolic.py": "71a58ff67361526d5144180174bb7007a8cf00e341cf38139ac3d7f9918605f2",
+    "src\\retrieval\\dense.py": "28f52ef2105001aba5d54c45e711b101ec953fdcb2e02693b8f3ea5b875041e0",
+    "src\\retrieval\\vector_index.py": "ee1ebd97852aa94ff5ef2da718f7bff8e643394e1c0ce31ebb54f9860936088b",
+    "src\\models\\encoder.py": "d6580cacea0ed7dd8b82547c5fcda4fb9ed5b0261eef553edba17ee94e7cfda1",
+    "scripts\\build_mining_notebook.py": "26378194918081c6716312482949894021f708b84bee5f12c8d98468f8b68d36",
+    "scripts\\build_training_dataset.py": "a3b78d86ad5179fa1a690b6f97823443a3628ad1342d06746c37ad854159917a"
+  },
+  "files": [
+    {
+      "path": "groups.parquet",
+      "rows": 1000,
+      "size": 93354,
+      "sha256": "0c67539d881a7b9693e809161a25d60da0cb6a597e0dd69127dd0944f864d6b9"
+    },
+    {
+      "path": "holdout_groups.parquet",
+      "rows": 80,
+      "size": 13135,
+      "sha256": "b9a3d032de829bfecda8837a2841db7001620e9e22a7e3d2521611884009eff8"
+    },
+    {
+      "path": "holdout_pairs.parquet",
+      "rows": 240,
+      "size": 21919,
+      "sha256": "5b62ddbc1a37353db3b328184b0da5b2ba7d3c98eec8b2ac513516d3c2f40220"
+    },
+    {
+      "path": "pairs.parquet",
+      "rows": 7000,
+      "size": 248233,
+      "sha256": "4a2823b18eaabcf8c14cf94514a8c87719887395023b056ab42bbc2aa60a798e"
+    },
+    {
+      "path": "triplets.parquet",
+      "rows": 6000,
+      "size": 243372,
+      "sha256": "6829e86d8660f2839fe6355c1b0c4b49eb58f4b1bb0347756a6d3a09acd14310"
+    },
+    {
+      "path": "mining_candidates.parquet",
+      "rows": 75207,
+      "size": 363058,
+      "sha256": "1dad33192190ee10583ce9caf38c697e053d2b3cadd80dd3d5bab5a29329583d"
+    },
+    {
+      "path": "manual_review_queue.parquet",
+      "rows": 152,
+      "size": 10241,
+      "sha256": "03fab7ccfc3bc165dd0690fba3a3e41547c410b169ac524ccff704f40ba45eaf"
+    },
+    {
+      "path": "batch_mask_keys.parquet",
+      "rows": 1000,
+      "size": 37666,
+      "sha256": "7a7ed78b0db3f6709e2ff045bf20a62d043052236b3652329d6a6461dab564d1"
+    },
+    {
+      "path": "dataset_quality.json",
+      "size": 4491,
+      "sha256": "ab4e2367c1a8589946393bcc73af8d0652034bcde1b15fed9a2f85680ea905da"
+    }
+  ],
+  "reports": {
+    "mining_report.md": "ef487078bb674db6a58e88349642ce3a066ec82c684e4ab1840f5dd1eb02ff57",
+    "training_dataset_report.md": "ba07b0fb36c545d3c0c2aa8d20800dba05fd8455bfb1d110b944e90b801a3683",
+    "figures/41_mining_cosine.png": "e4094ec469055e2884dd1bdd168d4990d1b97695006b6717a1b1cd96041d46be",
+    "figures/42_mining_balance.png": "ac3c67f468a0a38d2696151426129a8adbb4fe1599920e87e0872be02e7879fd"
+  }
+}

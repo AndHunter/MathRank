@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+# Preserve frozen research artifacts byte-for-byte, including original CRLF.
+data/** -text
+reports/** -text
+notebooks/** -text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.parquet binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.safetensors binary
+*.cbm binary

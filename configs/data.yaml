@@ -1,0 +1,13 @@
+seed: 20261225
+dev_fraction: 0.10
+leakage:
+  max_token_document_frequency: 100
+  max_formula_document_frequency: 4
+  max_rare_tokens_per_query: 12
+  fuzzy_ratio_threshold: 0.86
+  token_jaccard_threshold: 0.78
+  group_by_competition_year: true
+pilot:
+  verified_algebra_queries: 24
+  pending_mathnet_queries: 20
+

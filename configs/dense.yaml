@@ -1,0 +1,47 @@
+seed: 20261225
+backend: auto
+model_cache: data/model_cache/hub
+embedding_cache: data/embeddings
+top_k: 100
+warmup_queries: 5
+datasets:
+  - id: original_120
+    path: data/processed/baseline_dev
+    status: verified_controlled
+  - id: supplemental_80
+    path: data/processed/dense_dev
+    status: verified_controlled
+encoders:
+  - id: e5_raw
+    model_id: intfloat/multilingual-e5-small
+    revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+    family: e5
+    max_length: 512
+    batch_size: 16
+    device: auto
+    normalize_math: false
+  - id: e5_math_notation
+    model_id: intfloat/multilingual-e5-small
+    revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+    family: e5
+    max_length: 512
+    batch_size: 16
+    device: auto
+    normalize_math: true
+  - id: bge_m3_raw
+    model_id: BAAI/bge-m3
+    revision: 5617a9f61b028005a4858fdac845db406aefb181
+    family: bge_m3
+    max_length: 8192
+    batch_size: 8
+    device: auto
+    normalize_math: false
+  - id: qwen3_raw
+    model_id: Qwen/Qwen3-Embedding-0.6B
+    revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+    family: qwen3
+    max_length: 8192
+    batch_size: 4
+    device: auto
+    normalize_math: false
+    query_instruction: Retrieve mathematically equivalent problem statements while rejecting changed operators and constraints.

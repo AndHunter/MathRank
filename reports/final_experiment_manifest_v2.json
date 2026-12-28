@@ -1,0 +1,177 @@
+{
+  "freeze_version": 2,
+  "benchmark_dataset": "ShadenA/MathNet-Retrieve",
+  "benchmark_revision": "f3ecc756a7487c1a08d7a4bde1158d4091dbeabc",
+  "systems": [
+    "tfidf_word",
+    "bm25",
+    "math_bm25_raw",
+    "math_bm25_notation",
+    "math_bm25_variables",
+    "frozen_e5",
+    "e5_a",
+    "e5_b",
+    "e5_c",
+    "symbolic",
+    "rrf_all",
+    "ranker_text",
+    "ranker_all_retrieval",
+    "ranker_math",
+    "full_hybrid"
+  ],
+  "parameters": {
+    "retrieval": {
+      "top_k": 100,
+      "query_chunk_size": 200,
+      "dense_document_chunk_size": 512,
+      "dense_search_block_size": 64,
+      "backend": "faiss",
+      "word_ngram_range": [
+        1,
+        1
+      ],
+      "bm25_k1": 1.2,
+      "bm25_b": 0.75,
+      "symbolic_candidate_limit": 160,
+      "systems": [
+        "tfidf_word",
+        "bm25",
+        "math_bm25_raw",
+        "math_bm25_notation",
+        "math_bm25_variables",
+        "frozen_e5",
+        "e5_a",
+        "e5_b",
+        "e5_c",
+        "symbolic",
+        "rrf_all",
+        "ranker_text",
+        "ranker_all_retrieval",
+        "ranker_math",
+        "full_hybrid"
+      ]
+    },
+    "hybrid": {
+      "sources": [
+        "math_bm25_notation",
+        "e5_c",
+        "symbolic"
+      ],
+      "source_k": 100,
+      "candidate_budget": 200,
+      "rrf_k": 60,
+      "ranker_loss": "PairLogit",
+      "ranker_text": "data/checkpoints/stage8/text_retrieval_PairLogit.cbm",
+      "ranker_all_retrieval": "data/checkpoints/stage8/all_retrieval_no_pair_math_PairLogit.cbm",
+      "ranker_math": "data/checkpoints/stage8/with_math_PairLogit.cbm"
+    },
+    "dense": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "family": "e5",
+      "max_length": 512,
+      "batch_size": 16,
+      "device": "auto",
+      "model_cache": "data/model_cache/hub",
+      "checkpoints": {
+        "e5_a": "data/checkpoints/stage7/A_random_seed20261225/export",
+        "e5_b": "data/checkpoints/stage7/B_hard_seed20261225/export",
+        "e5_c": "data/checkpoints/stage7/C_mixed_seed20261225/export"
+      }
+    },
+    "analysis": {
+      "bootstrap_repeats": 10000,
+      "bootstrap_seed": 20261226,
+      "h1_control": "math_bm25_raw",
+      "h1_treatment": "math_bm25_variables",
+      "h2_controls": [
+        "frozen_e5",
+        "e5_a"
+      ],
+      "h2_treatment": "e5_b",
+      "h3_control": "ranker_all_retrieval",
+      "h3_treatment": "ranker_math",
+      "h4_control": "e5_c",
+      "h4_treatment": "full_hybrid",
+      "h4_max_p95_latency_ms": 500.0,
+      "h5_control": "frozen_e5",
+      "h5_treatment": "e5_c"
+    }
+  },
+  "data_manifest_sha256": "4fcf9472d5b3fdfad079131218915d8e2bd54f2f472f5a033a196a3b4e995246",
+  "raw_files_sha256": {
+    "data/raw/mathnet_retrieve/easy/corpus.jsonl": "a2de7a1408efe65c8ac064d4e4eb2dbc6c405dbb2c28fccad4126a2d7c03288f",
+    "data/raw/mathnet_retrieve/easy/queries.jsonl": "d303c7da9783da8dd441d871f9000ee387fde5982e90c6c701f2f60a93c7b799",
+    "data/raw/mathnet_retrieve/easy/qrels/test.jsonl": "aa89ada06096f6047fd06eb0c02a2e9c7450ff664fb8fdc04074de55558634fe",
+    "data/raw/mathnet_retrieve/medium/qrels/test.jsonl": "94668c34d7eee509e5095a4669a246dea80fbcc683c15e385822df0bf48582ba",
+    "data/raw/mathnet_retrieve/hard/qrels/test.jsonl": "5c2e8a350b81ca2519b0d29ec56e55523fc4bacfbb248621a8fd2f65580ef6b9"
+  },
+  "stage7_manifest_sha256": "b03401d2d83eed4475d3b97bc139871c20a990ffcd687207dfb9606c0087d661",
+  "stage8_manifest_sha256": "0105384d2499f38dd8574595832fc9f7d37c0769ca2728bedba77f1e5ddac093",
+  "selected_encoder_sha256": "615569e7239a01f007fca0cd84a04ec3e81de50f4a8236789785fea55775b4fa",
+  "stage8_config_sha256": "62eb381f0ff289a8da3596aef706f03b83d0fde11f6d7bfde2b27159bbab77d8",
+  "model_weights_sha256": {
+    "frozen_e5": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "e5_a": "579375dc1b1c4e59d8e3bf91de1e25d3c426e1482de9dd11511d52afb7ea05c5",
+    "e5_b": "8b625e9355b354b3ab363ad7a614746b30a9e5489abcd7daddbb249b573afdcd",
+    "e5_c": "dd488aa7a68595b2e99f449811147f94d9ef1ff9b1440c1ac464f8ec417d5b47"
+  },
+  "ranker_weights_sha256": {
+    "ranker_text": "f95989d54b63e7e9ec5ed5ae652b52a13d4ceee015f57fe96a7b961b31823bac",
+    "ranker_all_retrieval": "6493f14094bf3dd0d8183aa0b15cfb75b3c038fa21fe7e289dac4dbe49c0c271",
+    "ranker_math": "0b0903a2969312078e29c0d82217f21e1c8fb1e254ba848ccfea7a6add463bc2"
+  },
+  "code_sha256": {
+    "configs/final_benchmark.yaml": "675fb6a686f546aa4bc0c2e5f87f36fc03dbd3427035c436d894910bc582b6a3",
+    "src/evaluation/final_runner.py": "e4027230af35e1024ac04c3485164a57dc50d03ce53161eb1518616efa58999b",
+    "src/evaluation/final_freeze.py": "d4f1566197543657c1adf8bb226ab99fd63434481ea331177b665b0fc809fdfc",
+    "src/retrieval/base.py": "f7b1a150f61e52e6e91eab61d3b8c09fa6b32754f26c4f4e0248886205817791",
+    "src/retrieval/bm25.py": "7d3d178d304ea263df2263d5ae6a0ea2a2ecb1190c984b9c33360c54b91e01ed",
+    "src/retrieval/tfidf.py": "79aa22e7e1def09224c48bf55c192c487a570b7ecfef46e57b7474779e0a0e6e",
+    "src/retrieval/symbolic.py": "b436099745d5fb7d528f986ac714c9a4a88d02d22deff9677e79124a19ceb4fc",
+    "src/retrieval/vector_index.py": "43fd783d759b4dcce7ac36f72c56f22a44e97705be985e14f4833b4e94064a4d",
+    "src/retrieval/fusion.py": "4a62dff3914b2fe999698be781bbe4cabd886739f2a3fe34c551b4e5c81c44ca",
+    "src/features/ranking_features.py": "3b977c802ec2dd201e34b3a310b5bec9fce5dc637bb468fda39ef8ede13a0bd1",
+    "src/features/equivalence.py": "00948f075fee4b84cb003406fafbaf198efa0809bb034c74091bc95591f01bd6",
+    "src/preprocessing/math_parser.py": "54a9eb35255f7635d5b691b20685d34f25dafa992e42037a7ccb0b7364527abd",
+    "src/preprocessing/math_tokenizer.py": "ee5a2dee2f2eb2d04eb6e8e93666ce67a1453ad2e85a613b0cc6b7d63860a286",
+    "src/models/encoder.py": "7c11df6d2eeb054b8d1e862327e6bd4b62061ad52534115d6e92897be8fa28af",
+    "src/ranking/symbolic_confidence.py": "9d2aa37c995cbe147b17b74bda40f10fbb13436c58d834f080e1d3f8ec9afb52",
+    "scripts/run_final_benchmark.py": "69429c4fa2cb0f59df537622e4f700b83de31be7420ec0768ff84833ffe22a05",
+    "scripts/analyze_final_results.py": "c1853f51874cf4f8aec09657f498fc12921c28a398ecf8372a94a87285dfe519",
+    "scripts/freeze_final_benchmark.py": "5bde65ffad3a9a8193691d842abe77cd1d867d579c054b284b5a21199acc72eb",
+    "docs/research_hypotheses.md": "b8ac6d4f44d20285e49de57446d6169f6d26c34337c722b719b13231846cf400",
+    "docs/evaluation_protocol.md": "7b235c3d28085f9412788a4cf59b8eb1848f30c94281d11f94c33391ba2ff5dc",
+    "docs/final_benchmark_protocol.md": "a750cdce5e11c14f2ae01f0dd0528e55b5df75a6cbbf45e1dfc4f8402e5e3fc1"
+  },
+  "dependency_versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "pyarrow": "20.0.0",
+    "scikit-learn": "1.7.0",
+    "sympy": "1.14.0",
+    "catboost": "1.2.8",
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0",
+    "faiss-cpu": "1.16.1"
+  },
+  "python_version": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "ram_total_bytes": 17042087936,
+    "accelerator": "Intel(R) Arc(TM) A380 Graphics"
+  },
+  "selection_basis": "stage-8 independent dev; no official retrieval metrics viewed",
+  "freeze_id": "b6da315f8157e676",
+  "technical_amendment": {
+    "previous_freeze_id": "bb8695af6678ee43",
+    "changed_code_file": "src/features/equivalence.py",
+    "previous_code_sha256": "7e5ee130bf37e1064a5fca5272b037372253d0ccfee8e736f99634ad8c6e8b8a",
+    "new_code_sha256": "00948f075fee4b84cb003406fafbaf198efa0809bb034c74091bc95591f01bd6",
+    "reason": "Catch SymPy NotInvertible in conservative canonical_signature; return Unknown instead of crashing.",
+    "semantic_effect": "Only previously unsupported/sympy-error expressions become Unknown; no score or parameter is tuned.",
+    "qrels_opened": false
+  }
+}

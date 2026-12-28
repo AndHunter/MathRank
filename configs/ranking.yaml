@@ -1,0 +1,33 @@
+seed: 20261226
+train_groups: 240
+train_validation_fraction: 0.20
+candidate:
+  source_k: 100
+  budget: 200
+  rrf_k: 60
+  coverage_k: [20, 50, 100]
+ranker:
+  losses: [YetiRank, PairLogit]
+  iterations: 200
+  depth: 4
+  learning_rate: 0.05
+  early_stopping_rounds: 30
+model:
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  family: e5
+  max_length: 512
+  batch_size: 16
+  device: auto
+  selected: C_mixed
+paths:
+  mathnet_train: data/processed/mathnet_train.parquet
+  stage6: data/processed/training
+  original_dev: data/processed/baseline_dev
+  supplemental_dev: data/processed/dense_dev
+  model_cache: data/model_cache/hub
+  embedding_cache: data/embeddings
+  fine_tuned_export: data/checkpoints/stage7/C_mixed_seed20261225/export
+  stage7_manifest: reports/finetuning_manifest.json
+  ranking_data: data/processed/ranking
+  ranker_models: data/checkpoints/stage8

@@ -1,0 +1,50 @@
+{
+  "application_version": "0.1.0",
+  "corpus_sha256": "70fd3559176784fcfc6b4834700e9048786e81232f59223e5820f40ad0ddf84a",
+  "docker_image": {
+    "bytes": 157704166,
+    "id": "sha256:6eeba22414d0037d5b407d2dad0954ca0099338096be23e6b226a9e089a61ac3",
+    "tag": "mathrank:stage10"
+  },
+  "documents": 24,
+  "files_sha256": {
+    ".dockerignore": "686d653006a2ee1b3cfe208d643b3ad0f684883b590cdd8bbac4ed243454788d",
+    ".github/workflows/ci.yml": "5cf6c7efa7f189308ec5172a1c121d238981474539e6a1d4efebfd6bc0469390",
+    "Dockerfile": "a206523bf86cf738a1b592b7b07b574af43d1362abb714ce7cf76cf5198f8253",
+    "configs/production.yaml": "4355cde685561535340e137f763fb013fc74682083c99bc994df1a1e7c3f9b8c",
+    "data/demo/README.md": "0ee03f88668e94b93a55d567afd41d8a287ee3f8da7c9b7e9e2d9ca5d50264e1",
+    "data/demo/problems.jsonl": "70fd3559176784fcfc6b4834700e9048786e81232f59223e5820f40ad0ddf84a",
+    "docker-compose.yaml": "05daa0dcce4f6f2aa3b289f740c964df9c01ca139fc17b672b0bc94bb64bac13",
+    "reports/load_test_cpu_results.csv": "8876208a4bfd754e6a648c5dc524b298b79e26fa060fa0bace9dc91e2f60a763",
+    "reports/load_test_results.csv": "ca0d27d35c5a3fef6186d6eb2efff62bc0f401619ada126f3de85d1534427e89",
+    "reports/production_report.md": "82711ad1c8b52c262e98af5bb89bc6192e6f3fd7252165ce849ecd48205be4fb",
+    "requirements-serving.lock": "63408d4b69a071710c7953bcf64585eec0ee50e7441de8ec4d3f2200c0ce19db",
+    "scripts/build_index.py": "b2801cbaf4ec79114979c120636746b436d66ab1bcfa7e89b2ab0a7b3ddcc4b8",
+    "scripts/finalize_production.py": "35a0246380ee34570b6503202a2d4705c6c3105cfeb9d3dc7ae816673eba7618",
+    "scripts/load_test.py": "a4135d5fb3630f59deec5aa8852e254d2bb28444648210d0f5eda0acf205bc7b",
+    "src/api/dependencies.py": "33d7cf4d7c7b1854d9ed48b3782ef0395b79d2b36ae520774a84dade5367bc5d",
+    "src/api/main.py": "e937007b706875c7b42ef2d06df59751eca8132bdc71a5b0383d81b55e500891",
+    "src/api/schemas.py": "e98042d6d6d7ad288ae6b7f811fbbe8e274b7dd5e82a80fbcf85ff9917a6edd5",
+    "src/serving/config.py": "3419e5be0201a1509d2bdc70bce4a724d9f926d201679edb3f34973c4f6cb659",
+    "src/serving/indexing.py": "ac64319767245692863c537194fc18b1a7c37dab653149bc39bcfabad176058e",
+    "src/serving/monitoring.py": "cb5125368c262881acda353d950981e7b592553c1241e5fba93e7fc0d2714e30",
+    "src/serving/runtime.py": "c89b254c6ca04fd5c0c849407c09e55d5ae3ddff90e551ff5ac8667e3f4aa3ba"
+  },
+  "indexes": {
+    "math_bm25": {
+      "files_sha256": {
+        "index.joblib": "5349a02950fb0043a0fe5a01231a6d6c0da9d7d9e9b2e9d0f858048fc799d818"
+      },
+      "manifest_sha256": "b75efb364a9a2564162ca50e82baa47002419383d900b2a4e5ae9af712f32b7f",
+      "version": "5f179b812fe84240ef50"
+    },
+    "symbolic": {
+      "files_sha256": {
+        "index.joblib": "baa379afdf1dad1e5476e5cd80e5480f28f0f854cc99ecb17a529644460723dc"
+      },
+      "manifest_sha256": "2d269d29f046e93ab90b9fead0b03e79aefd54e361bb746889a2596bf17bc660",
+      "version": "477021dac638bffa6ac4"
+    }
+  },
+  "python_hash_seed": "0"
+}

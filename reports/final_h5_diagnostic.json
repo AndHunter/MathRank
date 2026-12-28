@@ -1,0 +1,7 @@
+{
+  "paired_easy_hard_gap_reduction": 0.4454,
+  "ci95_low": 0.4372,
+  "ci95_high": 0.4536,
+  "queries": 15000,
+  "interpretation": "document tier reformulation, not isolated query notation or wording"
+}

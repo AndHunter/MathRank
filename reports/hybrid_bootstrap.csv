@@ -1,0 +1,11 @@
+dataset_id,first,second,metric,difference,ci95_low,ci95_high,repeats
+original_120,ranker_math,ranker_all_retrieval,mrr@10,0.0,0.0,0.0,10000
+original_120,ranker_math,ranker_all_retrieval,hit@1,0.0,0.0,0.0,10000
+original_120,ranker_math,ranker_text,mrr@10,0.75,0.6666666666666666,0.825,10000
+original_120,full_hybrid,symbolic,mrr@10,0.0,0.0,0.0,10000
+original_120,full_hybrid,symbolic,recall@10,0.0,0.0,0.0,10000
+supplemental_80,ranker_math,ranker_all_retrieval,mrr@10,0.0,0.0,0.0,10000
+supplemental_80,ranker_math,ranker_all_retrieval,hit@1,0.0,0.0,0.0,10000
+supplemental_80,ranker_math,ranker_text,mrr@10,0.9293105158730158,0.8942358630952381,0.9577483878968255,10000
+supplemental_80,full_hybrid,symbolic,mrr@10,0.0,0.0,0.0,10000
+supplemental_80,full_hybrid,symbolic,recall@10,0.0,0.0,0.0,10000

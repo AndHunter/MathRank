@@ -1,0 +1,15 @@
+transformation,left,right,expected,actual,correct,justification
+variable_rename,$x^2+2x+1$,$z^2+2z+1$,Equivalent,Equivalent,True,bijective variable rename
+commute_add,$x+7$,$7+x$,Equivalent,Equivalent,True,commutativity of addition
+commute_multiply,$2(x+3)$,$(x+3)2$,Equivalent,Equivalent,True,commutativity of multiplication
+expand,$(x+3)(x+4)$,$x^2+7x+12$,Equivalent,Equivalent,True,polynomial expansion
+factor,$x^2-9$,$(x-3)(x+3)$,Equivalent,Equivalent,True,difference of squares
+equation_scale,$2x+4=10$,$x=3$,Equivalent,Equivalent,True,same real solution set
+inequality_reverse,$-2x<6$,$x>-3$,Equivalent,Equivalent,True,division by negative reverses sign
+domain_preserved,$\frac{x^2-1}{x-1}$ for $x\ne 1$,$x+1$ for $x\ne 1$,Equivalent,Equivalent,True,same function and excluded point
+domain_removed,$\frac{x^2-1}{x-1}$,$x+1$,Non-equivalent,Non-equivalent,True,left undefined at x=1
+coefficient_changed,$2x+4=10$,$2x+4=11$,Non-equivalent,Non-equivalent,True,different real solutions
+relation_changed,$x<3$,$x>3$,Non-equivalent,Non-equivalent,True,different real solution sets
+extraneous_root,$x^2=1$,$x=1$,Non-equivalent,Non-equivalent,True,left additionally has x=-1
+strict_boundary,$|x-5|\le 2$,$3<x<7$,Non-equivalent,Non-equivalent,True,boundaries differ
+unsupported_general,$\sum_{i=1}^{n}i$,$n(n+1)/2$,Unknown,Unknown,True,summation outside grammar

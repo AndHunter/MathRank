@@ -1,0 +1,31 @@
+model:
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  family: e5
+  max_length: 512
+  device: auto
+data:
+  folder: data/processed/training
+  internal_validation_per_template: 13
+  datasets: [A_random, B_hard, C_mixed]
+training:
+  seeds: [20261225]
+  epochs: 1
+  microbatch_size: 8
+  effective_batch_size: 16
+  optimizer: AdamW
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  temperature: 0.05
+  warmup_fraction: 0.10
+  max_grad_norm: 1.0
+  validation_every_steps: 28
+  resume: true
+evaluation:
+  selection_metric: mean_mrr_at_10_on_two_existing_dev_sets
+  top_k: 100
+  warmup_queries: 5
+output:
+  checkpoints: data/checkpoints/stage7
+  logs: reports/training_runs
+  embedding_cache: data/embeddings

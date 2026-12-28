@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "seed": 20261225,
+  "per_kind": 30,
+  "task_kinds": [
+    "expansion",
+    "linear_equation",
+    "rational_domain",
+    "linear_inequality"
+  ],
+  "verification": "symbolic; not expert Olympiad labels",
+  "files": [
+    {
+      "path": "queries.parquet",
+      "rows": 120,
+      "size": 5898,
+      "sha256": "623ab208bfe7949164fee8d4abfef893e10040d13543f8a9a0c3cee5528743e1"
+    },
+    {
+      "path": "corpus.parquet",
+      "rows": 360,
+      "size": 10592,
+      "sha256": "98fdc17c4e8eaf09c6c69c56fdb9f6d8d39b70b792d2272a4194f92017643cfd"
+    },
+    {
+      "path": "qrels.parquet",
+      "rows": 120,
+      "size": 4424,
+      "sha256": "8100aa83a37ba9fb09aa742fb21da641d197c4a9e0c6eb329bf04d3a006d29ed"
+    }
+  ]
+}

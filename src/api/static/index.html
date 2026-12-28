@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MathRank: compare mathematical problem retrieval methods on an original demonstration corpus.">
+  <title>MathRank · Mathematical problem search</title>
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/vendor/katex/katex.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="MathRank home"><span class="brand-mark">∑</span><span>MathRank</span></a>
+      <nav aria-label="Primary navigation"><a href="#search">Search</a><a href="#about">About</a><a href="/docs">API docs ↗</a></nav>
+      <span class="version" id="version">v1.0.0</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">MATHEMATICAL INFORMATION RETRIEVAL <span class="dot">·</span> PUBLIC DEMO</div>
+      <h1 id="page-title">Find related math problems.<br><em>See how each method thinks.</em></h1>
+      <p>Search a small, original demo corpus with mathematics-aware BM25 and optional experimental methods. Compare their rankings side by side.</p>
+      <div class="intro-facts"><span>Local inference</span><span>Versioned indexes</span><span>Open source research</span></div>
+    </section>
+
+    <section class="workspace" id="search" aria-labelledby="search-title">
+      <div class="panel query-panel">
+        <div class="section-heading"><span class="step">01</span><h2 id="search-title">Your problem</h2></div>
+        <form id="search-form">
+          <label for="problem">Problem statement <span class="optional">Markdown-style $…$ math supported</span></label>
+          <textarea id="problem" rows="5" maxlength="2048" placeholder="e.g. Find all real solutions of $x^2 - 5x + 6 = 0$."></textarea>
+          <div class="latex-row"><label for="latex">Additional LaTeX <span class="optional">optional</span></label><span id="latex-count">0 / 512</span></div>
+          <input id="latex" type="text" maxlength="512" placeholder="x^2-5x+6=0" autocomplete="off">
+          <div class="preview-wrap"><span class="field-caption">MATH PREVIEW</span><div id="math-preview" class="math-preview" aria-live="polite">Your expression will appear here.</div></div>
+          <div class="controls">
+            <div class="control"><label for="method">Search method</label><select id="method" aria-label="Search method"></select></div>
+            <div class="control small"><label for="top-k">Results</label><select id="top-k"><option>3</option><option selected>5</option><option>10</option><option>20</option></select></div>
+          </div>
+          <label class="compare-control"><input id="compare" type="checkbox"><span>Compare all available methods</span></label>
+          <button type="submit" id="search-button" class="primary-button">Search problems <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="samples"><span class="field-caption">TRY A SAMPLE</span><div class="sample-list">
+          <button type="button" class="sample" data-query="Find the solutions of $x^2 - 5x + 6 = 0$." data-latex="x^2-5x+6=0">Quadratic equation</button>
+          <button type="button" class="sample" data-query="Compute the area of a circle with radius $r=4$." data-latex="A=\pi r^2">Circle area</button>
+          <button type="button" class="sample" data-query="Differentiate $f(x)=x^3-2x$." data-latex="f'(x)">Derivative</button>
+        </div></div>
+      </div>
+      <div class="panel result-panel" aria-labelledby="results-title">
+        <div class="section-heading"><span class="step">02</span><h2 id="results-title">Results</h2><span id="status-chip" class="status-chip">Checking service</span></div>
+        <p id="status" class="result-status" role="status" aria-live="polite">Loading available search methods…</p>
+        <div id="results" class="results"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about"><div><span class="field-caption">ABOUT THIS DEMO</span><h2>A research system, in a small form.</h2></div><p>The public corpus contains original example problems. Rankings show retrieval behavior, not verified mathematical equivalence. Scores are ranking values, not probabilities, and cannot be compared across methods. The primary method was selected after the final benchmark; this demo is not a new independent evaluation.</p></section>
+  </main>
+  <footer class="shell footer"><span>MathRank · v1.0.0</span><span>Original demo prompts · CC0-1.0</span><a href="/docs">OpenAPI documentation ↗</a></footer>
+</body>
+</html>

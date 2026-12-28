@@ -1,0 +1,47 @@
+seed: 20261225
+verified_dev_per_kind: 30
+top_k: 100
+warmup_queries: 5
+experiments:
+  - id: tfidf_word_1
+    family: tfidf_word
+    ngram_range: [1, 1]
+  - id: tfidf_word_12
+    family: tfidf_word
+    ngram_range: [1, 2]
+  - id: tfidf_char_35
+    family: tfidf_char
+    ngram_range: [3, 5]
+  - id: tfidf_char_26
+    family: tfidf_char
+    ngram_range: [2, 6]
+  - id: bm25_default
+    family: bm25
+    k1: 1.2
+    b: 0.75
+  - id: bm25_k1_16
+    family: bm25
+    k1: 1.6
+    b: 0.75
+  - id: bm25_b_05
+    family: bm25
+    k1: 1.2
+    b: 0.5
+  - id: math_bm25_raw
+    family: math_bm25
+    k1: 1.2
+    b: 0.75
+    normalize_notation: false
+    canonicalize_variables: false
+  - id: math_bm25_notation
+    family: math_bm25
+    k1: 1.2
+    b: 0.75
+    normalize_notation: true
+    canonicalize_variables: false
+  - id: math_bm25_variables
+    family: math_bm25
+    k1: 1.2
+    b: 0.75
+    normalize_notation: true
+    canonicalize_variables: true

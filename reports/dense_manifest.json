@@ -1,0 +1,53 @@
+{
+  "config_sha256": "aabf99edde7a4e21c9481f28031a6a3bb5a3658ec44ca3acf0278eb7c12caa5a",
+  "stage2_manifest_sha256": "9bacd37e2ef55c0c51c8be77c37d5db04758dd951df53c092d3c2fa04c94bd4f",
+  "original_dev_manifest_sha256": "117ba24e7940018924a92fbf90e22a01aebf6cf2f49e8b3637d42ebf74be751c",
+  "supplemental_dev_manifest_sha256": "9de32146b86754b21486f0e124151be0bbd11061851293166c7f7093e6f168ac",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0",
+    "huggingface_hub": "1.33.0",
+    "faiss-cpu": "1.16.1",
+    "numpy": "2.2.6",
+    "scipy": "1.16.0",
+    "scikit-learn": "1.7.0",
+    "sympy": "1.14.0",
+    "pyarrow": "20.0.0"
+  },
+  "models": [
+    {
+      "id": "e5_raw",
+      "model_id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    },
+    {
+      "id": "e5_math_notation",
+      "model_id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    },
+    {
+      "id": "bge_m3_raw",
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    {
+      "id": "qwen3_raw",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    }
+  ],
+  "failures": {},
+  "code_sha256": {
+    "src/models/encoder.py": "d6580cacea0ed7dd8b82547c5fcda4fb9ed5b0261eef553edba17ee94e7cfda1",
+    "src/retrieval/dense.py": "28f52ef2105001aba5d54c45e711b101ec953fdcb2e02693b8f3ea5b875041e0",
+    "src/retrieval/vector_index.py": "ee1ebd97852aa94ff5ef2da718f7bff8e643394e1c0ce31ebb54f9860936088b",
+    "src/retrieval/base.py": "f7b1a150f61e52e6e91eab61d3b8c09fa6b32754f26c4f4e0248886205817791",
+    "src/preprocessing/dense_dev.py": "2b3a83917919c06d25bb67e903e4733005943789ca17e8fed9cb46628e4d3573",
+    "scripts/run_dense_baselines.py": "3c8546cbe2b2ceb45883a30e2837face88be5bbe9e122b888844f6907cf12c9a"
+  },
+  "results_sha256": "7e0744a3fe7eee527f9325fdf0233a2ea4400602810fdaab2c095c7b46dd0162",
+  "per_query_sha256": "0b9875cf87f2e1aac45576bb1f8e2c0f0ba01300b08d7d9bf2564b1e3a5cf752",
+  "predictions_sha256": "4da347c43151022207d41d3c7ac92e281c50b047fafc7182d7dc901e11341f9a"
+}

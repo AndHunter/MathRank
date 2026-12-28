@@ -1,0 +1,219 @@
+{
+  "mathnet": {
+    "rows": 27817,
+    "countries": 58,
+    "competition_labels": 1482,
+    "country_top": {
+      "United States": 4819,
+      "Romania": 1905,
+      "Brazil": 1281,
+      "Slovenia": 991,
+      "Saudi Arabia": 908,
+      "Baltic Way": 853,
+      "Ukraine": 847,
+      "France": 816,
+      "China": 719,
+      "Philippines": 710,
+      "Italy": 673,
+      "Croatia": 659,
+      "Spain": 607,
+      "Mongolia": 589,
+      "Belarus": 579
+    },
+    "competition_top": {
+      "Harvard-MIT Mathematics Tournament": 808,
+      "Brazilian Mathematical Olympiad": 552,
+      "Unknown": 434,
+      "Baltic Way": 258,
+      "Iranian Mathematical Olympiad": 249,
+      "Harvard-MIT Math Tournament": 245,
+      "Mathematica competitions in Croatia": 240,
+      "Canadian Mathematical Olympiad": 224,
+      "HMMT February": 223,
+      "Mongolian Mathematical Olympiad": 222,
+      "SAUDI ARABIAN MATHEMATICAL COMPETITIONS": 216,
+      "PRÉPARATION OLYMPIQUE FRANÇAISE DE MATHÉMATIQUES": 205,
+      "Berkeley Math Circle": 201,
+      "Harvard-MIT November Tournament": 185,
+      "China Mathematical Competition": 173
+    },
+    "year_coverage": 5258,
+    "year_min": 1989,
+    "year_max": 2025,
+    "year_counts": {
+      "1989": 5,
+      "1991": 4,
+      "1992": 19,
+      "1993": 24,
+      "1994": 5,
+      "1997": 46,
+      "1998": 25,
+      "2000": 16,
+      "2001": 15,
+      "2002": 39,
+      "2003": 72,
+      "2004": 32,
+      "2005": 39,
+      "2006": 78,
+      "2007": 91,
+      "2008": 183,
+      "2009": 79,
+      "2010": 155,
+      "2011": 327,
+      "2012": 225,
+      "2013": 341,
+      "2014": 227,
+      "2015": 296,
+      "2016": 217,
+      "2017": 178,
+      "2018": 296,
+      "2019": 459,
+      "2020": 273,
+      "2021": 294,
+      "2022": 342,
+      "2023": 417,
+      "2024": 269,
+      "2025": 170
+    },
+    "topic_counts": {
+      "Discrete Mathematics": 7921,
+      "Geometry": 8785,
+      "Algebra": 11266,
+      "Number Theory": 7053,
+      "Precalculus": 202,
+      "Statistics": 246,
+      "Calculus": 176,
+      "Math Word Problems": 67
+    },
+    "language_counts": {
+      "Missing": 18207,
+      "English": 8364,
+      "Spanish": 259,
+      "English; Russian": 233,
+      "Chinese; English": 124,
+      "Mongolian": 105,
+      "English, Arabic": 100,
+      "español": 88,
+      "Español": 86,
+      "Macedonian, English": 83,
+      "Chinese (Traditional)": 42,
+      "English, Russian": 42,
+      "Russian": 22,
+      "English; Chinese": 21,
+      "German": 17,
+      "Vietnamese": 13,
+      "English, Afrikaans": 6,
+      "English, French": 4,
+      "Português": 1
+    },
+    "language_missing_rate": 0.6545,
+    "problem_char_quantiles": {
+      "p25": 180.0,
+      "p50": 268.0,
+      "p75": 388.0,
+      "p95": 654.0
+    },
+    "solution_char_quantiles": {
+      "p25": 440.0,
+      "p50": 895.0,
+      "p75": 1588.0,
+      "p95": 3631.4
+    },
+    "formula_count_quantiles": {
+      "p25": 3.0,
+      "p50": 5.0,
+      "p75": 9.0,
+      "p95": 19.0
+    },
+    "rows_with_formulas": 26143,
+    "formula_types": {
+      "other": 134837,
+      "relation": 35782,
+      "power_or_index": 34061,
+      "root": 2125,
+      "fraction": 7287,
+      "aggregate": 42
+    },
+    "rows_with_images": 5147,
+    "image_items": 7492,
+    "missing": {
+      "language null": 18207,
+      "answer null": 10526,
+      "competition null": 434,
+      "empty solutions": 3535,
+      "empty topics": 1
+    },
+    "exact_duplicate_rows": 221,
+    "normalized_duplicate_rows": 283,
+    "near_only_pairs": 244,
+    "formula_only_pairs": 841,
+    "cross_language_duplicate_candidates": 28,
+    "within_core_link_reasons": {
+      "rare_formula": 945,
+      "near_text": 448,
+      "exact_text": 225,
+      "normalized_text": 294
+    }
+  },
+  "retrieve": {
+    "queries": 15000,
+    "corpus": 117088,
+    "query_char_quantiles": {
+      "p25": 163.0,
+      "p50": 243.0,
+      "p75": 365.0,
+      "p95": 638.0
+    },
+    "corpus_char_quantiles": {
+      "p25": 177.0,
+      "p50": 269.0,
+      "p75": 397.0,
+      "p95": 600.0
+    },
+    "query_formula_quantiles": {
+      "p25": 3.0,
+      "p50": 5.0,
+      "p75": 8.0,
+      "p95": 16.0
+    },
+    "corpus_formula_quantiles": {
+      "p25": 3.0,
+      "p50": 5.0,
+      "p75": 8.0,
+      "p95": 15.0
+    },
+    "query_families": 15000,
+    "all_families": 21000,
+    "variant_kinds": {
+      "eq": 57878,
+      "nm": 57542,
+      "orig": 1668
+    },
+    "near_miss_distribution": {
+      "3": 14720,
+      "2": 214,
+      "1": 59,
+      "0": 7
+    },
+    "tier_gold_features": {
+      "easy": {
+        "gold_char_median": 243.0,
+        "gold_formula_median": 4.0,
+        "token_jaccard_median": 0.381,
+        "formula_overlap_rate": 0.4749
+      },
+      "medium": {
+        "gold_char_median": 238.0,
+        "gold_formula_median": 5.0,
+        "token_jaccard_median": 0.2821,
+        "formula_overlap_rate": 0.6431
+      },
+      "hard": {
+        "gold_char_median": 465.0,
+        "gold_formula_median": 6.0,
+        "token_jaccard_median": 0.122,
+        "formula_overlap_rate": 0.5415
+      }
+    }
+  }
+}

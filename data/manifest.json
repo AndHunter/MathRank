@@ -1,0 +1,1125 @@
+{
+  "format_version": 1,
+  "sources": {
+    "ShadenA/MathNet": {
+      "url": "https://huggingface.co/datasets/ShadenA/MathNet",
+      "revision": "33e6b3bc254e6f0f0c1479b4252f5e9dd551d56c",
+      "license": "cc-by-4.0",
+      "license_note": "Dataset card says original national-team rights may take precedence.",
+      "configs": [
+        {
+          "config_name": "all",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/all/train-*.parquet"
+            }
+          ],
+          "default": true
+        },
+        {
+          "config_name": "Argentina",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Argentina/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Asia_Pacific_Mathematics_Olympiad_APMO",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Asia_Pacific_Mathematics_Olympiad_APMO/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Austria",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Austria/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Balkan_Mathematical_Olympiad",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Balkan_Mathematical_Olympiad/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Baltic_Way",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Baltic_Way/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Belarus",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Belarus/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Benelux_Mathematical_Olympiad",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Benelux_Mathematical_Olympiad/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Brazil",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Brazil/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Bulgaria",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Bulgaria/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Canada",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Canada/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "China",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/China/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Croatia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Croatia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Czech-Polish-Slovak_Mathematical_Match",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Czech-Polish-Slovak_Mathematical_Match/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Czech_Republic",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Czech_Republic/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Estonia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Estonia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "European_Girls'_Mathematical_Olympiad_EGMO",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/European_Girls'_Mathematical_Olympiad_EGMO/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "France",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/France/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Germany",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Germany/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Greece",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Greece/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Hong_Kong",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Hong_Kong/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "IMO",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/IMO/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Ibero-American_Mathematical_Olympiad",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Ibero-American_Mathematical_Olympiad/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "India",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/India/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Iran",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Iran/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Ireland",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Ireland/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Italy",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Italy/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "JBMO",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/JBMO/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Japan",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Japan/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Mexico",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Mexico/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Middle_European_Mathematical_Olympiad_MEMO",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Middle_European_Mathematical_Olympiad_MEMO/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Moldova",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Moldova/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Mongolia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Mongolia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Netherlands",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Netherlands/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "New_Zealand",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/New_Zealand/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Nordic_Mathematical_Olympiad",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Nordic_Mathematical_Olympiad/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "North_Macedonia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/North_Macedonia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Philippines",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Philippines/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Portuguese_Language_Countries_Olympiad_OMCPLP",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Portuguese_Language_Countries_Olympiad_OMCPLP/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Romania",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Romania/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Romanian_Master_of_Mathematics_RMM",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Romanian_Master_of_Mathematics_RMM/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Russia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Russia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Saudi_Arabia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Saudi_Arabia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Serbia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Serbia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Silk_Road_Mathematics_Competition",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Silk_Road_Mathematics_Competition/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Singapore",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Singapore/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Slovenia",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Slovenia/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "South_Africa",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/South_Africa/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "South_Korea",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/South_Korea/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Soviet_Union",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Soviet_Union/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Spain",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Spain/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Switzerland",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Switzerland/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Taiwan",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Taiwan/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Thailand",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Thailand/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Turkey",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Turkey/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Ukraine",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Ukraine/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "United_States",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/United_States/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Vietnam",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Vietnam/train-*.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "Zhautykov_Olympiad",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/Zhautykov_Olympiad/train-*.parquet"
+            }
+          ]
+        }
+      ]
+    },
+    "ShadenA/MathNet-Retrieve": {
+      "url": "https://huggingface.co/datasets/ShadenA/MathNet-Retrieve",
+      "revision": "f3ecc756a7487c1a08d7a4bde1158d4091dbeabc",
+      "license": "cc-by-4.0",
+      "license_note": "CC BY 4.0 per dataset card.",
+      "configs": [
+        {
+          "config_name": "easy-corpus",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "easy/corpus.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "easy-queries",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "easy/queries.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "easy-qrels",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "easy/qrels/test.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "medium-corpus",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "medium/corpus.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "medium-queries",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "medium/queries.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "medium-qrels",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "medium/qrels/test.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "hard-corpus",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "hard/corpus.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "hard-queries",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "hard/queries.jsonl"
+            }
+          ]
+        },
+        {
+          "config_name": "hard-qrels",
+          "data_files": [
+            {
+              "split": "test",
+              "path": "hard/qrels/test.jsonl"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00000-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00000-of-00056.parquet",
+      "size": 21957999,
+      "sha256": "5019883c92fc14ff9861f3912856ec27440951c4323eba7a0aad8afd1638aa12",
+      "git_oid": "679d415bcecb16506ed4174d6d88f68c7706975e"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00001-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00001-of-00056.parquet",
+      "size": 4555628,
+      "sha256": "260b68876e1b9fe31afa5ea3b4f2aca34d743f248fbe2148bb5988cc9309b25b",
+      "git_oid": "aee5d6d23f0b274ae240e53fafbf980d4ee31bf7"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00002-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00002-of-00056.parquet",
+      "size": 5487061,
+      "sha256": "3f7f91611e10b5856a04bda8a2894322fda226463dcb911520dc0b0755c62d75",
+      "git_oid": "fa40d969c607e4681f750d810cbbcc5fe2072f4a"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00003-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00003-of-00056.parquet",
+      "size": 6354774,
+      "sha256": "9982df4953a605ffb109eccb20f1ac55f54f10ebb2dbd5d05f14b900424ca2c2",
+      "git_oid": "e937c3fd186faf7a2322e925d340836a7401b4cd"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00004-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00004-of-00056.parquet",
+      "size": 8175307,
+      "sha256": "510e1dc95facb7354abe770e7ce8dfcc578704c5e75ce5094f64a8ec8503afdd",
+      "git_oid": "80d3f68cd77ae5f4aff50a504c89d8b813c55321"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00005-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00005-of-00056.parquet",
+      "size": 6931017,
+      "sha256": "26facbfae3f5a739c4007225261b32b535fb20d7a1d0e2cd45c16e1ade3e775f",
+      "git_oid": "f5da5a292dce441639aaa68ce0f87f62817cd728"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00006-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00006-of-00056.parquet",
+      "size": 6693711,
+      "sha256": "de9dfe94eec8eb77048a66c4bf5802f86db2af05a7c20a2ae41a60fa8a89fc2d",
+      "git_oid": "898d80addf7f14b42103d205fa06ec37befe5f43"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00007-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00007-of-00056.parquet",
+      "size": 6514993,
+      "sha256": "575118c90270180257183327882eecda963e197ce897da0e3a0214fea27d37c9",
+      "git_oid": "fafa9cec44e03b7ba03f59292f64e528ef5e9c4d"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00008-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00008-of-00056.parquet",
+      "size": 4805452,
+      "sha256": "5565aa12548f47ed28b0b0302e1857d9796f9f8668883b36604384f044f09112",
+      "git_oid": "c42bb891793254940618ef8b7363f45e38a90630"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00009-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00009-of-00056.parquet",
+      "size": 5731877,
+      "sha256": "9226d9c0c15515672f25890aca8475eb679338393dff496da8912a08db688d61",
+      "git_oid": "86c58e654aadaac1db44156d9093f7483a49233c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00010-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00010-of-00056.parquet",
+      "size": 4847939,
+      "sha256": "36797db9fbfb2b138a523dc1a110471b389bebe2d0d18032ebe102e37323b565",
+      "git_oid": "9361f8f3f8aea1372890e8605e9e2fe7f2315e82"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00011-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00011-of-00056.parquet",
+      "size": 6402899,
+      "sha256": "39d14c319f2d1afcccb2909e024070f421c3db75eab017e2d43e4d53d521e73a",
+      "git_oid": "e87844338585449bc015a048b48c01f8b018602b"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00012-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00012-of-00056.parquet",
+      "size": 7826523,
+      "sha256": "a72c22eec83b400579a2838aa6f62e5dbf25d433b761375f679ebc8d7430b916",
+      "git_oid": "7cf0a09000c0a9740d3f7552880c1f81b5e454f5"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00013-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00013-of-00056.parquet",
+      "size": 4306686,
+      "sha256": "88fafe9b59a7cc95efe617eccec4ee6b577f5f832ed7743b53efc4aff55c6274",
+      "git_oid": "be0f3bf0f1035d5d5a60ffeaa49d2ba4869148bd"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00014-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00014-of-00056.parquet",
+      "size": 5009080,
+      "sha256": "f09f1cc54ef6e19ded383a7c15836fd06b88ab8208fccc457d32df1f03a00507",
+      "git_oid": "ba1c66fb52107e53c2600fa9840722cdb0dea949"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00015-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00015-of-00056.parquet",
+      "size": 5478126,
+      "sha256": "b49771aabed03bf6c8d447ecf0793855d6f15a3a2d04ad17f756f3dcb9ada3bf",
+      "git_oid": "b73291486236ae6407a1498b271f7e97a53a57e6"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00016-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00016-of-00056.parquet",
+      "size": 6664070,
+      "sha256": "fc607b08b2e438c38b88ed19a9a127c48e09456d500c6f9001bb6eb82e7b8af7",
+      "git_oid": "62e7b023a543e9673ed1637c7d5a0fe39348133c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00017-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00017-of-00056.parquet",
+      "size": 5473618,
+      "sha256": "732f68483be946c276ba062560ecd111c0a6a7e6d598555c7f46782b7ceb781a",
+      "git_oid": "51fbfce7a5600045ae67f97c7dc6a078c8a34d99"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00018-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00018-of-00056.parquet",
+      "size": 4985840,
+      "sha256": "9afdfc7fdfdf86c56e40762a93e7a120c1b864cb9dbb024d413d43ea5689e494",
+      "git_oid": "dd5735adf0ccf24266647fc6d9246d48e5b68521"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00019-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00019-of-00056.parquet",
+      "size": 5247460,
+      "sha256": "d062e7de3d902bb66159cbb8ce8c5d6590823156b4e025ed931d25de799f2e7f",
+      "git_oid": "c8916357e7c0d7c7c0d0d87bbd3dd1c61758137d"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00020-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00020-of-00056.parquet",
+      "size": 5732035,
+      "sha256": "3d60c39b1b0d9eea919c74d96fe5040cd6002eefc0ced2e2c9436f0bcebaa524",
+      "git_oid": "91905c3826b2cb0a0c41deb931f84d77c156ab07"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00021-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00021-of-00056.parquet",
+      "size": 7056512,
+      "sha256": "1f60f6a8671711775dcbb4d3d9e9ff54a1a8ea79471b8c59363e7ef8cb8a7eec",
+      "git_oid": "12adaad8488c0feee6f83191c5a5d8317c8ee9ed"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00022-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00022-of-00056.parquet",
+      "size": 5282497,
+      "sha256": "08655f1c286fa3060fcdd3ebe2767adde5357c49b7f4d5d0395e7c2f80475a3d",
+      "git_oid": "329c457da1e556bd622bc208323b2f30723978ef"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00023-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00023-of-00056.parquet",
+      "size": 6164521,
+      "sha256": "ea30fcb25c4a27361fffdb8f3e5f7da22be944bd5f70d96c86fe3e7151b9e1dc",
+      "git_oid": "fbd9086a5ea6700b1778d718056b65b0455081eb"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00024-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00024-of-00056.parquet",
+      "size": 7234442,
+      "sha256": "c2da58c2fa4348dd5a0285066e330b891b77894f5d3dd552ca036bce09776609",
+      "git_oid": "6e095d7408dbb515a0b4389c6f0bee6a385fc701"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00025-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00025-of-00056.parquet",
+      "size": 6964101,
+      "sha256": "872e6d99dec580f16d90a2aa0961bef9ad7119216f2bdd2d902171e3ecf82fc9",
+      "git_oid": "f0370a351817a90de6b295bc93dd0f4c2d16c088"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00026-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00026-of-00056.parquet",
+      "size": 4960529,
+      "sha256": "77371f607b6723f05a62f99ce8477ca7387746d6da996175381d28dcc3046e54",
+      "git_oid": "8e3224b44b59236c6dce6cce577d47a63cf49ea5"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00027-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00027-of-00056.parquet",
+      "size": 5870831,
+      "sha256": "c995ffa3f3536641f361d866c615eb6c40ecbcadc69a0b969255d4e45f3ff03a",
+      "git_oid": "c4238557f35c498c1325a77d0f660936d60eb103"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00028-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00028-of-00056.parquet",
+      "size": 6450728,
+      "sha256": "3c3609f9627f28a1cabe060563692b69b9ab6c85fd31f3c2912334a87ae8dec8",
+      "git_oid": "f4d8c653a8b4fd0003c80df82b9220466d5c67a2"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00029-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00029-of-00056.parquet",
+      "size": 6212666,
+      "sha256": "926c124871ec1f3f6deb944fc9d06d01bf038dd66358184d90c8f6bdebbe8bee",
+      "git_oid": "c3cb68cce6150c048f791a7d1779a909fb8f6f83"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00030-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00030-of-00056.parquet",
+      "size": 5586968,
+      "sha256": "4559e0a0769d800355c37b57501bddb29b20441a8df69c250c22689c49e1b1f0",
+      "git_oid": "1b54c0f91bee9e09ffb64411f02484411faab572"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00031-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00031-of-00056.parquet",
+      "size": 6271953,
+      "sha256": "da9190b08cee3569e242a852ce30d332592efb27651d19b5bbf59e6023d122af",
+      "git_oid": "0e0a91fc9c400827f6ee38a934f4b5cf41f6d08e"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00032-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00032-of-00056.parquet",
+      "size": 4692199,
+      "sha256": "3b06c6cc3d53729c928e3353936db5913b0f5575b244c8563791bfab1626b411",
+      "git_oid": "899dd156ff58bbae0698e3ed59b3f5a7aabf901e"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00033-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00033-of-00056.parquet",
+      "size": 6182075,
+      "sha256": "86cbad9177868dd7d37c60f262fe125d3356ffed001ada34fd65a2984f341e55",
+      "git_oid": "cf122e173b7776c7ca07405fdedf14220de80f75"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00034-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00034-of-00056.parquet",
+      "size": 5957711,
+      "sha256": "9a8132496d8ee9dcf6f162814d0c44c17652db6edaf1fdd8d5d624213d58ee61",
+      "git_oid": "753b8ec4ded8cee39c140a0391490b7785d2060e"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00035-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00035-of-00056.parquet",
+      "size": 6621172,
+      "sha256": "b726f4629559c8893638fadb1dea7834d53668b9d780f8dc2e5876b2907a7603",
+      "git_oid": "3fcd4d7c96da484864f77a5943cf537e6f868b52"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00036-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00036-of-00056.parquet",
+      "size": 6767948,
+      "sha256": "47da921e939b2f494cdce40c331627b366e6765d032637bbf98b30a3f7e90538",
+      "git_oid": "34982e6fcd18d6e7137cad3962ffed4580ecec6c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00037-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00037-of-00056.parquet",
+      "size": 5695788,
+      "sha256": "ad16919417cbf25d4a959dea2bfa1b391888ff6fbb48270e2805044363fcf190",
+      "git_oid": "a5406b8cac1a5b7f2851ac18815fe9e0b26b815c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00038-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00038-of-00056.parquet",
+      "size": 5634107,
+      "sha256": "6f33d418680f5cb0a2732204bb4e1d9b09276b2b17f6fdaa9fd6bd91b7311716",
+      "git_oid": "99590d4b76347f3d57a28cd0e1f64d89ff7c3879"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00039-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00039-of-00056.parquet",
+      "size": 5080763,
+      "sha256": "370362bd0e23ea492ff9e71da42ddeb91d4fa42d373fab789fd3df1d7765c99e",
+      "git_oid": "028fe7fcb6c688a58ec21ab6af4635f041256ef4"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00040-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00040-of-00056.parquet",
+      "size": 5871805,
+      "sha256": "f5fce9d85f935b6893d6577463c3e57aad98470354e1942009d7326a57583a8b",
+      "git_oid": "265edf8faaf389db06c3d5f555b65e898ab4d02c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00041-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00041-of-00056.parquet",
+      "size": 6074275,
+      "sha256": "f3c4a7f57f000b0785698b2c5d28b93797bf04e531d05680445f32021796f642",
+      "git_oid": "d83de552df17c0ffd3b62f75b9a6eab606b7e70d"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00042-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00042-of-00056.parquet",
+      "size": 5973958,
+      "sha256": "5222d60c6f44e31c511d88308843d692a591de728fd0acb825b3eddb0dbb00f1",
+      "git_oid": "da43b46ec6c0761311c0fe494e982c72e28ba707"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00043-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00043-of-00056.parquet",
+      "size": 7599726,
+      "sha256": "2d455a39682172db6acd6f1b0993495015b6d54aeeab6aae5296371e1a49c3bd",
+      "git_oid": "fa62d6c31a719bc580fe96bba6d3027de840cebb"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00044-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00044-of-00056.parquet",
+      "size": 6143147,
+      "sha256": "57312b35fa659a6c0665fab3615c99468ea921c8b15c6919063ac14d563c98fb",
+      "git_oid": "f4a38e550372d50e72f097b1331c2020009931d8"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00045-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00045-of-00056.parquet",
+      "size": 4955943,
+      "sha256": "289e41ec27c51f5cc0e0c0c67e009d1f19c8800ab2c47d7ea86e3c30f94753b3",
+      "git_oid": "c0eec4dfeb8f7748eb292fbf24836c3a473e0e67"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00046-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00046-of-00056.parquet",
+      "size": 4856554,
+      "sha256": "2316eb7df35da3a58b2cc6384cb027dc49f1a55bd564b380c959399f7f5675ce",
+      "git_oid": "33ac6a02d121c4833cd7aba518927e1a7977374c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00047-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00047-of-00056.parquet",
+      "size": 6374830,
+      "sha256": "68a0ee5424763ee968adcc7ba41b41562d91b1509540cf077a72fb833d10797b",
+      "git_oid": "8cc1db03f35e497972382e73471c495e9e63963e"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00048-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00048-of-00056.parquet",
+      "size": 6911099,
+      "sha256": "5e077eef41014623150048ddbc3e65d50b1d9438eef943bb253af74d97350b57",
+      "git_oid": "afcbd03e3f462c0191ea717940e63bc7655e738b"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00049-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00049-of-00056.parquet",
+      "size": 6074043,
+      "sha256": "25d16c8f66ca7a0fcdf8b5d88fee6721d09d0b61db911d61399ce4e21aed1395",
+      "git_oid": "029f8f96034da3fa40d654bf2fedb3411bc90a3d"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00050-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00050-of-00056.parquet",
+      "size": 6168165,
+      "sha256": "5cd0af75ade8e8f6f863573dc0c7fefc315d3d9313d71d7c20bdbb78b2edbbff",
+      "git_oid": "ef7fb065db7db8a36169e006bb8c4a2740c03293"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00051-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00051-of-00056.parquet",
+      "size": 6074557,
+      "sha256": "79e4d12da87c2050fe2d7397b797a32ee76a629a5ec16c908bb8d92f8041b741",
+      "git_oid": "74607ccc86d32cb1912967cc3b0d8d95ead2381f"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00052-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00052-of-00056.parquet",
+      "size": 6216752,
+      "sha256": "dfd2649bb3c641355a016821f857a52c8f48fa879691909f4d9584d879d1a443",
+      "git_oid": "6db90c0f77b5974be6599939266e97c4031f62cb"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00053-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00053-of-00056.parquet",
+      "size": 5436932,
+      "sha256": "5a367829c7ccf49e1984fead201278be20cc5e4568dbb38fda969bc2b2dd6e2f",
+      "git_oid": "2622bbe175fe1abb7b6c56a05130dba4d9a4866c"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00054-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00054-of-00056.parquet",
+      "size": 7576293,
+      "sha256": "bd384c79913d3f27b75dd8021f0dcb8be1a3234e23668a6a21386b41b87b74a4",
+      "git_oid": "2e53fb07124a6571c8ffad8e08802edc8a5519cb"
+    },
+    {
+      "repo": "ShadenA/MathNet",
+      "remote_path": "data/all/train-00055-of-00056.parquet",
+      "local_path": "mathnet/data/all/train-00055-of-00056.parquet",
+      "size": 6978936,
+      "sha256": "10059c6b44ef1e3135d2e731f77360e8675dc74de1532ba0500d3a141520a64f",
+      "git_oid": "c5e804688c10849a4e0d351ae72b64502a9fd306"
+    },
+    {
+      "repo": "ShadenA/MathNet-Retrieve",
+      "remote_path": "easy/corpus.jsonl",
+      "local_path": "mathnet_retrieve/easy/corpus.jsonl",
+      "size": 41886320,
+      "sha256": "a2de7a1408efe65c8ac064d4e4eb2dbc6c405dbb2c28fccad4126a2d7c03288f",
+      "git_oid": "34d85dc55eb10c0c56f65a60d7f43a5191ef36a2"
+    },
+    {
+      "repo": "ShadenA/MathNet-Retrieve",
+      "remote_path": "easy/qrels/test.jsonl",
+      "local_path": "mathnet_retrieve/easy/qrels/test.jsonl",
+      "size": 1282350,
+      "sha256": "aa89ada06096f6047fd06eb0c02a2e9c7450ff664fb8fdc04074de55558634fe",
+      "git_oid": "5b9065c30deb39ac7bfe243646d98eecd50f967d"
+    },
+    {
+      "repo": "ShadenA/MathNet-Retrieve",
+      "remote_path": "easy/queries.jsonl",
+      "local_path": "mathnet_retrieve/easy/queries.jsonl",
+      "size": 5104746,
+      "sha256": "d303c7da9783da8dd441d871f9000ee387fde5982e90c6c701f2f60a93c7b799",
+      "git_oid": "125d7e9f3ade68b4952dfebd13490ef2d4416a84"
+    },
+    {
+      "repo": "ShadenA/MathNet-Retrieve",
+      "remote_path": "hard/qrels/test.jsonl",
+      "local_path": "mathnet_retrieve/hard/qrels/test.jsonl",
+      "size": 1282350,
+      "sha256": "5c2e8a350b81ca2519b0d29ec56e55523fc4bacfbb248621a8fd2f65580ef6b9",
+      "git_oid": "c434fbf386c1e0fc98ec996075a81e342d54ed46"
+    },
+    {
+      "repo": "ShadenA/MathNet-Retrieve",
+      "remote_path": "medium/qrels/test.jsonl",
+      "local_path": "mathnet_retrieve/medium/qrels/test.jsonl",
+      "size": 1312350,
+      "sha256": "94668c34d7eee509e5095a4669a246dea80fbcc683c15e385822df0bf48582ba",
+      "git_oid": "00dff5cae82bbd0d34002e089d8b69d35470efa8"
+    }
+  ],
+  "selection": "MathNet/all Parquet only; one shared retrieval corpus and queries; one JSONL qrels per tier. No redundant country configs, TSV qrels, or copied tier corpora."
+}

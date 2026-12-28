@@ -1,0 +1,81 @@
+{
+  "datasets": {
+    "original_120": {
+      "indexes": {
+        "math_bm25": {
+          "index_bytes": 27660,
+          "sha256": "5f04841d2d082f8313d57fb51c22d56bd784f3f426fae16f52576e661f4921bf"
+        },
+        "e5_c": {
+          "index_bytes": 516587,
+          "sha256": "1d7cce1563db9f7b625f632f339bd72b5ecc6844f37d7354ae7e701f5bc1c5d1"
+        },
+        "symbolic": {
+          "index_bytes": 58664,
+          "sha256": "bb4f6dccaf1a56ed6d9bf96a15c02683e71cf4480507c8981f495ab4abd82d5c"
+        },
+        "bm25": {
+          "index_bytes": 15516,
+          "sha256": "e62648b7078e84c2d46445606b56dbcf851501b37399435d0e4f24b4e0176a6c"
+        },
+        "frozen_e5": {
+          "index_bytes": 513516,
+          "sha256": "d81be4d0de5d34c11e20adf352485393145c8ae8acf53f145868d466fd43cc1d"
+        }
+      },
+      "build_seconds": {
+        "math_bm25": 0.012418400001479313,
+        "e5_c": 10.089756499997748,
+        "symbolic": 1.346557799999573,
+        "bm25": 0.0031311999991885386,
+        "frozen_e5": 2.5314696000023105
+      },
+      "total_index_bytes": 1131943
+    },
+    "supplemental_80": {
+      "indexes": {
+        "math_bm25": {
+          "index_bytes": 18221,
+          "sha256": "7cdad07b9054d45be320106ef6633b209ca37672c4f60f1b3cadaeedf3a3a49e"
+        },
+        "e5_c": {
+          "index_bytes": 344839,
+          "sha256": "3d7b29f527c614da08884605f668455738aa84e8724dec73ff91d7db8eba0dad"
+        },
+        "symbolic": {
+          "index_bytes": 41187,
+          "sha256": "8c2dc43cdae9095ecdd09b1a791267a29c5a5f3c7393bc04d9f0fa34a1b3373c"
+        },
+        "bm25": {
+          "index_bytes": 9577,
+          "sha256": "e6eff9a3de91373d27441b62004b5d0daabe2ff20f01ce0472d9a1d6ca045328"
+        },
+        "frozen_e5": {
+          "index_bytes": 343335,
+          "sha256": "2fa4da8a39cf70da428ddbc439851e859ba0e240099472e3c3fa1833e118dd96"
+        }
+      },
+      "build_seconds": {
+        "math_bm25": 0.007537800000136485,
+        "e5_c": 2.854751099999703,
+        "symbolic": 1.6627799999987474,
+        "bm25": 0.002374800002144184,
+        "frozen_e5": 2.5048720999984653
+      },
+      "total_index_bytes": 757159
+    }
+  },
+  "encoder_weights": {
+    "e5_c_bytes": 470637416,
+    "frozen_e5_bytes": 470641600
+  },
+  "rankers": {
+    "text_retrieval_YetiRank": 56040,
+    "all_retrieval_no_pair_math_YetiRank": 8680,
+    "with_math_YetiRank": 9160,
+    "text_retrieval_PairLogit": 82056,
+    "all_retrieval_no_pair_math_PairLogit": 82248,
+    "with_math_PairLogit": 82048
+  },
+  "index_definition": "Serialized retriever indexes, excluding original corpus and encoder weights"
+}

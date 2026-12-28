@@ -1,0 +1,19 @@
+seed: 20261225
+generator_version: controlled_bivariate_v1
+train_groups: 1000
+holdout_groups: 80
+negative_per_experiment: 2
+retrieval_top_k: 20
+symbolic_candidate_limit: 160
+real_manual_queue_queries: 40
+real_manual_queue_top_k: 1
+e5:
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  family: e5
+  max_length: 512
+  batch_size: 16
+  device: auto
+model_cache: data/model_cache/hub
+embedding_cache: data/embeddings
+output: data/processed/training

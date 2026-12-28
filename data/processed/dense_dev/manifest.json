@@ -1,0 +1,38 @@
+{
+  "seed": 20261225,
+  "per_kind": 20,
+  "new_task_kinds": [
+    "quadratic_roots",
+    "absolute_interval",
+    "trigonometric_identity",
+    "linear_system"
+  ],
+  "verification": "symbolic for controlled qrels; MathNet distractors unjudged",
+  "expanded_corpus_qrels_complete": false,
+  "files": [
+    {
+      "path": "queries.parquet",
+      "rows": 80,
+      "size": 4581,
+      "sha256": "e604b1cea6d1b91b9a7e29a338b62ab98b178068d8813150985455bc4275ac5c"
+    },
+    {
+      "path": "corpus.parquet",
+      "rows": 240,
+      "size": 7895,
+      "sha256": "b0c1f7579275182e6096118a603e08b79cf138c55cef6e3c28ff9d9321dd8666"
+    },
+    {
+      "path": "qrels.parquet",
+      "rows": 80,
+      "size": 3471,
+      "sha256": "dae45cf95e06e0ff4bdc743a7d5674b5ba6adf309e66363e4ce08df43ce03024"
+    },
+    {
+      "path": "expanded_corpus_unjudged.parquet",
+      "rows": 800,
+      "size": 44270,
+      "sha256": "5d0c039b933d762d93fb07ef6a9b190d60bce08bb6b096ccfe78566757c6a188"
+    }
+  ]
+}

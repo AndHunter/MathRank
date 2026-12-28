@@ -1,0 +1,52 @@
+{
+  "mathnet_rows": 27817,
+  "retrieve_rows_checked": 132088,
+  "retrieve_families_checked": 21000,
+  "direct_reason_counts_nonexclusive": {
+    "id": 0,
+    "exact_text": 9421,
+    "normalized_text": 9430,
+    "near_text": 8345,
+    "rare_formula": 8339
+  },
+  "direct_primary_reason_counts": {
+    "id": 0,
+    "exact_text": 9421,
+    "normalized_text": 9,
+    "near_text": 4933,
+    "rare_formula": 2726,
+    "none": 10728
+  },
+  "groups": {
+    "group_count": 21879,
+    "largest_group": 724,
+    "within_core_match_counts": {
+      "rare_formula": 945,
+      "near_text": 448,
+      "exact_text": 225,
+      "normalized_text": 294
+    }
+  },
+  "splits": {
+    "counts": {
+      "train": 7644,
+      "excluded": 19292,
+      "dev": 881
+    },
+    "group_counts": {
+      "train": 7521,
+      "excluded": 13495,
+      "dev": 863
+    },
+    "exclusion": {
+      "group_closure": 2203,
+      "direct": 17089
+    },
+    "group_overlap": 0
+  },
+  "pilot": {
+    "verified_queries": 24,
+    "pending_queries": 20,
+    "manual_review_rows": 20
+  }
+}

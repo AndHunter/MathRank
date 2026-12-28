@@ -1,0 +1,76 @@
+seed: 20261226
+benchmark:
+  dataset: ShadenA/MathNet-Retrieve
+  revision: f3ecc756a7487c1a08d7a4bde1158d4091dbeabc
+  corpus: data/raw/mathnet_retrieve/easy/corpus.jsonl
+  queries: data/raw/mathnet_retrieve/easy/queries.jsonl
+  qrels:
+    easy: data/raw/mathnet_retrieve/easy/qrels/test.jsonl
+    medium: data/raw/mathnet_retrieve/medium/qrels/test.jsonl
+    hard: data/raw/mathnet_retrieve/hard/qrels/test.jsonl
+  expected_documents: 117088
+  expected_queries: 15000
+retrieval:
+  top_k: 100
+  query_chunk_size: 200
+  dense_document_chunk_size: 512
+  dense_search_block_size: 64
+  backend: faiss
+  word_ngram_range: [1, 1]
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  symbolic_candidate_limit: 160
+  systems:
+    - tfidf_word
+    - bm25
+    - math_bm25_raw
+    - math_bm25_notation
+    - math_bm25_variables
+    - frozen_e5
+    - e5_a
+    - e5_b
+    - e5_c
+    - symbolic
+    - rrf_all
+    - ranker_text
+    - ranker_all_retrieval
+    - ranker_math
+    - full_hybrid
+hybrid:
+  sources: [math_bm25_notation, e5_c, symbolic]
+  source_k: 100
+  candidate_budget: 200
+  rrf_k: 60
+  ranker_loss: PairLogit
+  ranker_text: data/checkpoints/stage8/text_retrieval_PairLogit.cbm
+  ranker_all_retrieval: data/checkpoints/stage8/all_retrieval_no_pair_math_PairLogit.cbm
+  ranker_math: data/checkpoints/stage8/with_math_PairLogit.cbm
+dense:
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  family: e5
+  max_length: 512
+  batch_size: 16
+  device: auto
+  model_cache: data/model_cache/hub
+  checkpoints:
+    e5_a: data/checkpoints/stage7/A_random_seed20261225/export
+    e5_b: data/checkpoints/stage7/B_hard_seed20261225/export
+    e5_c: data/checkpoints/stage7/C_mixed_seed20261225/export
+analysis:
+  bootstrap_repeats: 10000
+  bootstrap_seed: 20261226
+  h1_control: math_bm25_raw
+  h1_treatment: math_bm25_variables
+  h2_controls: [frozen_e5, e5_a]
+  h2_treatment: e5_b
+  h3_control: ranker_all_retrieval
+  h3_treatment: ranker_math
+  h4_control: e5_c
+  h4_treatment: full_hybrid
+  h4_max_p95_latency_ms: 500.0
+  h5_control: frozen_e5
+  h5_treatment: e5_c
+output:
+  folder: data/final_benchmark
+  freeze_manifest: reports/final_experiment_manifest.json

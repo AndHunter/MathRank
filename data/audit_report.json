@@ -1,0 +1,152 @@
+{
+  "source_revisions": {
+    "ShadenA/MathNet": "33e6b3bc254e6f0f0c1479b4252f5e9dd551d56c",
+    "ShadenA/MathNet-Retrieve": "f3ecc756a7487c1a08d7a4bde1158d4091dbeabc"
+  },
+  "file_integrity": {
+    "checked": 61,
+    "errors": []
+  },
+  "mathnet": {
+    "files": 56,
+    "counts": {
+      "rows": 27817,
+      "rows_with_images": 5147,
+      "image_items": 7492,
+      "rows_with_solutions": 24282
+    },
+    "schema": {
+      "id": "string",
+      "problem_markdown": "string",
+      "solutions_markdown": "list<element: string>",
+      "images": "list<element: struct<bytes: binary, path: string>>",
+      "country": "string",
+      "competition": "string",
+      "topics_flat": "list<element: string>",
+      "language": "string",
+      "problem_type": "string",
+      "final_answer": "string"
+    },
+    "nulls": {
+      "language": 18207,
+      "final_answer": 10526,
+      "competition": 434,
+      "problem_type": 1
+    },
+    "blanks": {
+      "solutions_markdown": 3535,
+      "images": 22670,
+      "topics_flat": 1
+    },
+    "duplicates": {
+      "problem_markdown_exact": 221
+    },
+    "unique_ids": 27817,
+    "unique_problem_texts": 27596
+  },
+  "retrieve": {
+    "corpus": {
+      "rows": 117088,
+      "unique_ids": 117088,
+      "columns": [
+        "_id",
+        "text"
+      ],
+      "missing_ids": 0,
+      "blank_text": 0,
+      "duplicate_ids": 0,
+      "duplicate_texts_exact": 50,
+      "id_kinds": {
+        "equivalent": 57878,
+        "near_miss": 57542,
+        "other": 1668
+      },
+      "query_family_equivalent_counts": {
+        "3": 15000
+      },
+      "query_family_near_miss_counts": {
+        "0": 7,
+        "1": 59,
+        "2": 214,
+        "3": 14720
+      },
+      "nonquery_families": 6000
+    },
+    "queries": {
+      "rows": 15000,
+      "unique_ids": 15000,
+      "columns": [
+        "_id",
+        "text"
+      ],
+      "missing_ids": 0,
+      "blank_text": 0,
+      "duplicate_ids": 0,
+      "duplicate_texts_exact": 72
+    },
+    "tiers": {
+      "easy": {
+        "rows": 15000,
+        "columns": [
+          "corpus-id",
+          "query-id",
+          "score"
+        ],
+        "scores": {
+          "1": 15000
+        },
+        "unique_queries": 15000,
+        "missing_queries": 0,
+        "multi_positive_queries": 0,
+        "broken_query_references": 0,
+        "broken_corpus_references": 0,
+        "duplicate_pairs": 0,
+        "wrong_tier_positive": 0,
+        "wrong_family_positive": 0
+      },
+      "medium": {
+        "rows": 15000,
+        "columns": [
+          "corpus-id",
+          "query-id",
+          "score"
+        ],
+        "scores": {
+          "1": 15000
+        },
+        "unique_queries": 15000,
+        "missing_queries": 0,
+        "multi_positive_queries": 0,
+        "broken_query_references": 0,
+        "broken_corpus_references": 0,
+        "duplicate_pairs": 0,
+        "wrong_tier_positive": 0,
+        "wrong_family_positive": 0
+      },
+      "hard": {
+        "rows": 15000,
+        "columns": [
+          "corpus-id",
+          "query-id",
+          "score"
+        ],
+        "scores": {
+          "1": 15000
+        },
+        "unique_queries": 15000,
+        "missing_queries": 0,
+        "multi_positive_queries": 0,
+        "broken_query_references": 0,
+        "broken_corpus_references": 0,
+        "duplicate_pairs": 0,
+        "wrong_tier_positive": 0,
+        "wrong_family_positive": 0
+      }
+    },
+    "cross_tier": {
+      "same_gold_count": 0,
+      "alternate_gold_present_in_corpus": 15000
+    }
+  },
+  "structural_errors": []
+}

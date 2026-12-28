@@ -1,0 +1,4 @@
+left,right,queries,different_top100,different_top10,different_top1
+ranker_math,full_hybrid,15000,0,0,0
+math_bm25_raw,math_bm25_notation,15000,6027,3218,107
+e5_b,e5_c,15000,15000,14992,10803

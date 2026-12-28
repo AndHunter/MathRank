@@ -1,0 +1,722 @@
+[
+  {
+    "dataset_id": "original_120",
+    "query_id": "dfdd13a2f4538b7bf2ef",
+    "query": "Expand $(x+19)(x+121)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 140 z + 2299$."
+    ],
+    "bm25_top": [
+      "Expand $(x+19)(x+122)$.",
+      "Simplify $x+121$ for $x\\ne 19$.",
+      "Solve for $x$: $19x+121=26722$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 140 z + 2299$.",
+      "Solve for $x$: $19x+121=26722$.",
+      "Solve $19x+121>26721$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "cb654d3f43720513e016",
+    "query": "Expand $(x+61)(x+191)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 252 z + 11651$."
+    ],
+    "bm25_top": [
+      "Expand $(x+61)(x+192)$.",
+      "Simplify $x+191$ for $x\\ne 61$.",
+      "Solve for $x$: $61x+191=170992$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 252 z + 11651$.",
+      "Solve for $x$: $61x+191=170992$.",
+      "Solve $61x+191>170991$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "3d95a869e642d4846d7b",
+    "query": "Expand $(x+55)(x+181)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 236 z + 9955$."
+    ],
+    "bm25_top": [
+      "Expand $(x+55)(x+182)$.",
+      "Simplify $x+181$ for $x\\ne 55$.",
+      "Solve for $x$: $55x+181=143182$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 236 z + 9955$.",
+      "Solve $55x+181>143181$ over the real numbers.",
+      "Solve for $x$: $55x+181=143182$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "506028724806bdc58915",
+    "query": "Expand $(x+70)(x+206)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 276 z + 14420$."
+    ],
+    "bm25_top": [
+      "Expand $(x+70)(x+207)$.",
+      "Simplify $x+206$ for $x\\ne 70$.",
+      "Solve for $x$: $70x+206=217207$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 276 z + 14420$.",
+      "Solve for $x$: $70x+206=217207$.",
+      "Solve $70x+206>217206$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "9e92006d6b09f414d2f7",
+    "query": "Expand $(x+52)(x+176)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 228 z + 9152$."
+    ],
+    "bm25_top": [
+      "Expand $(x+52)(x+177)$.",
+      "Simplify $x+176$ for $x\\ne 52$.",
+      "Solve for $x$: $52x+176=130177$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 228 z + 9152$.",
+      "Solve $52x+176>130176$ over the real numbers.",
+      "Solve for $x$: $52x+176=130177$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "49e2aae40b6a7097cfbd",
+    "query": "Expand $(x+49)(x+171)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 220 z + 8379$."
+    ],
+    "bm25_top": [
+      "Expand $(x+49)(x+172)$.",
+      "Simplify $x+171$ for $x\\ne 49$.",
+      "Solve for $x$: $49x+171=117772$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 220 z + 8379$.",
+      "Solve $49x+171>117771$ over the real numbers.",
+      "Solve for $x$: $49x+171=117772$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "40e31542db29d877e461",
+    "query": "Expand $(x+64)(x+196)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 260 z + 12544$."
+    ],
+    "bm25_top": [
+      "Expand $(x+64)(x+197)$.",
+      "Simplify $x+196$ for $x\\ne 64$.",
+      "Solve for $x$: $64x+196=185797$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 260 z + 12544$.",
+      "Solve for $x$: $64x+196=185797$.",
+      "Solve $64x+196>185796$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "a0066d7140c299c10492",
+    "query": "Expand $(x+58)(x+186)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 244 z + 10788$."
+    ],
+    "bm25_top": [
+      "Expand $(x+58)(x+187)$.",
+      "Simplify $x+186$ for $x\\ne 58$.",
+      "Solve for $x$: $58x+186=156787$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 244 z + 10788$.",
+      "Solve for $x$: $58x+186=156787$.",
+      "Solve $58x+186>156786$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "2bee11d3965f67ac4067",
+    "query": "Expand $(x+37)(x+151)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 188 z + 5587$."
+    ],
+    "bm25_top": [
+      "Expand $(x+37)(x+152)$.",
+      "Simplify $x+151$ for $x\\ne 37$.",
+      "Solve for $x$: $37x+151=74152$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 188 z + 5587$.",
+      "Solve $37x+151>74151$ over the real numbers.",
+      "Solve for $x$: $37x+151=74152$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "a41bab9a1fd4f588838c",
+    "query": "Expand $(x+73)(x+211)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 284 z + 15403$."
+    ],
+    "bm25_top": [
+      "Expand $(x+73)(x+212)$.",
+      "Simplify $x+211$ for $x\\ne 73$.",
+      "Solve for $x$: $73x+211=233812$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 284 z + 15403$.",
+      "Solve for $x$: $73x+211=233812$.",
+      "Solve $73x+211>233811$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "c6e9ff944d107f2621f2",
+    "query": "Expand $(x+16)(x+116)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 132 z + 1856$."
+    ],
+    "bm25_top": [
+      "Expand $(x+16)(x+117)$.",
+      "Simplify $x+116$ for $x\\ne 16$.",
+      "Solve for $x$: $16x+116=20917$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 132 z + 1856$.",
+      "Solve $16x+116>20916$ over the real numbers.",
+      "Solve for $x$: $16x+116=20917$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "ebfea9f7eac7a8867266",
+    "query": "Expand $(x+10)(x+106)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 116 z + 1060$."
+    ],
+    "bm25_top": [
+      "Expand $(x+10)(x+107)$.",
+      "Simplify $x+106$ for $x\\ne 10$.",
+      "Solve for $x$: $10x+106=11107$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 116 z + 1060$.",
+      "Solve $10x+106>11106$ over the real numbers.",
+      "Solve for $x$: $10x+106=11107$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "11854fafc0f679d62cb1",
+    "query": "Expand $(x+25)(x+131)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 156 z + 3275$."
+    ],
+    "bm25_top": [
+      "Expand $(x+25)(x+132)$.",
+      "Simplify $x+131$ for $x\\ne 25$.",
+      "Solve for $x$: $25x+131=40132$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 156 z + 3275$.",
+      "Solve for $x$: $25x+131=40132$.",
+      "Solve $25x+131>40131$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "5254274a775a6655338c",
+    "query": "Expand $(x+94)(x+246)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 340 z + 23124$."
+    ],
+    "bm25_top": [
+      "Expand $(x+94)(x+247)$.",
+      "Simplify $x+246$ for $x\\ne 94$.",
+      "Solve for $x$: $94x+246=366847$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 340 z + 23124$.",
+      "Solve for $x$: $94x+246=366847$.",
+      "Solve $94x+246>366846$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "48e1cd61e8e11800143f",
+    "query": "Expand $(x+28)(x+136)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 164 z + 3808$."
+    ],
+    "bm25_top": [
+      "Expand $(x+28)(x+137)$.",
+      "Simplify $x+136$ for $x\\ne 28$.",
+      "Solve for $x$: $28x+136=47737$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 164 z + 3808$.",
+      "Solve for $x$: $28x+136=47737$.",
+      "Solve $28x+136>47736$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "a4bddfa7986bd30c8a38",
+    "query": "Expand $(x+46)(x+166)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 212 z + 7636$."
+    ],
+    "bm25_top": [
+      "Expand $(x+46)(x+167)$.",
+      "Simplify $x+166$ for $x\\ne 46$.",
+      "Solve for $x$: $46x+166=105967$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 212 z + 7636$.",
+      "Solve $46x+166>105966$ over the real numbers.",
+      "Solve for $x$: $46x+166=105967$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "45f6518bcc0e95f02486",
+    "query": "Expand $(x+7)(x+101)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 108 z + 707$."
+    ],
+    "bm25_top": [
+      "Expand $(x+7)(x+102)$.",
+      "Simplify $x+101$ for $x\\ne 7$.",
+      "Solve for $x$: $7x+101=7102$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 108 z + 707$.",
+      "Solve for $x$: $7x+101=7102$.",
+      "Solve $7x+101>7101$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "300a8141cac1eef777b0",
+    "query": "Expand $(x+82)(x+226)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 308 z + 18532$."
+    ],
+    "bm25_top": [
+      "Expand $(x+82)(x+227)$.",
+      "Simplify $x+226$ for $x\\ne 82$.",
+      "Solve for $x$: $82x+226=287227$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 308 z + 18532$.",
+      "Solve for $x$: $82x+226=287227$.",
+      "Solve $82x+226>287226$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "ce37f6e2a5e65fd1cdbe",
+    "query": "Expand $(x+40)(x+156)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 196 z + 6240$."
+    ],
+    "bm25_top": [
+      "Expand $(x+40)(x+157)$.",
+      "Simplify $x+156$ for $x\\ne 40$.",
+      "Solve for $x$: $40x+156=84157$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 196 z + 6240$.",
+      "Solve $40x+156>84156$ over the real numbers.",
+      "Solve for $x$: $40x+156=84157$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "e68eb4446d335b8d5a6d",
+    "query": "Expand $(x+85)(x+231)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 316 z + 19635$."
+    ],
+    "bm25_top": [
+      "Expand $(x+85)(x+232)$.",
+      "Simplify $x+231$ for $x\\ne 85$.",
+      "Solve for $x$: $85x+231=306232$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 316 z + 19635$.",
+      "Solve for $x$: $85x+231=306232$.",
+      "Solve $85x+231>306231$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "5f727ef38d0eb37064cc",
+    "query": "Expand $(x+67)(x+201)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 268 z + 13467$."
+    ],
+    "bm25_top": [
+      "Expand $(x+67)(x+202)$.",
+      "Simplify $x+201$ for $x\\ne 67$.",
+      "Solve for $x$: $67x+201=201202$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 268 z + 13467$.",
+      "Solve $67x+201>201201$ over the real numbers.",
+      "Solve for $x$: $67x+201=201202$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "285384f8adee7f99cea5",
+    "query": "Expand $(x+88)(x+236)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 324 z + 20768$."
+    ],
+    "bm25_top": [
+      "Expand $(x+88)(x+237)$.",
+      "Simplify $x+236$ for $x\\ne 88$.",
+      "Solve for $x$: $88x+236=325837$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 324 z + 20768$.",
+      "Solve for $x$: $88x+236=325837$.",
+      "Solve $88x+236>325836$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "c43f4ff7bda6bba5e24f",
+    "query": "Expand $(x+34)(x+146)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 180 z + 4964$."
+    ],
+    "bm25_top": [
+      "Expand $(x+34)(x+147)$.",
+      "Simplify $x+146$ for $x\\ne 34$.",
+      "Solve for $x$: $34x+146=64747$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 180 z + 4964$.",
+      "Solve $34x+146>64746$ over the real numbers.",
+      "Solve for $x$: $34x+146=64747$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "c94a9502236b620dba53",
+    "query": "Expand $(x+22)(x+126)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 148 z + 2772$."
+    ],
+    "bm25_top": [
+      "Expand $(x+22)(x+127)$.",
+      "Simplify $x+126$ for $x\\ne 22$.",
+      "Solve for $x$: $22x+126=33127$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 148 z + 2772$.",
+      "Solve for $x$: $22x+126=33127$.",
+      "Solve $22x+126>33126$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "d69419744fbf93a2f403",
+    "query": "Expand $(x+79)(x+221)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 300 z + 17459$."
+    ],
+    "bm25_top": [
+      "Expand $(x+79)(x+222)$.",
+      "Simplify $x+221$ for $x\\ne 79$.",
+      "Solve for $x$: $79x+221=268822$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 300 z + 17459$.",
+      "Solve $79x+221>268821$ over the real numbers.",
+      "Solve for $x$: $79x+221=268822$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "60212806cf6d705a5826",
+    "query": "Expand $(x+31)(x+141)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 172 z + 4371$."
+    ],
+    "bm25_top": [
+      "Expand $(x+31)(x+142)$.",
+      "Simplify $x+141$ for $x\\ne 31$.",
+      "Solve for $x$: $31x+141=55942$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 172 z + 4371$.",
+      "Solve for $x$: $31x+141=55942$.",
+      "Solve $31x+141>55941$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "14d20b631679160a296a",
+    "query": "Expand $(x+13)(x+111)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 124 z + 1443$."
+    ],
+    "bm25_top": [
+      "Expand $(x+13)(x+112)$.",
+      "Simplify $x+111$ for $x\\ne 13$.",
+      "Solve for $x$: $13x+111=15712$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 124 z + 1443$.",
+      "Solve for $x$: $13x+111=15712$.",
+      "Solve $13x+111>15711$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "10f49a78c71534edcb24",
+    "query": "Expand $(x+76)(x+216)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 292 z + 16416$."
+    ],
+    "bm25_top": [
+      "Expand $(x+76)(x+217)$.",
+      "Simplify $x+216$ for $x\\ne 76$.",
+      "Solve for $x$: $76x+216=251017$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 292 z + 16416$.",
+      "Solve for $x$: $76x+216=251017$.",
+      "Solve $76x+216>251016$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "6300669ad54b4944818a",
+    "query": "Expand $(x+43)(x+161)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 204 z + 6923$."
+    ],
+    "bm25_top": [
+      "Expand $(x+43)(x+162)$.",
+      "Simplify $x+161$ for $x\\ne 43$.",
+      "Solve for $x$: $43x+161=94762$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 204 z + 6923$.",
+      "Solve for $x$: $43x+161=94762$.",
+      "Solve $43x+161>94761$ over the real numbers."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "d924fea37cfd2f5098fd",
+    "query": "Expand $(x+91)(x+241)$.",
+    "gold": [
+      "Write as a polynomial in $z$: $z^{2} + 332 z + 21931$."
+    ],
+    "bm25_top": [
+      "Expand $(x+91)(x+242)$.",
+      "Simplify $x+241$ for $x\\ne 91$.",
+      "Solve for $x$: $91x+241=346042$."
+    ],
+    "full_top": [
+      "Write as a polynomial in $z$: $z^{2} + 332 z + 21931$.",
+      "Solve $91x+241>346041$ over the real numbers.",
+      "Solve for $x$: $91x+241=346042$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "59d5a64a2e606f63e062",
+    "query": "Solve for $x$: $94x+246=366846$.",
+    "gold": [
+      "Determine all $z$ satisfying $94z=366600$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $94x+246=366847$.",
+      "Solve $94x+246>366846$ over the real numbers.",
+      "Simplify $x+246$ for $x\\ne 94$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $94z=366600$.",
+      "For $z\\ne -94$, simplify $z+246$.",
+      "Expand $(x+94)(x+247)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "a736d2d8dadb320767db",
+    "query": "Solve for $x$: $46x+166=105966$.",
+    "gold": [
+      "Determine all $z$ satisfying $46z=105800$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $46x+166=105967$.",
+      "Solve $46x+166>105966$ over the real numbers.",
+      "Simplify $x+166$ for $x\\ne 46$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $46z=105800$.",
+      "For $z\\ne -46$, simplify $z+166$.",
+      "Expand $(x+46)(x+167)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "555c7531f8fe780e7d93",
+    "query": "Solve for $x$: $37x+151=74151$.",
+    "gold": [
+      "Determine all $z$ satisfying $37z=74000$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $37x+151=74152$.",
+      "Solve $37x+151>74151$ over the real numbers.",
+      "Simplify $x+151$ for $x\\ne 37$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $37z=74000$.",
+      "For $z\\ne -37$, simplify $z+151$.",
+      "Expand $(x+37)(x+152)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "e8fe3a373b77cae4a7a0",
+    "query": "Solve for $x$: $25x+131=40131$.",
+    "gold": [
+      "Determine all $z$ satisfying $25z=40000$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $25x+131=40132$.",
+      "Solve $25x+131>40131$ over the real numbers.",
+      "Simplify $x+131$ for $x\\ne 25$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $25z=40000$.",
+      "For $z\\ne -25$, simplify $z+131$.",
+      "Expand $(x+25)(x+132)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "89e138dd9e559de60cf2",
+    "query": "Solve for $x$: $13x+111=15711$.",
+    "gold": [
+      "Determine all $z$ satisfying $13z=15600$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $13x+111=15712$.",
+      "Solve $13x+111>15711$ over the real numbers.",
+      "Simplify $x+111$ for $x\\ne 13$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $13z=15600$.",
+      "For $z\\ne -13$, simplify $z+111$.",
+      "Expand $(x+13)(x+112)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "3beee185c7dfc24e0e2a",
+    "query": "Solve for $x$: $43x+161=94761$.",
+    "gold": [
+      "Determine all $z$ satisfying $43z=94600$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $43x+161=94762$.",
+      "Solve $43x+161>94761$ over the real numbers.",
+      "Simplify $x+161$ for $x\\ne 43$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $43z=94600$.",
+      "For $z\\ne -43$, simplify $z+161$.",
+      "Expand $(x+43)(x+162)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "6952b757f9a7e1dc7dcd",
+    "query": "Solve for $x$: $31x+141=55941$.",
+    "gold": [
+      "Determine all $z$ satisfying $31z=55800$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $31x+141=55942$.",
+      "Solve $31x+141>55941$ over the real numbers.",
+      "Simplify $x+141$ for $x\\ne 31$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $31z=55800$.",
+      "For $z\\ne -31$, simplify $z+141$.",
+      "Expand $(x+31)(x+142)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "087f7b518794e47b9c4e",
+    "query": "Solve for $x$: $16x+116=20916$.",
+    "gold": [
+      "Determine all $z$ satisfying $16z=20800$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $16x+116=20917$.",
+      "Solve $16x+116>20916$ over the real numbers.",
+      "Simplify $x+116$ for $x\\ne 16$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $16z=20800$.",
+      "For $z\\ne -16$, simplify $z+116$.",
+      "Write as a polynomial in $z$: $z^{2} + 116 z + 1060$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "f5ccaac95f0feb03dc68",
+    "query": "Solve for $x$: $19x+121=26721$.",
+    "gold": [
+      "Determine all $z$ satisfying $19z=26600$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $19x+121=26722$.",
+      "Solve $19x+121>26721$ over the real numbers.",
+      "Simplify $x+121$ for $x\\ne 19$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $19z=26600$.",
+      "For $z\\ne -19$, simplify $z+121$.",
+      "Expand $(x+19)(x+122)$."
+    ]
+  },
+  {
+    "dataset_id": "original_120",
+    "query_id": "c7faa2a67f6e60c8493b",
+    "query": "Solve for $x$: $64x+196=185796$.",
+    "gold": [
+      "Determine all $z$ satisfying $64z=185600$."
+    ],
+    "bm25_top": [
+      "Solve for $x$: $64x+196=185797$.",
+      "Solve $64x+196>185796$ over the real numbers.",
+      "Simplify $x+196$ for $x\\ne 64$."
+    ],
+    "full_top": [
+      "Determine all $z$ satisfying $64z=185600$.",
+      "For $z\\ne -64$, simplify $z+196$.",
+      "Write as a polynomial in $z$: $z^{2} + 196 z + 6240$."
+    ]
+  }
+]

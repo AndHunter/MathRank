@@ -129,3 +129,15 @@ See also the [Stage 12 report](reports/stage12_report.md), [code audit](reports/
 ## Project documents and release
 
 [Technical report](reports/technical_report.md) · [Release validation](reports/release_report.md) · [Dataset documentation](docs/datasets.md) · [Model card](docs/model_card.md) · [Deployment](docs/deployment.md) · [Portfolio notes](docs/portfolio.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [v1.0.0 release](https://github.com/AndHunter/MathRank/releases/tag/v1.0.0).
+
+## Separate research branch: MathRank Logic
+
+The `research/mathrank-logic` branch contains a Stage 13 feasibility study of **directional implication retrieval** over typed QF_LIA/QF_LRA formulas. It is separate from the published v1.0.1 equivalence service and its frozen benchmark. The pilot has 300 synthetic formulas and solver-labelled directed pairs; it does not claim that implication means Olympiad problem equivalence. Start with the [feasibility report](reports/logic/feasibility_report.md), [formal task](research/logic/problem_formulation.md), [literature review](research/logic/literature_review.md), and [executable notebook](notebooks/09_logic_feasibility.ipynb).
+
+```bash
+python -m pip install -e ".[logic,test,lint]"
+python scripts/run_logic_feasibility.py --skip-e5  # omit flag if the pinned E5 snapshot is already local
+python scripts/audit_logic_leakage.py
+python scripts/build_logic_notebook.py
+python -m pytest -q tests/test_logic_stage13.py
+```

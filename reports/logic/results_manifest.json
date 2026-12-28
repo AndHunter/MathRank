@@ -1,0 +1,10 @@
+{
+  "dataset_manifest_sha256": "c52221960026d197d215454ecff7089da1abce1b63ff7a1658266dc9b27dba8f",
+  "e5_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "artifacts": {
+    "baseline_results.csv": "86b09a4973cdd9c0c75c7e1a524dd87f42cb621138ce5125ca4eb7b80e20aa8a",
+    "per_query.csv": "4ab543b25a7a3374973dba3b1cc63ded9888dfd758cc5223aeac481acd40dd81",
+    "figures/baseline_quality_latency.png": "6242f53b9c0975e68b9bce1af6e2eeac9e5bacccc8cd08222f3b745de1d082f7",
+    "figures/verification_budget.png": "6e79a509824bd2dea6a4c94d5db539e8a889f668fb9dbe11b5270f94120de99c"
+  }
+}

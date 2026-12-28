@@ -1,0 +1,15 @@
+seed: 20261229
+families: 25
+variants_per_family: 12
+split_families:
+  train: 15
+  dev: 4
+  test: 3
+  ood: 3
+fixed_split_ids:
+  dev: [0, 3, 6, 9]
+  test: [4, 5, 11]
+  ood: [2, 7, 18]
+solver_timeout_ms: 1000
+retrieval_budgets: [1, 5, 10, 20, 50, 100]
+e5_revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3

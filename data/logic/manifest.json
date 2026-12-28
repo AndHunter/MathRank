@@ -1,0 +1,110 @@
+{
+  "seed": 20261229,
+  "generator": "synthetic_25_families_v1",
+  "solver": "z3-solver 4.16.0.0",
+  "config_sha256": "977e5934b3a5a4fefac75104cf49fde1d65d6b376b324c7120de0d2f3194bb0c",
+  "python": "3.13.5",
+  "dependencies": {
+    "z3-solver": "4.16.0.0",
+    "cvc5": "1.5.0",
+    "pyarrow": "20.0.0",
+    "pandas": "2.3.1",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0"
+  },
+  "source_sha256": {
+    "scripts/run_logic_feasibility.py": "9598b3413a792ab10f6af26d377e05bbceb1ff3e8d8754bfb57a16b6de070c9b",
+    "src/logic/__init__.py": "9964b47a0ee9ef2b5d9681b188a17bc8f89560bf9a9bc00e81e49efb380424fd",
+    "src/logic/cache.py": "c68bcbd944a4b029b6140c017eaa4db84cff9f60f49549977cf65d5a2c836c06",
+    "src/logic/counterexamples.py": "23f4c3d5c381025820bb0dcc51796075e12c92c1bad6e24f3dbef498eeeb19c9",
+    "src/logic/expressions.py": "695bdef0e442925f255cba6cc99a3c0c1be77d644e1900b565fd8e23ac9c9f9f",
+    "src/logic/parser.py": "1cd9a2c76632ddcb4eaeb67a7e09332071188cbff25f5a3ccf6b83cebfa2ff65",
+    "src/logic/relations.py": "bab1eb4d9d368441e5af7e02fcb8fac011f6708a7a8a45736bf88454cba894fc",
+    "src/logic/symbolic.py": "922026bffe01c67eba7b4536c97c4a256cecbb969ec68ac70f8b0add69822db9",
+    "src/logic/verifier.py": "87ea95da56386282fc854e0302d6d93b3525bc4e02dd05bcfdac957a809df65d"
+  },
+  "files": {
+    "dev.parquet": "532157de1c9fb015d83493d76883637c01148e8d78cf1a4a5d8512a6c309e7cb",
+    "formulas.parquet": "efb3ed3c5d601738bfa320ba09857c8706959e4514c154bcc541b230283eb7d4",
+    "ood.parquet": "9b79117336491e103510ccba8b02632ff395dad75d99584a4767b4764d063889",
+    "retrieval_qrels.parquet": "21429f5a28e9760ea11d6f417ab79d678b3701ec49935c48e3010131aa6df9b0",
+    "test.parquet": "fa3404d2dd5a07d5999c39eb4e547a05a9e9afea92d19751714e51334eca7dc1",
+    "train.parquet": "0ddfda7508b18b85a967baa32e010f4b0fe5504922e52cc93dfcf111756d695f"
+  },
+  "summary": {
+    "families_per_split": {
+      "dev": 4,
+      "ood": 3,
+      "test": 3,
+      "train": 15
+    },
+    "formulas_per_split": {
+      "train": 180,
+      "dev": 48,
+      "ood": 36,
+      "test": 36
+    },
+    "pairs_per_split": {
+      "train": 1980,
+      "dev": 528,
+      "ood": 396,
+      "test": 396
+    },
+    "pair_relations": {
+      "INCOMPARABLE": 1072,
+      "REVERSE": 1034,
+      "FORWARD": 1034,
+      "EQUIVALENT": 160
+    },
+    "qrels_relations": {
+      "INCOMPARABLE": 410,
+      "REVERSE": 126,
+      "FORWARD": 126,
+      "EQUIVALENT": 22
+    },
+    "normalized_duplicates": 0,
+    "unknown_labels": 0,
+    "independent_solver_audit": {
+      "solver": "cvc5 1.5.0",
+      "sampled_pairs": 40,
+      "directional_checks": 80,
+      "mismatches": 0
+    },
+    "shortcut_audit": {
+      "features": [
+        "query_length",
+        "doc_length",
+        "query_atoms",
+        "doc_atoms"
+      ],
+      "held_out_test_accuracy": 0.4318181818181818,
+      "held_out_test_balanced_accuracy": 0.3418227946916471,
+      "majority_accuracy": 0.3181818181818182,
+      "majority_balanced_accuracy": 0.25,
+      "labels": [
+        "EQUIVALENT",
+        "FORWARD",
+        "INCOMPARABLE",
+        "REVERSE"
+      ],
+      "interpretation": "Post-hoc shortcut diagnostic; not a trained retrieval baseline"
+    },
+    "directional_diagnostic": {
+      "test_pairs": 396,
+      "true_forward_implications": 148,
+      "symbolic_proved_forward": 115,
+      "symbolic_forward_precision": 1.0,
+      "symbolic_forward_recall": 0.777027027027027,
+      "symbolic_unresolved_fraction": 0.7095959595959596,
+      "proved_by_true_relation": {
+        "EQUIVALENT": 22,
+        "FORWARD": 93,
+        "INCOMPARABLE": 0,
+        "REVERSE": 0
+      }
+    }
+  }
+}

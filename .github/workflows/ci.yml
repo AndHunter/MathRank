@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
           cache: pip
       - name: Install test dependencies
-        run: python -m pip install -e ".[test,serve,lint,ui-test,research]"
+        run: python -m pip install -e ".[test,serve,lint,ui-test,research,logic]"
       - name: Format and lint all Python code and notebooks
         run: |
           ruff format --check .

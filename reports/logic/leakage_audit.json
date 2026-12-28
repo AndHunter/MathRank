@@ -1,0 +1,7 @@
+{
+  "formulas_sha256": "efb3ed3c5d601738bfa320ba09857c8706959e4514c154bcc541b230283eb7d4",
+  "checked_directed_cross_split_pairs": 26208,
+  "positive_cross_split_implications": 0,
+  "examples": [],
+  "seconds": 48.21452429999772
+}

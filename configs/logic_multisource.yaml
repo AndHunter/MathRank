@@ -1,0 +1,14 @@
+seed: 20261230
+source_record: https://zenodo.org/records/16740866
+qf_lia_archive: data/raw/logic/QF_LIA.tar.zst
+qf_lra_archive: data/raw/logic/QF_LRA.tar.zst
+stage14_test_seal_sha256: 9badcbe906602a477854fd6af15bdabc401bd9714a6e9bf1dfcc02e48f3489ff
+source_limits:
+  20180326-Bromberger: 12
+  20231117-c_inference: 2
+sealed_source: 20210219-Dartagnan
+max_source_bytes: 250000
+pair_timeout_ms: 200
+time_budgets_ms: [5, 10, 20, 50, 100]
+bootstrap_seed: 20261230
+bootstrap_replicates: 1000

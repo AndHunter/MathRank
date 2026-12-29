@@ -1,0 +1,3 @@
+source_generator,source_path,source_sha256,bytes,error,parse_ms,solve_ms,status,opposite_status,opposite_ms,assertion_count
+2017-Heizmann-UltimateInvariantSynthesis,non-incremental/QF_LRA/2017-Heizmann-UltimateInvariantSynthesis/_hhk2008.c.i_3_3_2.bpl_8.smt2,42af914b7008ca82aba63e19bbb2130dc0a952709fd0173a749fd2a6e298fcb2,161884,,10.62649999948917,702.3578999978781,unknown,sat,25.160699999105418,133
+2017-Heizmann-UltimateInvariantSynthesis,non-incremental/QF_LRA/2017-Heizmann-UltimateInvariantSynthesis/_hhk2008.c.i_3_3_2.bpl_7.smt2,b04959c003b6f0e07282753c5fc5387a8e44ebf98c96db7dd67d2d2db1317f11,161716,,10.505800000828458,713.7337000021944,unknown,sat,65.68450000122539,132

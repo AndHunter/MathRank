@@ -1,0 +1,48 @@
+{
+  "dev_source_generators_with_native_positive_pairs": [
+    "20220307-SMPT"
+  ],
+  "native_documents": 335,
+  "native_queries_with_positive": 140,
+  "evaluated_queries": 140,
+  "complete_pair_labels": 111890,
+  "positive_pairs": 365,
+  "unknown_pairs": 0,
+  "proofs": {
+    "Symbolic v14": {
+      "proved": 14,
+      "false_proofs": 0,
+      "trie_nodes": 0,
+      "build_s": 12.206636500002787
+    },
+    "Strong symbolic": {
+      "proved": 22,
+      "false_proofs": 0,
+      "trie_nodes": 9584,
+      "build_s": 64.73628559999997
+    },
+    "Ablation: no DNF": {
+      "proved": 15,
+      "false_proofs": 0,
+      "trie_nodes": 5305,
+      "build_s": 27.51907580000261
+    },
+    "Ablation: no bounds": {
+      "proved": 20,
+      "false_proofs": 0,
+      "trie_nodes": 9584,
+      "build_s": 49.16441479999776
+    },
+    "Ablation: no trie": {
+      "proved": 22,
+      "false_proofs": 0,
+      "trie_nodes": 1,
+      "build_s": 48.9833006000008
+    }
+  },
+  "common_parse_s": 3.6118256999980076,
+  "cost_feature_build_s": 1.182061600000452,
+  "random_seed": 20261230,
+  "method_order": "rotating_round_robin_by_sorted_query_id",
+  "learning_gate": "closed: no independent second generator with native positive relations"
+}

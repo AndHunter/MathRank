@@ -1,0 +1,16 @@
+left,right,budget_ms,delta_recall,ci95_low,ci95_high,cluster,clusters
+Strong symbolic,BM25,5,-0.060113021898736185,-0.14159069368859578,0.0,SMPT origin family,5
+Strong symbolic,Symbolic v14,5,0.0,0.0,0.0,SMPT origin family,5
+Oracle diagnostic,Strong symbolic,5,0.9798963536463536,0.9501856550529117,1.0,SMPT origin family,5
+Strong symbolic,BM25,10,-0.2919016598480884,-0.43868552775895436,-0.17222222222222222,SMPT origin family,5
+Strong symbolic,Symbolic v14,10,0.0,0.0,0.0,SMPT origin family,5
+Oracle diagnostic,Strong symbolic,10,1.0,1.0,1.0,SMPT origin family,5
+Strong symbolic,BM25,20,-0.7933333333333333,-0.8792134831460674,-0.65,SMPT origin family,5
+Strong symbolic,Symbolic v14,20,0.0,0.0,0.0,SMPT origin family,5
+Oracle diagnostic,Strong symbolic,20,1.0,1.0,1.0,SMPT origin family,5
+Strong symbolic,BM25,50,-0.5932142857142857,-0.9823008849557522,-0.3075757575757576,SMPT origin family,5
+Strong symbolic,Symbolic v14,50,-0.45607142857142857,-0.7398230088495574,-0.21666666666666667,SMPT origin family,5
+Oracle diagnostic,Strong symbolic,50,0.6074999999999999,0.3377551020408163,1.0,SMPT origin family,5
+Strong symbolic,BM25,100,-0.04714285714285714,-0.17777777777777778,-0.0032258064516129032,SMPT origin family,5
+Strong symbolic,Symbolic v14,100,-0.011428571428571429,-0.028318584070796463,0.0,SMPT origin family,5
+Oracle diagnostic,Strong symbolic,100,0.04714285714285714,0.0032258064516129032,0.17777777777777778,SMPT origin family,5

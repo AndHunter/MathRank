@@ -2,6 +2,8 @@ data/raw/
 data/logic_real/*.parquet
 data/logic_real/*.jsonl
 data/logic_real/cache/
+data/logic_multisource/*.parquet
+data/logic_multisource/*.jsonl
 data/processed/*.parquet
 data/processed/**/*.parquet
 data/indices/

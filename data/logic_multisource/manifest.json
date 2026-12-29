@@ -1,0 +1,47 @@
+{
+  "source_record": "https://zenodo.org/records/16740866",
+  "qf_lia_archive_sha256": "1dc927e829d8135b012513a9b28260079a013ac306b35e3b469640972ad0b4c1",
+  "qf_lra_archive_sha256": "91a1c814932f18327fd385ccac175ca85fce847c690fdcb4ba02c344096710c6",
+  "stage14_test_seal_sha256": "9badcbe906602a477854fd6af15bdabc401bd9714a6e9bf1dfcc02e48f3489ff",
+  "new_test_seal_sha256": "0970eea68ce9df51b0b05a9d4b68e6560c8faa37b15ca1ee32fce3455ced702a",
+  "selected_dev_by_generator": {
+    "20180326-Bromberger": 12,
+    "20231117-c_inference": 2
+  },
+  "sealed_generator": "20210219-Dartagnan",
+  "sealed_count": 10,
+  "audit": {
+    "20180326-Bromberger": {
+      "files": 806,
+      "eligible_header": 631,
+      "not_sat_header": 175
+    },
+    "20210219-Dartagnan": {
+      "files": 153,
+      "over_size": 131,
+      "not_sat_header": 12,
+      "eligible_header": 10
+    },
+    "20231117-c_inference": {
+      "files": 80,
+      "eligible_header": 21,
+      "over_size": 53,
+      "not_sat_header": 6
+    }
+  },
+  "qf_lra_audit": {
+    "2017-Heizmann-UltimateInvariantSynthesis": {
+      "files": 58,
+      "over_size": 32,
+      "not_sat_header": 24,
+      "eligible_header": 2
+    },
+    "2019-ezsmt": {
+      "files": 105,
+      "not_sat_header": 53,
+      "over_size": 52
+    }
+  },
+  "qf_lra_sat_header_candidates": 2,
+  "selection_limitations": "Headers and explicit licences are audited. Cross-file semantic variable identity and natural implication relations are not assumed."
+}

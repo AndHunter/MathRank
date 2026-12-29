@@ -141,3 +141,15 @@ python scripts/audit_logic_leakage.py
 python scripts/build_logic_notebook.py
 python -m pytest -q tests/test_logic_stage13.py
 ```
+
+Stage 14 introduced file-licensed real SMT-LIB data, a source-family split and a sealed test; its [decision report](reports/logic/stage14_report.md) remains frozen. Stage 15 audited three independent QF_LIA generators in development data and sealed a fourth source. Its fully checked **SMPT-only native** dev pool has 335 formulas, 111,890 directed pair labels and 140 queries with confirmed positives. The [Stage 15 data audit](reports/logic/multisource_report.md), [ranking report](reports/logic/ranking_report.md) and [notebook](notebooks/11_budget_aware_ranking.ipynb) show that BM25 beats the more expensive symbolic variants at 5–100 ms on this pool. No learned ranker was trained because native positives from a second independent generator are missing. Neither sealed test was used, and these results do not alter the published v1.0.1 evaluation.
+
+```bash
+python -m pip install -e ".[logic-real,test,lint]"
+python scripts/prepare_logic_multisource.py  # needs the pinned local Stage 14 SMT-LIB archives
+python scripts/probe_logic_sources.py
+python scripts/label_logic_multisource.py
+python scripts/run_logic_multisource.py
+python scripts/build_logic_multisource_notebook.py
+python -m pytest -q tests/test_logic_multisource.py
+```

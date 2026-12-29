@@ -1,0 +1,81 @@
+{
+  "purpose": "Stage 15 unopened source-held-out benchmark; no labels or model selection",
+  "source_generator": "20210219-Dartagnan",
+  "source_record": "https://zenodo.org/records/16740866",
+  "archive_sha256": "1dc927e829d8135b012513a9b28260079a013ac306b35e3b469640972ad0b4c1",
+  "selection": "all explicitly CC BY 4.0, SAT-header, single-check files <= max_source_bytes; metadata only",
+  "config_sha256": "bbffbff231a05006da273a7d849e27e57fc2dc89ccf73a2cff47935fd214f090",
+  "stage14_test_seal_sha256": "9badcbe906602a477854fd6af15bdabc401bd9714a6e9bf1dfcc02e48f3489ff",
+  "formulas": [
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/terminator_01-O0.smt2",
+      "source_sha256": "e0b7ace0d861766d4abe3bf2d4a4db58556d1d8d12d8e2cb6b7c972248beeab4",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 86653
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/count_up_down-2-O0.smt2",
+      "source_sha256": "852136729846491375fda3f60dd87469a9d900f807a829cb819a9d4e46a9171a",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 94733
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/terminator_02-1-O0.smt2",
+      "source_sha256": "23d5941a4dae730a07a62e242288b2e56bcab97cf2a22d65c4b7f1ca0a3256be",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 105545
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/gcnr2008-O0.smt2",
+      "source_sha256": "93a8b5beea9c404f98281fc3f791a5cd45d332295eb234880b1596d860b23383",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 131928
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/trex02-2-O0.smt2",
+      "source_sha256": "104d6d67ca1bb4095704782dea1716c80166c4e724b088ee4694f158d7f25e05",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 139671
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/terminator_03-1-O0.smt2",
+      "source_sha256": "261d7de3029e1d919c6fc0b75fd8c3cb95be005b767927e23b2e6da38dfeef86",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 142207
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/trex01-1-O0.smt2",
+      "source_sha256": "7879969fb7a6e6dc29c15bd5b685d87bd11241bf1abe7edad0fb9e8718ca312b",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 160921
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/underapprox_2-1-O0.smt2",
+      "source_sha256": "571b3b40abca6e866715186382a135def75cc7e311458b5c058f15455758e4fc",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 167311
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/underapprox_1-1-O0.smt2",
+      "source_sha256": "d0139650eb149595d8f0aa01224c0d2290c7d22fd70694b35209de59a4fb6e0b",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 167318
+    },
+    {
+      "source_path": "non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/nested_1b-O0.smt2",
+      "source_sha256": "b9de61c9cdb6ca2bea4b1db7c2b92d8312e3d2f95c0ad0c1cee703dc4a380796",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "logic": "QF_LIA",
+      "bytes": 185002
+    }
+  ]
+}

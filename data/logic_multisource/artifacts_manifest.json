@@ -1,0 +1,57 @@
+{
+  "environment": {
+    "logical_cpus": 12,
+    "packages": {
+      "nbclient": "0.10.2",
+      "nbformat": "5.10.4",
+      "numpy": "2.2.6",
+      "pandas": "2.3.1",
+      "psutil": "7.2.2",
+      "pyarrow": "20.0.0",
+      "pytest": "9.1.1",
+      "ruff": "0.16.2",
+      "scikit-learn": "1.7.0",
+      "scipy": "1.16.0",
+      "z3-solver": "4.16.0.0",
+      "zstandard": "0.26.0"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.13.5",
+    "ram_gb": 15.87
+  },
+  "files_sha256": {
+    "configs/logic_multisource.yaml": "bbffbff231a05006da273a7d849e27e57fc2dc89ccf73a2cff47935fd214f090",
+    "data/logic_multisource/manifest.json": "de37f4ba1def749203bc597d51f893b77366c40d850b382cbae15d3653b68b3e",
+    "data/logic_multisource/native_qrels.parquet": "f0b1da351984989f2afb52f5ad288aa9627cf6fa0f16064cd25416578f7eaa82",
+    "data/logic_multisource/native_qrels_manifest.json": "b8a1fd03964a1b3b6a4f3717f846ecab6d5a372e177c3c0f9dd9033f1a81695c",
+    "data/logic_multisource/ranking_manifest.json": "9aa6cce114891300673caf18d8b4d4fcf6b6d44c3d72d867afc0d52c4f6d81c0",
+    "data/logic_multisource/ranking_per_query.parquet": "d978bbcc4138dc42e99301e7f84d9e8ccf11c1fc3efb88f6478f8eff82fff8ea",
+    "data/logic_multisource/unseen_source_test_seal.json": "0970eea68ce9df51b0b05a9d4b68e6560c8faa37b15ca1ee32fce3455ced702a",
+    "data/logic_real/test_seal.json": "9badcbe906602a477854fd6af15bdabc401bd9714a6e9bf1dfcc02e48f3489ff",
+    "notebooks/11_budget_aware_ranking.ipynb": "e50fecd375112167a8c00692a51af8e9973516f4f17a2cfcd4314d86c9e6cfb7",
+    "reports/logic/ablation_results.csv": "dac1893e4bee9d76025524393cee64cc89e13b9d44a2147836fec40f2650e120",
+    "reports/logic/figures/stage15_family_results.png": "0a00f3f7bd20c760948b2d21223c7d9da385ef72f28a97f362af05cf4b730239",
+    "reports/logic/figures/stage15_positive_queries.png": "412f73dada130d39f72807b1aefa1a129e892a411d92f58f2718be578555de5f",
+    "reports/logic/figures/stage15_ranking_curves.png": "81b60ad49f8ba5bf791323e6c3349c2de81526dca1651c57bd838d948ae6ff5e",
+    "reports/logic/figures/stage15_solver_cost.png": "c0b46121d404a078fa11c4de3eb4aa3ac2c97363bd1c04eec94ac408f32e6af1",
+    "reports/logic/figures/stage15_symbolic_ablation.png": "d53fc5a8300e579e77c2889341556134d2db625e282939cd2edd0fa58a093898",
+    "reports/logic/multisource_lra_probe.csv": "fbe74c564ec029a2fda911bca936c6f6d7a678eef8af487ea41d5a77a61d6f93",
+    "reports/logic/multisource_source_probe.csv": "c4f8f2130aba1cef603a6a3d28fe36396ebc8b976f0f636dfdc7db00125ed312",
+    "reports/logic/paired_intervals.csv": "913187b0a5720348e524802e80aa171327b5080d7db5743c76fc1be98344ebc2",
+    "reports/logic/ranking_results.csv": "5ecc2e82cc23a1fa6440afa107b8eec53f01e5f2f4511ac1fe45f40d563105d4",
+    "reports/logic/sequential_timing_diagnostic.csv": "d3e6fd1103410b0ca27fa059bd818c687779ce2a576149ac370d9f41b8ac372e",
+    "scripts/build_logic_multisource_notebook.py": "3b2d9138eaf49a82222a3eaeeb23d91db892c144ab08811117f64925da38f04a",
+    "scripts/finalize_logic_multisource.py": "4f61ff7c5670a85c68345c3c182bbeeed762a2f5a7d34d63c77554c4f282d70c",
+    "scripts/label_logic_multisource.py": "9d3a6c3e0851733a99cc610167abda0d593767695f45ced1c262e2ce54432725",
+    "scripts/prepare_logic_multisource.py": "a5e0cb1174e627ef89826fb0c2db88c9f64979e5152465b060f968d80dc3e223",
+    "scripts/probe_logic_sources.py": "095acece6336524b0e641100a5095afe9e2512c691ed72b03da4cad0cebd2dcd",
+    "scripts/run_logic_multisource.py": "ceab481470ac2272e77f7d2220ae736d06f06a0eb9af8ae402affd6fd24896b3",
+    "src/logic/strong_index.py": "2e9557900aa35680c5d31e0f5f95a0b04e9653929123f836aa1a95be3721af56"
+  },
+  "input_archive_sha256": {
+    "QF_LIA": "1dc927e829d8135b012513a9b28260079a013ac306b35e3b469640972ad0b4c1",
+    "QF_LRA": "91a1c814932f18327fd385ccac175ca85fce847c690fdcb4ba02c344096710c6"
+  },
+  "purpose": "Stage 15 development run only; both sealed tests remain unopened"
+}

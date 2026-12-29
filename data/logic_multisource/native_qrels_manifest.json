@@ -1,0 +1,11 @@
+{
+  "pool_sha256": "6541b9e766da6bd169d6811df2e151002b2a660fbf40d059208610e99a24ca49",
+  "namespace": "family_id",
+  "timeout_ms": 200,
+  "qrels_sha256": "f0b1da351984989f2afb52f5ad288aa9627cf6fa0f16064cd25416578f7eaa82",
+  "pairs": 111890,
+  "status_counts": {
+    "SAT": 111525,
+    "UNSAT": 365
+  }
+}

@@ -130,28 +130,42 @@ See also the [Stage 12 report](reports/stage12_report.md), [code audit](reports/
 
 [Technical report](reports/technical_report.md) · [Release validation](reports/release_report.md) · [Dataset documentation](docs/datasets.md) · [Model card](docs/model_card.md) · [Deployment](docs/deployment.md) · [Portfolio notes](docs/portfolio.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [v1.0.0 release](https://github.com/AndHunter/MathRank/releases/tag/v1.0.0).
 
-## Separate research branch: MathRank Logic
+## MathRank Logic: separate research study (stages 13–16)
 
-The `research/mathrank-logic` branch contains a Stage 13 feasibility study of **directional implication retrieval** over typed QF_LIA/QF_LRA formulas. It is separate from the published v1.0.1 equivalence service and its frozen benchmark. The pilot has 300 synthetic formulas and solver-labelled directed pairs; it does not claim that implication means Olympiad problem equivalence. Start with the [feasibility report](reports/logic/feasibility_report.md), [formal task](research/logic/problem_formulation.md), [literature review](research/logic/literature_review.md), and [executable notebook](notebooks/09_logic_feasibility.ipynb).
+**Question.** Can ranking candidates by likely logical implication and verification cost increase the number of **confirmed** results under a short wall-clock budget? For typed formulas over a shared source-model variable domain, a document `d` is relevant to query `q` when `q ⇒ d`, checked by asking whether `q ∧ ¬d` is UNSAT. This is directional: `d ⇒ q` need not hold. A SAT model is a counterexample; UNKNOWN is unresolved, never a negative label. This study concerns formal arithmetic constraints, **not** equivalence of natural-language Olympiad problems. The [formal formulation](research/logic/problem_formulation.md), [cost-aware hypothesis](research/logic/cost_aware_retrieval.md) and [literature review](research/logic/literature_review.md) define its scope.
+
+**Data and method.** Stage 13 used 300 generated formulas in 25 families to establish a solver-labelled feasibility pilot. Stages 14–16 used the [2025 SMT-LIB non-incremental release](https://zenodo.org/records/16740866). Selection requires an explicit **file-level CC BY 4.0** declaration; the release itself says each benchmark's contributor and licence are specified in its file metadata. Original archives are excluded from Git. Generated local Parquet retains each selected source path, attribution and file licence; the committed [real-data audit](reports/logic/real_data_report.md), [multi-source audit](reports/logic/multisource_report.md) and [manifest](data/logic_real/manifest.json) document selection and archive hashes. Repository code is MIT-licensed; that does not replace the source benchmarks' licences.
+
+Formulas were split by source-origin family, with normalized duplicate checks across splits. Within a source model, variables retain one typed identity; variable names in unrelated files are **not** assumed to correspond. Evaluation pools received complete directed SMT labels before Recall was computed. The [Stage 16 protocol](research/logic/stage16_preregistration.md) was committed before either seal was opened. Frozen BM25, a fixed BM25/AST cost proxy, and two symbolic indices were evaluated at 5, 10, 20, 50 and 100 ms. Request preparation, ranking and live solver calls count toward the time budget; index construction and cold process startup are reported separately. Twenty randomized method-order timing repeats used development data only. Random and label-aware Oracle rankings are diagnostics, not deployable candidates.
+
+| Stage | Evidence | Outcome |
+| --- | --- | --- |
+| [13](reports/logic/feasibility_report.md) | 300 synthetic formulas; 36-document pilot retrieval test | Directed SMT labelling worked, but the visible synthetic pilot and strong BM25 result did not justify a learned box model. |
+| [14](reports/logic/stage14_report.md) | 650 real QF_LIA formulas split 204 train / 335 dev / 111 sealed test; 20,000 fully checked dev pairs in the pilot pool | Oracle headroom appeared, but short-budget gains over strong baselines were uncertain. QF_LRA yielded no eligible verified evaluation pool. |
+| [15](reports/logic/stage15_report.md) | 335-document dev pool; 111,890 fully checked pairs, 365 implications, 140 positive queries | All native positive relations came from **one generator, SMPT**, despite auditing other generators. Stronger symbolic indexing did not beat the frozen BM25 pipeline at matched short wall time. Source-diverse training was withheld. |
+| [16](reports/logic/stage16_report.md) | One frozen assessment of 111 previously unseen SMPT formulas: 12,210 fully decided pairs, 539 implications, 101 positive queries | BM25 led the frozen pipelines at 20 ms. Ten prespecified Dartagnan files yielded **zero eligible formulas** under the fixed checks, so **no cross-generator score** is available. |
+
+**Sealed Stage 16 result, Verified Recall:**
+
+| Frozen method | 20 ms | 50 ms | Hit@1 without time limit |
+| --- | ---: | ---: | ---: |
+| BM25 | **0.831** | **1.000** | 0.079 |
+| BM25 + fixed AST cost proxy | 0.518 | **1.000** | 0.168 |
+| Stage 14 Symbolic | 0.161 | 0.465 | 0.198 |
+| Stage 15 Strong Symbolic | 0.126 | 0.454 | **0.238** |
+
+The [full result CSV](reports/logic/final_smpt_results.csv) and [family breakdown](reports/logic/final_family_results.csv) contain all budgets and metrics. **This is a negative result for the frozen end-to-end symbolic pipelines, not proof that lexical retrieval reasons better.** Profiling found an extra, discarded query-signature compilation in both symbolic timing paths: its dev median was 41.5 ms for the strong index, versus 4.1 ms for ranking. A [dev-only diagnostic](reports/logic/unused_signature_diagnostic.csv) confirmed unchanged ranking after omitting it, but the sealed result was **not rerun or corrected**. A fair confirmatory comparison of a repaired pipeline needs a new sealed test. The test only transfers to unseen **SMPT origin families**, not an independent generator; Dartagnan cannot supply the missing cross-domain evaluation. QF_LRA, larger/harder solver costs and arbitrary mathematical prose remain outside the verified conclusion.
+
+**Research decision.** No new neural model, logistic model, CatBoost model or budget-aware ranker was trained in stages 13–16; Frozen E5 was used for inference only in earlier pilots. The proposed learned probability/cost score was not estimated. The present evidence does not justify further model complexity. Obtain native positive implications from another independent generator, fix the symbolic query path and preregister a new held-out comparison before revisiting learning. See the [technical conclusion](reports/logic/final_research_report.md). This branch does not change MathRank v1.0.1, the production service or its published equivalence results.
+
+**Reproduce and verify.** From the repository root, install the two logic extras and run the read-only artifact check. It verifies published hashes, seals, counts and all 20 dev timing repeats; it also checks ignored source archives and pair-level Parquet when those are present locally. The pinned QF_LIA/QF_LRA archives can be downloaded separately. A full regeneration needs a **separate scratch checkout** and the resource/time budget described in the [Stage 14](reports/logic/stage14_report.md), [Stage 15](reports/logic/stage15_report.md) and [Stage 16](reports/logic/stage16_report.md) reports. The sealed evaluation command is deliberately one-shot and refuses to overwrite the committed result; do not use that spent test to choose parameters.
 
 ```bash
-python -m pip install -e ".[logic,test,lint]"
-python scripts/run_logic_feasibility.py --skip-e5  # omit flag if the pinned E5 snapshot is already local
-python scripts/audit_logic_leakage.py
-python scripts/build_logic_notebook.py
-python -m pytest -q tests/test_logic_stage13.py
+python -m pip install -e ".[logic,logic-real,test,lint]"
+python scripts/verify_logic_publication.py
+python -m pytest -q
+python -m ruff check .
+python -m ruff format --check .
 ```
 
-Stage 14 introduced file-licensed real SMT-LIB data, a source-family split and a sealed test; its [decision report](reports/logic/stage14_report.md) remains frozen. Stage 15 audited three independent QF_LIA generators in development data and sealed a fourth source. Its fully checked **SMPT-only native** dev pool has 335 formulas, 111,890 directed pair labels and 140 queries with confirmed positives. The [Stage 15 data audit](reports/logic/multisource_report.md), [ranking report](reports/logic/ranking_report.md) and [notebook](notebooks/11_budget_aware_ranking.ipynb) document the development results. No learned ranker was trained because native positives from a second independent generator are missing.
-
-Stage 16 committed its [protocol](research/logic/stage16_preregistration.md) before opening the seals. The 111-formula SMPT test was fully labelled and evaluated once; the bounded Dartagnan attempt produced no eligible positive query, so cross-generator quality is unavailable. The [final audit](reports/logic/stage16_report.md) reports a short-budget loss for the **frozen symbolic pipelines**, and identifies an unused query compilation that makes those timing comparisons unfair to the underlying index. The [stages 13–16 technical conclusion](reports/logic/final_research_report.md) recommends pausing learned ranking until a second generator supplies natural positive pairs and a corrected symbolic pipeline can be tested on a new seal. The v1.0.1 release and production service remain separate.
-
-```bash
-python -m pip install -e ".[logic-real,test,lint]"
-python scripts/prepare_logic_multisource.py  # needs the pinned local Stage 14 SMT-LIB archives
-python scripts/probe_logic_sources.py
-python scripts/label_logic_multisource.py
-python scripts/run_logic_multisource.py
-python scripts/build_logic_multisource_notebook.py
-python -m pytest -q tests/test_logic_multisource.py
-```
+For fresh data preparation in a scratch checkout, run `python scripts/download_logic_real.py`, `python scripts/audit_logic_archives.py`, `python scripts/prepare_logic_real.py`, `python scripts/prepare_logic_multisource.py`, `python scripts/probe_logic_sources.py` and `python scripts/label_logic_multisource.py` in that order. The [frozen Stage 16 report](reports/logic/stage16_report.md) gives the subsequent sealed-labelling, one-time evaluation, dev timing and profile commands. Raw SMT-LIB archives, external model weights and complete pair-level Parquet are intentionally not committed.

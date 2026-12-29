@@ -1,0 +1,60 @@
+{
+  "pool_sha256": "cb0ea3603d6fee2d43ad357b58e638de36dcc9b3eb3d77ce10f1add0d5bc6388",
+  "formulas_sha256": "2af56c713d4794e0a24440e8a56a4e7e024aec2776db8eeb70e845817d84f738",
+  "qrels_sha256": "298c564e231711fc9ff83e593a106e91a9857fbc275eb371d55f0a65a77c8b48",
+  "dev_documents": 201,
+  "dev_queries": 100,
+  "complete_pairs": 20000,
+  "status_counts": {
+    "SAT": 19830,
+    "UNSAT": 170
+  },
+  "fully_decided_queries_with_positive": 42,
+  "excluded_unknown_queries": 0,
+  "excluded_zero_positive_queries": 58,
+  "e5_device": "xpu",
+  "query_parse_ms_p95": 9.452770001735187,
+  "symbolic_proofs": 2,
+  "symbolic_proof_errors": 0,
+  "solve_ms_quantiles": {
+    "0.5": 0.6167999999888707,
+    "0.9": 1.6011500003514822,
+    "0.95": 2.2001199997248473,
+    "0.99": 3.850429000376603
+  },
+  "cost_vs_ast_spearman": 0.5062018701711035,
+  "methods": [
+    "AST Similarity",
+    "BM25",
+    "BM25/cost heuristic",
+    "Frozen E5",
+    "Full SMT",
+    "Oracle Ranking",
+    "Random",
+    "Symbolic Index"
+  ],
+  "random_seed": 20261229,
+  "e5_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "e5_weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "python_version": "3.13.5",
+  "dependencies": {
+    "z3-solver": "4.16.0.0",
+    "zstandard": "0.26.0",
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0",
+    "numpy": "2.2.6",
+    "scipy": "1.16.0",
+    "pandas": "2.3.1",
+    "pyarrow": "20.0.0",
+    "scikit-learn": "1.7.0",
+    "psutil": "7.2.2"
+  },
+  "scaling_sha256": "64c6977fba9b3718cd866395d3cf2d738af9978479f4380a856ca81a0a3ca0ca",
+  "per_query_sha256": "c69052d94f320c4ec42940f1c2a677cd5f0cb2349ffc0759f81744a417045853",
+  "dev_pair_results_sha256": "ce940e5b1847dc85a203a1eb5af250790f9fb2fa5b63ecf2cdfa2e9818d52808",
+  "model_replay_ms_quantiles": {
+    "0.5": 0.343399999110261,
+    "0.95": 0.7855100000597303,
+    "0.99": 1.3127129984786732
+  }
+}

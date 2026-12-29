@@ -1,0 +1,46 @@
+seed: 20261229
+source_record: https://zenodo.org/records/16740866
+archives:
+  QF_LIA: data/raw/logic/QF_LIA.tar.zst
+  QF_LRA: data/raw/logic/QF_LRA.tar.zst
+max_bytes: 12000
+max_per_source_family: 32
+validation_timeout_ms: 250
+pair_timeout_ms: 200
+dev_query_count: 100
+dev_document_count: 201
+call_budgets: [1, 5, 10, 20, 50, 100, 200]
+time_budgets_ms: [10, 25, 50, 100, 250, 500]
+cost_heuristic_alpha: 0.5
+cost_heuristic_epsilon_ms: 1.0
+split_origin_families:
+  dev: [FMS, Kanban, HouseConstruction, NeighborGrid, CircularTrains]
+  test: [RobotManipulation, SwimmingPool, DatabaseWithMutex, SharedMemory]
+  train: [MAPK, Diffusion2D, ERK, Eratosthenes, Sudoku, SmallOperatingSystem, Referendum, HypertorusGrid, 2PhLockVParam]
+selected_source_families:
+  - 20220307-SMPT/FMS-PT-00020
+  - 20220307-SMPT/FMS-PT-00050
+  - 20220307-SMPT/FMS-PT-00100
+  - 20220307-SMPT/Kanban-PT-00010
+  - 20220307-SMPT/Kanban-PT-00020
+  - 20220307-SMPT/Kanban-PT-00050
+  - 20220307-SMPT/HouseConstruction-PT-00200
+  - 20220307-SMPT/HouseConstruction-PT-02000
+  - 20220307-SMPT/HouseConstruction-PT-04000
+  - 20220307-SMPT/NeighborGrid-PT-d3n3m1t11
+  - 20220307-SMPT/NeighborGrid-PT-d4n3m2c23
+  - 20220307-SMPT/CircularTrains-PT-012
+  - 20220307-SMPT/RobotManipulation-PT-00001
+  - 20220307-SMPT/SwimmingPool-PT-05
+  - 20220307-SMPT/DatabaseWithMutex-PT-02
+  - 20220307-SMPT/SharedMemory-PT-000005
+  - 20220307-SMPT/MAPK-PT-00040
+  - 20220307-SMPT/MAPK-PT-00080
+  - 20220307-SMPT/Diffusion2D-PT-D05N100
+  - 20220307-SMPT/ERK-PT-100000
+  - 20220307-SMPT/Eratosthenes-PT-010
+  - 20220307-SMPT/Sudoku-PT-BN01
+  - 20220307-SMPT/SmallOperatingSystem-PT-MT0064DC0016
+  - 20220307-SMPT/Referendum-PT-020
+  - 20220307-SMPT/HypertorusGrid-PT-d2k1p8b00
+  - 20220307-SMPT/2PhLockVParam

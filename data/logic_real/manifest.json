@@ -1,0 +1,32 @@
+{
+  "source_record": "https://zenodo.org/records/16740866",
+  "archives": {
+    "QF_LIA": {
+      "path": "data/raw/logic/QF_LIA.tar.zst",
+      "sha256": "1dc927e829d8135b012513a9b28260079a013ac306b35e3b469640972ad0b4c1"
+    },
+    "QF_LRA": {
+      "path": "data/raw/logic/QF_LRA.tar.zst",
+      "sha256": "91a1c814932f18327fd385ccac175ca85fce847c690fdcb4ba02c344096710c6"
+    }
+  },
+  "config_sha256": "6c8b254c9b7714a116c2f89530c7261bd6158d1c0d94ce03731d8867fd5164cb",
+  "counts_by_split": {
+    "dev": 335,
+    "test": 111,
+    "train": 204
+  },
+  "counts_by_logic": {
+    "QF_LIA": 650
+  },
+  "origin_families_by_split": {
+    "dev": 5,
+    "test": 4,
+    "train": 9
+  },
+  "rejections": {
+    "licence_status_parse_or_validation": 159,
+    "normalized_duplicate": 13
+  },
+  "test_seal_sha256": "9badcbe906602a477854fd6af15bdabc401bd9714a6e9bf1dfcc02e48f3489ff"
+}

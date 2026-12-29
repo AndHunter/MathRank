@@ -1,0 +1,24 @@
+protocol_version: stage16-frozen-1
+seed: 20270101
+source_record: https://zenodo.org/records/16740866
+stage14_test_seal_sha256: 9badcbe906602a477854fd6af15bdabc401bd9714a6e9bf1dfcc02e48f3489ff
+stage15_dartagnan_seal_sha256: 0970eea68ce9df51b0b05a9d4b68e6560c8faa37b15ca1ee32fce3455ced702a
+archives:
+  QF_LIA: data/raw/logic/QF_LIA.tar.zst
+source_validation_timeout_ms: 700
+pair_timeout_ms: 200
+hard_wall_timeout_s: 3.0
+time_budgets_ms: [5, 10, 20, 50, 100]
+test_min_evaluable_positive_queries: 3
+dartagnan_max_files: 10
+dartagnan_max_pair_checks: 90
+timing_repetitions: 20
+timing_dev_queries_per_origin: 4
+timing_method_order_seed: 20270101
+strong_dnf_limit: 16
+bm25_k1: 1.2
+bm25_b: 0.75
+cost_proxy_epsilon: 1.0
+cost_proxy_ast_divisor: 100.0
+cost_proxy_exponent: 0.5
+cost_proxy_score_floor: 0.000001

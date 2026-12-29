@@ -4,6 +4,10 @@ data/logic_real/*.jsonl
 data/logic_real/cache/
 data/logic_multisource/*.parquet
 data/logic_multisource/*.jsonl
+data/logic_final/*.parquet
+data/logic_final/**/*.parquet
+data/logic_final/cache/
+data/logic_final/*.jsonl
 data/processed/*.parquet
 data/processed/**/*.parquet
 data/indices/

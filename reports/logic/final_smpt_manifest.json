@@ -1,0 +1,32 @@
+{
+  "protocol_commit": "dfbd7b4",
+  "test": "stage14_sealed_smpt",
+  "formulas": 111,
+  "evaluated_queries": 101,
+  "complete_pairs": 12210,
+  "positive_pairs": 539,
+  "proofs": {
+    "Symbolic v14": {
+      "sound_proofs": 4,
+      "false_proofs": 0
+    },
+    "Strong symbolic": {
+      "sound_proofs": 9,
+      "false_proofs": 0
+    }
+  },
+  "common_parse_s": 1.1045296000011149,
+  "index_build_s": {
+    "BM25": 0.012846699995861854,
+    "BM25 + cost proxy": 0.44140649999462767,
+    "Symbolic v14": 3.704744800001208,
+    "Strong symbolic": 15.819295900000725,
+    "Random diagnostic": 0.0,
+    "Oracle diagnostic": 0.0
+  },
+  "qrels_sha256": "c8ceb2b344a4658e684f89e8977d92edd9733d35172623a54d53ce3c185e2835",
+  "results_sha256": "cadf21a670519189a6b9ec93ec4d242be746d0a695e39eec8937ed446dfae1cc",
+  "per_query_sha256": "28a1d8fc463bf6d205a2dd385359399f5ff311e94e0feec00319bcaa0370754b",
+  "method_order": "rotating_round_robin_by_sorted_query_id",
+  "frozen_config_sha256": "f563e70115ed2a62a887708f1181de9486daa7cf6af011a4593aa2836a3d76bd"
+}

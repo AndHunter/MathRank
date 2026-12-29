@@ -1,0 +1,44 @@
+         202653 function calls (202603 primitive calls) in 0.086 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     6680    0.017    0.000    0.024    0.000 <python>\Lib\collections\__init__.py:885(__and__)
+     6680    0.009    0.000    0.038    0.000 .\src\logic\real_index.py:155(ast_similarity)
+     6680    0.009    0.000    0.073    0.000 .\src\logic\strong_index.py:269(<lambda>)
+     6680    0.007    0.000    0.025    0.000 .\src\logic\strong_index.py:240(proved)
+     6720    0.005    0.000    0.005    0.000 <python>\Lib\collections\__init__.py:599(__init__)
+    15190    0.003    0.000    0.012    0.000 .\src\logic\strong_index.py:247(<genexpr>)
+    20040    0.003    0.000    0.003    0.000 {built-in method builtins.sum}
+     8512    0.003    0.000    0.003    0.000 {method 'issubset' of 'frozenset' objects}
+     8512    0.003    0.000    0.007    0.000 .\src\logic\real_index.py:141(proves_implication)
+       28    0.003    0.000    0.004    0.000 .\src\logic\strong_index.py:186(subsets)
+     6680    0.003    0.000    0.015    0.000 {built-in method builtins.any}
+     6682    0.003    0.000    0.017    0.000 .\src\logic\strong_index.py:246(<genexpr>)
+       20    0.003    0.000    0.075    0.004 {built-in method builtins.sorted}
+    20040    0.002    0.000    0.002    0.000 {method 'values' of 'dict' objects}
+     2234    0.002    0.000    0.002    0.000 {built-in method _collections._count_elements}
+     8512    0.002    0.000    0.009    0.000 .\src\logic\strong_index.py:235(_branch_proof)
+     6680    0.002    0.000    0.019    0.000 {built-in method builtins.all}
+     8954    0.001    0.000    0.005    0.000 <python>\Lib\collections\__init__.py:673(update)
+     9411    0.001    0.000    0.002    0.000 {built-in method builtins.isinstance}
+     9560    0.001    0.000    0.001    0.000 {method 'items' of 'dict' objects}
+    16781    0.001    0.000    0.001    0.000 <python>\Lib\collections\__init__.py:613(__missing__)
+     5225    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+       20    0.001    0.000    0.086    0.004 .\src\logic\strong_index.py:255(rank)
+     2731    0.000    0.000    0.001    0.000 <frozen abc>:117(__instancecheck__)
+     2731    0.000    0.000    0.000    0.000 {built-in method _abc._abc_instancecheck}
+     2816    0.000    0.000    0.000    0.000 {method 'update' of 'set' objects}
+     2816    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}
+     2788    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+       20    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      348    0.000    0.000    0.000    0.000 <python>\Lib\fractions.py:962(__eq__)
+      149    0.000    0.000    0.000    0.000 <python>\Lib\fractions.py:983(_richcmp)
+      382    0.000    0.000    0.000    0.000 <python>\Lib\fractions.py:958(__hash__)
+     26/1    0.000    0.000    0.000    0.000 {built-in method _abc._abc_subclasscheck}
+      149    0.000    0.000    0.000    0.000 <python>\Lib\fractions.py:1009(__gt__)
+      497    0.000    0.000    0.000    0.000 <python>\Lib\fractions.py:414(numerator)
+      478    0.000    0.000    0.000    0.000 <python>\Lib\fractions.py:418(denominator)
+      149    0.000    0.000    0.000    0.000 {built-in method _operator.gt}
+     26/1    0.000    0.000    0.000    0.000 <frozen abc>:121(__subclasscheck__)
+       26    0.000    0.000    0.000    0.000 <frozen _collections_abc>:439(__subclasshook__)

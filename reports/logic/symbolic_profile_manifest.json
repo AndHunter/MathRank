@@ -1,0 +1,20 @@
+{
+  "queries": 20,
+  "median_phase_ms": {
+    "parse_ms": 1.4929999997548293,
+    "namespace_ms": 5.7822999988275114,
+    "signature_ms": 41.524500000377884,
+    "rank_ms": 4.104499999812106,
+    "verify_ms": 100.56605000136187
+  },
+  "p95_phase_ms": {
+    "parse_ms": 5.467684998438926,
+    "namespace_ms": 21.991814998182235,
+    "signature_ms": 154.1199199975381,
+    "rank_ms": 5.210830000942224,
+    "verify_ms": 100.99956999947608
+  },
+  "median_exact_serialize_diagnostic_ms": 1.9655500000226311,
+  "direct_proofs_on_selected_queries": 2,
+  "max_setup_ms": 187.67810000281315
+}

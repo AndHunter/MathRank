@@ -1,0 +1,121 @@
+origin_family,method,budget_ms,queries,verified_recall
+DatabaseWithMutex,BM25,5,28,0.02400793650793651
+DatabaseWithMutex,BM25,10,28,0.1687963821892393
+DatabaseWithMutex,BM25,20,28,0.7227569057926201
+DatabaseWithMutex,BM25,50,28,1.0
+DatabaseWithMutex,BM25,100,28,1.0
+DatabaseWithMutex,BM25 + cost proxy,5,28,0.0
+DatabaseWithMutex,BM25 + cost proxy,10,28,0.0
+DatabaseWithMutex,BM25 + cost proxy,20,28,0.18258348794063078
+DatabaseWithMutex,BM25 + cost proxy,50,28,1.0
+DatabaseWithMutex,BM25 + cost proxy,100,28,1.0
+DatabaseWithMutex,Oracle diagnostic,5,28,0.8423546691403834
+DatabaseWithMutex,Oracle diagnostic,10,28,0.9948979591836735
+DatabaseWithMutex,Oracle diagnostic,20,28,1.0
+DatabaseWithMutex,Oracle diagnostic,50,28,1.0
+DatabaseWithMutex,Oracle diagnostic,100,28,1.0
+DatabaseWithMutex,Random diagnostic,5,28,0.01927437641723356
+DatabaseWithMutex,Random diagnostic,10,28,0.04907879818594104
+DatabaseWithMutex,Random diagnostic,20,28,0.10334467120181405
+DatabaseWithMutex,Random diagnostic,50,28,0.3193310657596372
+DatabaseWithMutex,Random diagnostic,100,28,0.6578450319521748
+DatabaseWithMutex,Strong symbolic,5,28,0.0
+DatabaseWithMutex,Strong symbolic,10,28,0.0
+DatabaseWithMutex,Strong symbolic,20,28,0.0
+DatabaseWithMutex,Strong symbolic,50,28,0.0
+DatabaseWithMutex,Strong symbolic,100,28,0.1375283446712018
+DatabaseWithMutex,Symbolic v14,5,28,0.0
+DatabaseWithMutex,Symbolic v14,10,28,0.0
+DatabaseWithMutex,Symbolic v14,20,28,0.0
+DatabaseWithMutex,Symbolic v14,50,28,0.0
+DatabaseWithMutex,Symbolic v14,100,28,1.0
+RobotManipulation,BM25,5,29,0.21687689704931082
+RobotManipulation,BM25,10,29,0.7016121809225256
+RobotManipulation,BM25,20,29,1.0
+RobotManipulation,BM25,50,29,1.0
+RobotManipulation,BM25,100,29,1.0
+RobotManipulation,BM25 + cost proxy,5,29,0.0
+RobotManipulation,BM25 + cost proxy,10,29,0.447737846444743
+RobotManipulation,BM25 + cost proxy,20,29,0.996551724137931
+RobotManipulation,BM25 + cost proxy,50,29,1.0
+RobotManipulation,BM25 + cost proxy,100,29,1.0
+RobotManipulation,Oracle diagnostic,5,29,0.9935344827586207
+RobotManipulation,Oracle diagnostic,10,29,1.0
+RobotManipulation,Oracle diagnostic,20,29,1.0
+RobotManipulation,Oracle diagnostic,50,29,1.0
+RobotManipulation,Oracle diagnostic,100,29,1.0
+RobotManipulation,Random diagnostic,5,29,0.03236863711001642
+RobotManipulation,Random diagnostic,10,29,0.06783661740558292
+RobotManipulation,Random diagnostic,20,29,0.1536205652584963
+RobotManipulation,Random diagnostic,50,29,0.3563485843658257
+RobotManipulation,Random diagnostic,100,29,0.6984406876648256
+RobotManipulation,Strong symbolic,5,29,0.0
+RobotManipulation,Strong symbolic,10,29,0.0
+RobotManipulation,Strong symbolic,20,29,0.0
+RobotManipulation,Strong symbolic,50,29,0.9597701149425287
+RobotManipulation,Strong symbolic,100,29,1.0
+RobotManipulation,Symbolic v14,5,29,0.0
+RobotManipulation,Symbolic v14,10,29,0.0
+RobotManipulation,Symbolic v14,20,29,0.0
+RobotManipulation,Symbolic v14,50,29,1.0
+RobotManipulation,Symbolic v14,100,29,1.0
+SharedMemory,BM25,5,26,0.0
+SharedMemory,BM25,10,26,0.22649572649572652
+SharedMemory,BM25,20,26,0.6410256410256411
+SharedMemory,BM25,50,26,1.0
+SharedMemory,BM25,100,26,1.0
+SharedMemory,BM25 + cost proxy,5,26,0.0
+SharedMemory,BM25 + cost proxy,10,26,0.0
+SharedMemory,BM25 + cost proxy,20,26,0.01282051282051282
+SharedMemory,BM25 + cost proxy,50,26,1.0
+SharedMemory,BM25 + cost proxy,100,26,1.0
+SharedMemory,Oracle diagnostic,5,26,0.7900641025641026
+SharedMemory,Oracle diagnostic,10,26,1.0
+SharedMemory,Oracle diagnostic,20,26,1.0
+SharedMemory,Oracle diagnostic,50,26,1.0
+SharedMemory,Oracle diagnostic,100,26,1.0
+SharedMemory,Random diagnostic,5,26,0.038461538461538464
+SharedMemory,Random diagnostic,10,26,0.07692307692307693
+SharedMemory,Random diagnostic,20,26,0.09081196581196581
+SharedMemory,Random diagnostic,50,26,0.22329059829059827
+SharedMemory,Random diagnostic,100,26,0.5902777777777778
+SharedMemory,Strong symbolic,5,26,0.0
+SharedMemory,Strong symbolic,10,26,0.0
+SharedMemory,Strong symbolic,20,26,0.0
+SharedMemory,Strong symbolic,50,26,0.0
+SharedMemory,Strong symbolic,100,26,0.0
+SharedMemory,Symbolic v14,5,26,0.0
+SharedMemory,Symbolic v14,10,26,0.0
+SharedMemory,Symbolic v14,20,26,0.0
+SharedMemory,Symbolic v14,50,26,0.0
+SharedMemory,Symbolic v14,100,26,0.1597222222222222
+SwimmingPool,BM25,5,18,0.2212962962962963
+SwimmingPool,BM25,10,18,0.7185185185185186
+SwimmingPool,BM25,20,18,1.0
+SwimmingPool,BM25,50,18,1.0
+SwimmingPool,BM25,100,18,1.0
+SwimmingPool,BM25 + cost proxy,5,18,0.15648148148148147
+SwimmingPool,BM25 + cost proxy,10,18,0.5962962962962962
+SwimmingPool,BM25 + cost proxy,20,18,1.0
+SwimmingPool,BM25 + cost proxy,50,18,1.0
+SwimmingPool,BM25 + cost proxy,100,18,1.0
+SwimmingPool,Oracle diagnostic,5,18,1.0
+SwimmingPool,Oracle diagnostic,10,18,1.0
+SwimmingPool,Oracle diagnostic,20,18,1.0
+SwimmingPool,Oracle diagnostic,50,18,1.0
+SwimmingPool,Oracle diagnostic,100,18,1.0
+SwimmingPool,Random diagnostic,5,18,0.07407407407407407
+SwimmingPool,Random diagnostic,10,18,0.10185185185185185
+SwimmingPool,Random diagnostic,20,18,0.17129629629629628
+SwimmingPool,Random diagnostic,50,18,0.36666666666666664
+SwimmingPool,Random diagnostic,100,18,0.5620370370370371
+SwimmingPool,Strong symbolic,5,18,0.0
+SwimmingPool,Strong symbolic,10,18,0.0
+SwimmingPool,Strong symbolic,20,18,0.7092592592592593
+SwimmingPool,Strong symbolic,50,18,1.0
+SwimmingPool,Strong symbolic,100,18,1.0
+SwimmingPool,Symbolic v14,5,18,0.0
+SwimmingPool,Symbolic v14,10,18,0.14537037037037037
+SwimmingPool,Symbolic v14,20,18,0.9027777777777778
+SwimmingPool,Symbolic v14,50,18,1.0
+SwimmingPool,Symbolic v14,100,18,1.0

@@ -1,0 +1,11 @@
+formula_id,source_path,eligible,status,opposite_status,sat_ms,opposite_ms,assertions
+4ed68d26e94d3e5f504f,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/terminator_01-O0.smt2,False,unknown,NOT_RUN,24.94010000373237,0.0,6
+4d0c91e48bb7fd63f45e,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/count_up_down-2-O0.smt2,False,unknown,NOT_RUN,19.37000000179978,0.0,6
+560ccf6f6319ee34aff8,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/terminator_02-1-O0.smt2,False,sat,unknown,15.303899999707937,728.5416000013356,6
+5a8dee9b7605aa0f96e5,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/gcnr2008-O0.smt2,False,sat,unknown,15.309100002923515,723.4520000056364,6
+975a2f234115c0afb956,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/trex02-2-O0.smt2,False,sat,unknown,57.49800000194227,2211.5751000019372,6
+0c39b0898900477da75d,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/terminator_03-1-O0.smt2,False,sat,unknown,17.03529999940656,726.6686000002665,6
+71c0a234a2bdc4ceff12,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/trex01-1-O0.smt2,False,sat,unknown,60.297000003629364,2276.1745999960112,6
+ed7ea4e8dbb8dd985273,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/underapprox_2-1-O0.smt2,False,unknown,NOT_RUN,27.06880000187084,0.0,6
+728357b2e09976f0d240,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/underapprox_1-1-O0.smt2,False,unknown,NOT_RUN,27.259599999524653,0.0,6
+431ff9cfd54e1d2c9ee3,non-incremental/QF_LIA/20210219-Dartagnan/ReachSafety-Loops/nested_1b-O0.smt2,False,unknown,NOT_RUN,53.56989999563666,0.0,6

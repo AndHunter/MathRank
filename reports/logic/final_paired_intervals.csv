@@ -1,0 +1,4 @@
+budget_ms,challenger,reference,paired_mean_delta,cluster_bootstrap_low_95,cluster_bootstrap_high_95,origin_clusters,scope
+20,BM25 + cost proxy,BM25,-0.31245731716028746,-0.5825590561701673,-0.0021276595744680847,4,SMPT origins only; descriptive
+20,Symbolic v14,BM25,-0.6698401983055451,-0.9174041297935103,-0.3108194312462605,4,SMPT origins only; descriptive
+20,Strong symbolic,BM25,-0.7043286471504294,-0.9174041297935103,-0.4382584556365044,4,SMPT origins only; descriptive

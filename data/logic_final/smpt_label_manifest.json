@@ -1,0 +1,15 @@
+{
+  "initial_formulas": 111,
+  "eligible_formulas": 111,
+  "expected_pairs": 12210,
+  "checked_pairs": 12210,
+  "complete": true,
+  "status_counts": {
+    "SAT": 11671,
+    "UNSAT": 539
+  },
+  "fully_decided_positive_queries": 101,
+  "eligible_for_metrics": true,
+  "qrels_sha256": "c8ceb2b344a4658e684f89e8977d92edd9733d35172623a54d53ce3c185e2835",
+  "validation_sha256": "193dfe12fb36e90e2340d679948ade007c93c9202bd6187e369a7724a7dfb1c3"
+}

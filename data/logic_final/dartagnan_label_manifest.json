@@ -1,0 +1,13 @@
+{
+  "initial_formulas": 10,
+  "eligible_formulas": 0,
+  "expected_pairs": 0,
+  "checked_pairs": 0,
+  "complete": true,
+  "status_counts": {},
+  "fully_decided_positive_queries": 0,
+  "eligible_for_metrics": false,
+  "qrels_sha256": "45e4e34950823db21130203ebd2cec114311c7fdbcbce3fb6c4f3e0f75dce191",
+  "validation_sha256": "9a2d1ba5acae44a526dba44a23e4bc5c82e17bc6e8efd950518ea9ab1739a784",
+  "variable_mapping": "disjoint per source file; no cross-program identity asserted"
+}

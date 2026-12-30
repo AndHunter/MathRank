@@ -1,0 +1,24 @@
+{
+  "status": "posthoc_diagnostic_only",
+  "release": "v1.0.1",
+  "queries": 15000,
+  "random_sample_seed": 20261229,
+  "source_rankings_manifest_sha256": "2bef237cb20ab43f83bae73dcd8cb06f3746ad17f5c769aaa8c3ee96f86db062",
+  "top200_manifest_sha256": "dbff9db1b11feafc7883f330d971728bc1f4cb8946ebf0191447565a867e9f63",
+  "frozen_metrics_recomputed": true,
+  "frozen_systems_recomputed": [
+    "math_bm25_notation",
+    "e5_c",
+    "e5_a",
+    "symbolic",
+    "math_bm25_variables",
+    "rrf_all",
+    "full_hybrid"
+  ],
+  "original_rrf_order_and_pool_reproduced": true,
+  "missing_bm25_docs_in_original_pool": {
+    "docs": 448381,
+    "queries": 14998
+  },
+  "cache_per_query_sha256": "8deb4d25cb2b69443427ca3e8b86708b7333049e9e6319efb1560307f757f820"
+}

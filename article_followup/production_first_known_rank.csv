@@ -1,0 +1,16 @@
+system,first_known_rank_bin,queries
+math_bm25_notation,2-5,11091
+math_bm25_notation,1,881
+math_bm25_notation,none_top100,586
+math_bm25_notation,6-10,1269
+math_bm25_notation,11-100,1173
+math_bm25_variables,2-5,11598
+math_bm25_variables,1,1424
+math_bm25_variables,none_top100,250
+math_bm25_variables,6-10,962
+math_bm25_variables,11-100,766
+e5_a,11-100,936
+e5_a,2-5,11487
+e5_a,1,1319
+e5_a,6-10,1036
+e5_a,none_top100,222

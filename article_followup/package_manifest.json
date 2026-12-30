@@ -1,0 +1,208 @@
+{
+  "package": "MathRank_article_followup.zip",
+  "status": "posthoc_diagnostic_only",
+  "release": "v1.0.1",
+  "source_commit": "ad18d18e606dc7fe269f344d3e1ad7022bfdb823",
+  "entries": [
+    {
+      "path": "README.md",
+      "bytes": 10848,
+      "sha256": "59cbcf8be176e457bb6558d4b3ee549225961fc8e0fd314b861ef06f33669dfe"
+    },
+    {
+      "path": "verification_results.md",
+      "bytes": 1384,
+      "sha256": "859e15bafd6ea61355dc66ec2fa2dabe3c2dae81a852a59aace110f8e563017b"
+    },
+    {
+      "path": "diagnostic_plan.json",
+      "bytes": 1178,
+      "sha256": "6c06ba011c1dbbbc4ecaa378d8f25d4ecbbe0d798a83be6329a086a1cf73eced"
+    },
+    {
+      "path": "sampling_plan.json",
+      "bytes": 434,
+      "sha256": "f3492980b91ac0729e7941902191816d2fbdc087660f803d73c642c2db0eb874"
+    },
+    {
+      "path": "sample_ids.json",
+      "bytes": 2185,
+      "sha256": "1c394babfd7130e8760bc5b917cf4b2d5140ad948a6eeb78802523ca570a6a1b"
+    },
+    {
+      "path": "tokenizer_examples.json",
+      "bytes": 13620,
+      "sha256": "df3eda0798f78ae975934a422b48630cf7b883ee97841d0eb6bd107c76a5f6ca"
+    },
+    {
+      "path": "implementation_excerpts.md",
+      "bytes": 13897,
+      "sha256": "b785b08112ecdcd6277c7b2e7f9a2f67ea4b4c44f6211f3d47ecf4c7bb9582d1"
+    },
+    {
+      "path": "experiment_parameters.json",
+      "bytes": 7214,
+      "sha256": "52b8ea7d81c2f617c9d0bc1158d9f94b0a5176637b623b82d3f0fc4ba0f80df7"
+    },
+    {
+      "path": "hybrid_ablation.csv",
+      "bytes": 10835,
+      "sha256": "5067a9cb4160a497e2efd3f1ef4e7e8abb41040a5dd2a6c2de70c9d1c8209f4c"
+    },
+    {
+      "path": "candidate_overlap.csv",
+      "bytes": 2389,
+      "sha256": "2fad3e006093a38054abc731eb49d687ea8c8818788bc4e16e1a8320738cf2ae"
+    },
+    {
+      "path": "rank_transitions.csv",
+      "bytes": 4705,
+      "sha256": "4b2ed6adcf8f0a98bbe3d877c99546189a73bd091bda5b6660d012bf26767f24"
+    },
+    {
+      "path": "hybrid_diagnostics.md",
+      "bytes": 3608,
+      "sha256": "3f3c72ea0244d9a877107a8119225a21843d05653c93ffc5676cf4bad7832c25"
+    },
+    {
+      "path": "production_metric_comparison.csv",
+      "bytes": 1062,
+      "sha256": "08213fa6084498223ed9f9256a5ac90efb4d429f3fe0c5652050548498630bf7"
+    },
+    {
+      "path": "production_first_known_rank.csv",
+      "bytes": 433,
+      "sha256": "575b66dee466dbafedcc79d6c075aa2695bae2142dc0defb940e8b8fd6c4ea88"
+    },
+    {
+      "path": "production_choice.md",
+      "bytes": 2606,
+      "sha256": "79b6fafc799f90c26a0e2ff59426d1561bd2631d1d5febc474b9a0f7fc385d2f"
+    },
+    {
+      "path": "symbolic_confusion.csv",
+      "bytes": 192,
+      "sha256": "80337c9a995eeac2d06621ccd2f84c5ed63280237bee701060a75fe9cfb38b30"
+    },
+    {
+      "path": "symbolic_unknown_reasons.csv",
+      "bytes": 127,
+      "sha256": "5ecc204496a1b92258eafa68a7c1d8535a875e61e30dcc70e3e20b19da9fae20"
+    },
+    {
+      "path": "symbolic_pair_audit.md",
+      "bytes": 1716,
+      "sha256": "f954dc7b654ff3dabdd8ad4fd6494c3b763839f156aca6308a6243b261115e23"
+    },
+    {
+      "path": "error_sample_100.csv",
+      "bytes": 128997,
+      "sha256": "9fe3e0e2f336a50050269ab418c915a42225aa81d2c61edc6b33f2732185cced"
+    },
+    {
+      "path": "error_annotation_queue.csv",
+      "bytes": 31204,
+      "sha256": "d36f4dd0b9fde4be8d3ad040fde08819bcf430e1d4bafdc585475d5d7d810758"
+    },
+    {
+      "path": "error_analysis_100.md",
+      "bytes": 2367,
+      "sha256": "13edb330968b230d1d123b8924e44096c9fb4a74b63faf2a5ab7777c526b6c35"
+    },
+    {
+      "path": "diagnostics_manifest.json",
+      "bytes": 779,
+      "sha256": "9a25633c29442249753acb1908d8087569b7c64aad7d8183cc0cc53bf3c1b1d7"
+    },
+    {
+      "path": "figures/hybrid_quality_source.csv",
+      "bytes": 896,
+      "sha256": "74a1ed10bf1e61eade255834553f076893b44c93bfb7ff989203c1c6e5e99752"
+    },
+    {
+      "path": "figures/hybrid_quality.png",
+      "bytes": 121595,
+      "sha256": "8ee0fdebb71f3f598aef3b0e77a81fa09761462077acf1284f199e56d88ebcf6"
+    },
+    {
+      "path": "figures/hybrid_quality.svg",
+      "bytes": 52798,
+      "sha256": "89fa31ee41e5019ac84bde9d85cbb7122469cc7fbb8996c76be2e28089bd4c17"
+    },
+    {
+      "path": "figures/hybrid_latency_source.csv",
+      "bytes": 797,
+      "sha256": "d61aa72cf244c1ef00e876c315c79421fb4767ca87d2f7a2befe7a7a71566560"
+    },
+    {
+      "path": "figures/hybrid_latency.png",
+      "bytes": 122418,
+      "sha256": "4f2b896cc9e567aa6cd5780505884c6d8d07f06a17d0967c335f9e0c4406a7a9"
+    },
+    {
+      "path": "figures/hybrid_latency.svg",
+      "bytes": 51696,
+      "sha256": "2c136c0c0061e86281ba1dd6188f8285a047e7c02de3b22557e6a12c957f17f1"
+    },
+    {
+      "path": "figures/candidate_coverage.png",
+      "bytes": 182597,
+      "sha256": "bf407b2c22e0ed4591624a2d3f5af42589af85974226c410e781775952237199"
+    },
+    {
+      "path": "figures/candidate_coverage.svg",
+      "bytes": 56412,
+      "sha256": "ffa26f73bf5b4c9221e7c7d662a7389c842b97e1b858de886b67b9d4e9e88407"
+    },
+    {
+      "path": "figures/known_gold_distribution_source.csv",
+      "bytes": 190,
+      "sha256": "ca71739f64246f0761c100b55fe1e3c88b7f5a6121a4301e168601b7fed2a11e"
+    },
+    {
+      "path": "figures/known_gold_distribution.png",
+      "bytes": 78452,
+      "sha256": "b283822af761f4448f2e601a697a05cb1da9bc6b70b236fcab0fdadbfe4007c6"
+    },
+    {
+      "path": "figures/known_gold_distribution.svg",
+      "bytes": 42002,
+      "sha256": "72dcb225c8d68493bccd1f6665d2cd34515b5ea95e1ce1c2df9f744054fa2992"
+    },
+    {
+      "path": "scripts/capture_implementation.py",
+      "bytes": 16685,
+      "sha256": "a72636f137d77145b50f0fc0f67f6eaeb560e29d0d52db7db24d09cf5df26f0a"
+    },
+    {
+      "path": "scripts/freeze_sample.py",
+      "bytes": 1677,
+      "sha256": "4a3601b18a11d1d6d45b82f09e723aef0f53abaa175c0a934098c64872905df3"
+    },
+    {
+      "path": "scripts/rebuild_top200.py",
+      "bytes": 5387,
+      "sha256": "af13f861eddd05743e6ffa8ecfcc0959148053849a30efe70a83c7dc473f9eae"
+    },
+    {
+      "path": "scripts/reproduce_diagnostics.py",
+      "bytes": 48308,
+      "sha256": "a1723ad7a960e73dc2de83bd446b1090a7cec7df8004727025435ad5f8cbe4db"
+    },
+    {
+      "path": "scripts/package.py",
+      "bytes": 4456,
+      "sha256": "fa60489590ca1a089f2da786b140bceeefbe81d7401271649c3d657560510911"
+    },
+    {
+      "path": "tests/test_followup_metrics.py",
+      "bytes": 987,
+      "sha256": "49bc62b7f9710318e3464ba2a6ce5916340cf5df4bc34a93d81fdeba5b46c385"
+    }
+  ],
+  "excluded": [
+    "article_followup/cache/ (includes raw source text annotation queue and all per-query caches)",
+    "data/raw/ and data/final_benchmark/official/",
+    "model weights and indexes"
+  ]
+}

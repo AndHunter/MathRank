@@ -1,0 +1,564 @@
+{
+  "release_commit": "ad18d18e606dc7fe269f344d3e1ad7022bfdb823",
+  "calls": [
+    "BM25Retriever(1.2, 0.75).tokenize(text)",
+    "MathAwareBM25Retriever(1.2, 0.75, normalize_notation=False, canonicalize_variables=False).tokenize(text)",
+    "MathAwareBM25Retriever(1.2, 0.75, normalize_notation=True, canonicalize_variables=False).tokenize(text)",
+    "MathAwareBM25Retriever(1.2, 0.75, normalize_notation=True, canonicalize_variables=True).tokenize(text)"
+  ],
+  "code_sha256": {
+    "src/retrieval/bm25.py": "4e1ec4ba5a7332e6fe680b20e82f4b94bd1ffadc0b503eceadd5e04d89556efa",
+    "src/preprocessing/math_tokenizer.py": "00d5e6e69e6201037931bbda23c609452c79dc0128111348da364a220568832e",
+    "src/preprocessing/text.py": "0596f1db18563756becbf7ab87c129d808bd76bb7a192fa7797f0993b3e44504"
+  },
+  "cases": [
+    {
+      "case": "quadratic",
+      "input": "Find x: $x^2-5x+6=0$",
+      "tokens": {
+        "ordinary_bm25": [
+          "find",
+          "x",
+          "x",
+          "2",
+          "5x",
+          "6",
+          "0"
+        ],
+        "math_bm25_raw": [
+          "W:find",
+          "W:x",
+          "M:VAR:x",
+          "M:OP:^",
+          "M:NUM:2",
+          "M:OP:-",
+          "M:NUM:5",
+          "M:VAR:x",
+          "M:OP:+",
+          "M:NUM:6",
+          "M:REL:=",
+          "M:NUM:0",
+          "MB:M:VAR:x|M:OP:^",
+          "MB:M:OP:^|M:NUM:2",
+          "MB:M:NUM:2|M:OP:-",
+          "MB:M:OP:-|M:NUM:5",
+          "MB:M:NUM:5|M:VAR:x",
+          "MB:M:VAR:x|M:OP:+",
+          "MB:M:OP:+|M:NUM:6",
+          "MB:M:NUM:6|M:REL:=",
+          "MB:M:REL:=|M:NUM:0"
+        ],
+        "math_bm25_notation": [
+          "W:find",
+          "W:x",
+          "M:VAR:x",
+          "M:OP:^",
+          "M:NUM:2",
+          "M:OP:-",
+          "M:NUM:5",
+          "M:VAR:x",
+          "M:OP:+",
+          "M:NUM:6",
+          "M:REL:=",
+          "M:NUM:0",
+          "MB:M:VAR:x|M:OP:^",
+          "MB:M:OP:^|M:NUM:2",
+          "MB:M:NUM:2|M:OP:-",
+          "MB:M:OP:-|M:NUM:5",
+          "MB:M:NUM:5|M:VAR:x",
+          "MB:M:VAR:x|M:OP:+",
+          "MB:M:OP:+|M:NUM:6",
+          "MB:M:NUM:6|M:REL:=",
+          "MB:M:REL:=|M:NUM:0"
+        ],
+        "math_bm25_variables": [
+          "W:find",
+          "W:x",
+          "M:VAR:v0",
+          "M:OP:^",
+          "M:NUM:2",
+          "M:OP:-",
+          "M:NUM:5",
+          "M:VAR:v0",
+          "M:OP:+",
+          "M:NUM:6",
+          "M:REL:=",
+          "M:NUM:0",
+          "MB:M:VAR:v0|M:OP:^",
+          "MB:M:OP:^|M:NUM:2",
+          "MB:M:NUM:2|M:OP:-",
+          "MB:M:OP:-|M:NUM:5",
+          "MB:M:NUM:5|M:VAR:v0",
+          "MB:M:VAR:v0|M:OP:+",
+          "MB:M:OP:+|M:NUM:6",
+          "MB:M:NUM:6|M:REL:=",
+          "MB:M:REL:=|M:NUM:0"
+        ]
+      }
+    },
+    {
+      "case": "latex_leq",
+      "input": "Solve $x\\leq 3$",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "leq",
+          "3"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:x",
+          "M:CMD:leq",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:CMD:leq",
+          "MB:M:CMD:leq|M:NUM:3"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:x",
+          "M:REL:<=",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:REL:<=",
+          "MB:M:REL:<=|M:NUM:3"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:REL:<=",
+          "M:NUM:3",
+          "MB:M:VAR:v0|M:REL:<=",
+          "MB:M:REL:<=|M:NUM:3"
+        ]
+      }
+    },
+    {
+      "case": "unicode_leq_math",
+      "input": "Solve $x≤3$",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "3"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:x",
+          "M:SYM:≤",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:SYM:≤",
+          "MB:M:SYM:≤|M:NUM:3"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:x",
+          "M:REL:<=",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:REL:<=",
+          "MB:M:REL:<=|M:NUM:3"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:REL:<=",
+          "M:NUM:3",
+          "MB:M:VAR:v0|M:REL:<=",
+          "MB:M:REL:<=|M:NUM:3"
+        ]
+      }
+    },
+    {
+      "case": "unicode_leq_plain",
+      "input": "Solve x≤3",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "3"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "W:x",
+          "W:3",
+          "M:PLAIN:≤"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "W:x",
+          "W:3",
+          "M:PLAIN:≤"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "W:x",
+          "W:3",
+          "M:PLAIN:≤"
+        ]
+      }
+    },
+    {
+      "case": "renamed_variable_x",
+      "input": "Solve $x+2=5$",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "2",
+          "5"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:x",
+          "M:OP:+",
+          "M:NUM:2",
+          "M:REL:=",
+          "M:NUM:5",
+          "MB:M:VAR:x|M:OP:+",
+          "MB:M:OP:+|M:NUM:2",
+          "MB:M:NUM:2|M:REL:=",
+          "MB:M:REL:=|M:NUM:5"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:x",
+          "M:OP:+",
+          "M:NUM:2",
+          "M:REL:=",
+          "M:NUM:5",
+          "MB:M:VAR:x|M:OP:+",
+          "MB:M:OP:+|M:NUM:2",
+          "MB:M:NUM:2|M:REL:=",
+          "MB:M:REL:=|M:NUM:5"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:OP:+",
+          "M:NUM:2",
+          "M:REL:=",
+          "M:NUM:5",
+          "MB:M:VAR:v0|M:OP:+",
+          "MB:M:OP:+|M:NUM:2",
+          "MB:M:NUM:2|M:REL:=",
+          "MB:M:REL:=|M:NUM:5"
+        ]
+      }
+    },
+    {
+      "case": "renamed_variable_y",
+      "input": "Solve $y+2=5$",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "y",
+          "2",
+          "5"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:y",
+          "M:OP:+",
+          "M:NUM:2",
+          "M:REL:=",
+          "M:NUM:5",
+          "MB:M:VAR:y|M:OP:+",
+          "MB:M:OP:+|M:NUM:2",
+          "MB:M:NUM:2|M:REL:=",
+          "MB:M:REL:=|M:NUM:5"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:y",
+          "M:OP:+",
+          "M:NUM:2",
+          "M:REL:=",
+          "M:NUM:5",
+          "MB:M:VAR:y|M:OP:+",
+          "MB:M:OP:+|M:NUM:2",
+          "MB:M:NUM:2|M:REL:=",
+          "MB:M:REL:=|M:NUM:5"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:OP:+",
+          "M:NUM:2",
+          "M:REL:=",
+          "M:NUM:5",
+          "MB:M:VAR:v0|M:OP:+",
+          "MB:M:OP:+|M:NUM:2",
+          "MB:M:NUM:2|M:REL:=",
+          "MB:M:REL:=|M:NUM:5"
+        ]
+      }
+    },
+    {
+      "case": "changed_number",
+      "input": "Find x: $x^2-5x+7=0$",
+      "tokens": {
+        "ordinary_bm25": [
+          "find",
+          "x",
+          "x",
+          "2",
+          "5x",
+          "7",
+          "0"
+        ],
+        "math_bm25_raw": [
+          "W:find",
+          "W:x",
+          "M:VAR:x",
+          "M:OP:^",
+          "M:NUM:2",
+          "M:OP:-",
+          "M:NUM:5",
+          "M:VAR:x",
+          "M:OP:+",
+          "M:NUM:7",
+          "M:REL:=",
+          "M:NUM:0",
+          "MB:M:VAR:x|M:OP:^",
+          "MB:M:OP:^|M:NUM:2",
+          "MB:M:NUM:2|M:OP:-",
+          "MB:M:OP:-|M:NUM:5",
+          "MB:M:NUM:5|M:VAR:x",
+          "MB:M:VAR:x|M:OP:+",
+          "MB:M:OP:+|M:NUM:7",
+          "MB:M:NUM:7|M:REL:=",
+          "MB:M:REL:=|M:NUM:0"
+        ],
+        "math_bm25_notation": [
+          "W:find",
+          "W:x",
+          "M:VAR:x",
+          "M:OP:^",
+          "M:NUM:2",
+          "M:OP:-",
+          "M:NUM:5",
+          "M:VAR:x",
+          "M:OP:+",
+          "M:NUM:7",
+          "M:REL:=",
+          "M:NUM:0",
+          "MB:M:VAR:x|M:OP:^",
+          "MB:M:OP:^|M:NUM:2",
+          "MB:M:NUM:2|M:OP:-",
+          "MB:M:OP:-|M:NUM:5",
+          "MB:M:NUM:5|M:VAR:x",
+          "MB:M:VAR:x|M:OP:+",
+          "MB:M:OP:+|M:NUM:7",
+          "MB:M:NUM:7|M:REL:=",
+          "MB:M:REL:=|M:NUM:0"
+        ],
+        "math_bm25_variables": [
+          "W:find",
+          "W:x",
+          "M:VAR:v0",
+          "M:OP:^",
+          "M:NUM:2",
+          "M:OP:-",
+          "M:NUM:5",
+          "M:VAR:v0",
+          "M:OP:+",
+          "M:NUM:7",
+          "M:REL:=",
+          "M:NUM:0",
+          "MB:M:VAR:v0|M:OP:^",
+          "MB:M:OP:^|M:NUM:2",
+          "MB:M:NUM:2|M:OP:-",
+          "MB:M:OP:-|M:NUM:5",
+          "MB:M:NUM:5|M:VAR:v0",
+          "MB:M:VAR:v0|M:OP:+",
+          "MB:M:OP:+|M:NUM:7",
+          "MB:M:NUM:7|M:REL:=",
+          "MB:M:REL:=|M:NUM:0"
+        ]
+      }
+    },
+    {
+      "case": "changed_relation",
+      "input": "Solve $x\\geq 3$",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "geq",
+          "3"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:x",
+          "M:CMD:geq",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:CMD:geq",
+          "MB:M:CMD:geq|M:NUM:3"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:x",
+          "M:REL:>=",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:REL:>=",
+          "MB:M:REL:>=|M:NUM:3"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:REL:>=",
+          "M:NUM:3",
+          "MB:M:VAR:v0|M:REL:>=",
+          "MB:M:REL:>=|M:NUM:3"
+        ]
+      }
+    },
+    {
+      "case": "two_variables",
+      "input": "Solve $a+b=4$ and $b-a<2$",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "a",
+          "b",
+          "4",
+          "and",
+          "b",
+          "a",
+          "2"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:a",
+          "M:OP:+",
+          "M:VAR:b",
+          "M:REL:=",
+          "M:NUM:4",
+          "MB:M:VAR:a|M:OP:+",
+          "MB:M:OP:+|M:VAR:b",
+          "MB:M:VAR:b|M:REL:=",
+          "MB:M:REL:=|M:NUM:4",
+          "W:and",
+          "M:VAR:b",
+          "M:OP:-",
+          "M:VAR:a",
+          "M:REL:<",
+          "M:NUM:2",
+          "MB:M:VAR:b|M:OP:-",
+          "MB:M:OP:-|M:VAR:a",
+          "MB:M:VAR:a|M:REL:<",
+          "MB:M:REL:<|M:NUM:2"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:a",
+          "M:OP:+",
+          "M:VAR:b",
+          "M:REL:=",
+          "M:NUM:4",
+          "MB:M:VAR:a|M:OP:+",
+          "MB:M:OP:+|M:VAR:b",
+          "MB:M:VAR:b|M:REL:=",
+          "MB:M:REL:=|M:NUM:4",
+          "W:and",
+          "M:VAR:b",
+          "M:OP:-",
+          "M:VAR:a",
+          "M:REL:<",
+          "M:NUM:2",
+          "MB:M:VAR:b|M:OP:-",
+          "MB:M:OP:-|M:VAR:a",
+          "MB:M:VAR:a|M:REL:<",
+          "MB:M:REL:<|M:NUM:2"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:OP:+",
+          "M:VAR:v1",
+          "M:REL:=",
+          "M:NUM:4",
+          "MB:M:VAR:v0|M:OP:+",
+          "MB:M:OP:+|M:VAR:v1",
+          "MB:M:VAR:v1|M:REL:=",
+          "MB:M:REL:=|M:NUM:4",
+          "W:and",
+          "M:VAR:v1",
+          "M:OP:-",
+          "M:VAR:v0",
+          "M:REL:<",
+          "M:NUM:2",
+          "MB:M:VAR:v1|M:OP:-",
+          "MB:M:OP:-|M:VAR:v0",
+          "MB:M:VAR:v0|M:REL:<",
+          "MB:M:REL:<|M:NUM:2"
+        ]
+      }
+    },
+    {
+      "case": "latex_parenthesized",
+      "input": "Solve \\(x\\leq 3\\)",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "leq",
+          "3"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "M:VAR:x",
+          "M:CMD:leq",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:CMD:leq",
+          "MB:M:CMD:leq|M:NUM:3"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "M:VAR:x",
+          "M:REL:<=",
+          "M:NUM:3",
+          "MB:M:VAR:x|M:REL:<=",
+          "MB:M:REL:<=|M:NUM:3"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "M:VAR:v0",
+          "M:REL:<=",
+          "M:NUM:3",
+          "MB:M:VAR:v0|M:REL:<=",
+          "MB:M:REL:<=|M:NUM:3"
+        ]
+      }
+    },
+    {
+      "case": "unclosed_math_span",
+      "input": "Solve $x\\leq 3",
+      "tokens": {
+        "ordinary_bm25": [
+          "solve",
+          "x",
+          "leq",
+          "3"
+        ],
+        "math_bm25_raw": [
+          "W:solve",
+          "W:x",
+          "W:\\leq",
+          "W:3"
+        ],
+        "math_bm25_notation": [
+          "W:solve",
+          "W:x",
+          "W:\\leq",
+          "W:3"
+        ],
+        "math_bm25_variables": [
+          "W:solve",
+          "W:x",
+          "W:\\leq",
+          "W:3"
+        ]
+      }
+    }
+  ]
+}

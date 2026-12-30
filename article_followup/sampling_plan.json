@@ -1,0 +1,9 @@
+{
+  "seed": 20261229,
+  "method": "random.Random(seed).sample(sorted(all 15000 official query IDs), 100); sort selected IDs for storage",
+  "source": "data/raw/mathnet_retrieve/easy/queries.jsonl",
+  "source_sha256": "d303c7da9783da8dd441d871f9000ee387fde5982e90c6c701f2f60a93c7b799",
+  "sample_sha256": "1c394babfd7130e8760bc5b917cf4b2d5140ad948a6eeb78802523ca570a6a1b",
+  "count": 100,
+  "labels_or_rankings_read": false
+}

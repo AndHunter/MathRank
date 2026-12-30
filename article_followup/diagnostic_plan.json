@@ -1,0 +1,33 @@
+{
+  "status": "frozen_before_new_diagnostic_scoring",
+  "release": "v1.0.1",
+  "official_benchmark_status": "previously_opened_test_posthoc_only",
+  "source_k": 100,
+  "rrf_k": 60,
+  "candidate_budget": 200,
+  "tie_break": "stage9_opaque_sha256_id_after_score_source_count_best_rank",
+  "variants": [
+    "math_bm25_notation_top100",
+    "math_bm25_notation_top200",
+    "rrf_math_e5c",
+    "rrf_math_e5a",
+    "rrf_math_symbolic",
+    "rrf_e5c_symbolic",
+    "rrf_math_e5c_symbolic",
+    "rrf_math_e5a_symbolic",
+    "original_rrf_all",
+    "original_ranker_math",
+    "bm25_only_catboost_pending_feature_rebuild"
+  ],
+  "reference_comparisons": [
+    "each_variant_minus_math_bm25_notation_top100",
+    "original_ranker_math_minus_original_rrf_all_same_fixed_pool"
+  ],
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 20261230,
+  "weighted_rrf": "blocked_without_new_independent_dev_labels",
+  "bm25_only_catboost": "attempt_only_with_all_BM25_top100_features_rebuilt_and_frozen_CatBoost; otherwise report blocked",
+  "e5a_catboost_substitution": "blocked_as_nonclean_feature_distribution_shift",
+  "new_model_training": false,
+  "new_independent_confirmatory_test": false
+}

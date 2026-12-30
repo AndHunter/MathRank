@@ -1,0 +1,7 @@
+true_label,predicted,count
+Equivalent,Equivalent,200
+Equivalent,NotEquivalent,0
+Equivalent,Unknown,0
+NotEquivalent,Equivalent,0
+NotEquivalent,NotEquivalent,380
+NotEquivalent,Unknown,20

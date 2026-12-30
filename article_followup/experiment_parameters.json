@@ -1,0 +1,217 @@
+{
+  "release": {
+    "tag": "v1.0.1",
+    "commit": "ad18d18e606dc7fe269f344d3e1ad7022bfdb823",
+    "benchmark_revision": "f3ecc756a7487c1a08d7a4bde1158d4091dbeabc",
+    "freeze_id": "b7ae6c8eca637e63"
+  },
+  "e5": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "initial_weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "learning_rate": 2e-05,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "scheduler": "linear decay with warmup, from src/training/trainer.py",
+    "warmup_fraction": 0.1,
+    "warmup_steps_recorded": [
+      6,
+      6,
+      6
+    ],
+    "seed": [
+      20261225
+    ],
+    "epochs": 1,
+    "updates_per_run": [
+      56,
+      56,
+      56
+    ],
+    "microbatch_size": 8,
+    "effective_batch_size": 16,
+    "gradient_accumulation": 2,
+    "max_grad_norm": 1.0,
+    "temperature": 0.05,
+    "loss": "local InfoNCE: cross_entropy(cosine(query, [positive, negative_1, negative_2])/temperature, target=0); no cross-query negatives",
+    "max_sequence_length": 512,
+    "pooling": "attention-mask mean of last_hidden_state",
+    "embedding_normalization": "L2 before cosine and indexing",
+    "prefixes": {
+      "query": "query: ",
+      "document": "passage: "
+    },
+    "checkpoint_selection": "minimum internal validation loss at steps 28 or 56",
+    "checkpoint_best_steps": {
+      "A_random": 56,
+      "B_hard": 56,
+      "C_mixed": 56
+    },
+    "stage8_encoder_selection": "mean_mrr_at_10_on_two_existing_dev_sets",
+    "train_groups": 896,
+    "validation_groups": 104,
+    "training_device_recorded": "xpu",
+    "inference_batch_size_frozen": 16,
+    "weights_sha256": {
+      "frozen_e5": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "e5_a": "579375dc1b1c4e59d8e3bf91de1e25d3c426e1482de9dd11511d52afb7ea05c5",
+      "e5_b": "8b625e9355b354b3ab363ad7a614746b30a9e5489abcd7daddbb249b573afdcd",
+      "e5_c": "dd488aa7a68595b2e99f449811147f94d9ef1ff9b1440c1ac464f8ec417d5b47"
+    },
+    "sources": [
+      "configs/training.yaml",
+      "src/training/trainer.py",
+      "src/training/losses.py",
+      "reports/finetuning_train_manifest.json",
+      "reports/final_experiment_manifest.json"
+    ]
+  },
+  "catboost": {
+    "loss_selected": "PairLogit",
+    "loss_candidates": [
+      "YetiRank",
+      "PairLogit"
+    ],
+    "iterations_configured": 200,
+    "depth": 4,
+    "learning_rate": 0.05,
+    "seed": 20261226,
+    "early_stopping_rounds": 30,
+    "training_mode": "CatBoostRanker Pool grouped by query_id; 192 fit groups, 48 internal validation groups",
+    "feature_names_with_math": [
+      "bm25_score",
+      "bm25_rank",
+      "bm25_missing",
+      "math_bm25_score",
+      "math_bm25_rank",
+      "math_bm25_missing",
+      "e5_c_score",
+      "e5_c_rank",
+      "e5_c_missing",
+      "frozen_e5_score",
+      "frozen_e5_rank",
+      "frozen_e5_missing",
+      "symbolic_score",
+      "symbolic_rank",
+      "symbolic_missing",
+      "rrf_score",
+      "source_count",
+      "tfidf_word",
+      "tfidf_char",
+      "token_jaccard",
+      "length_difference",
+      "length_ratio",
+      "lexical_overlap",
+      "lexical_overlap_query",
+      "ast_similarity",
+      "operator_similarity",
+      "relation_match",
+      "canonical_match",
+      "degree_difference",
+      "degree_missing",
+      "subtree_similarity",
+      "path_similarity",
+      "equivalent_proven",
+      "non_equivalent_proven",
+      "equivalence_unknown",
+      "parser_coverage",
+      "parser_missing",
+      "formula_count_difference",
+      "depth_difference",
+      "raw_ast_similarity"
+    ],
+    "selected_models": [
+      {
+        "variant": "text_retrieval",
+        "loss": "PairLogit",
+        "best_iteration": 199,
+        "validation_mrr@10": 0.624156746031746,
+        "fit_groups": 192,
+        "validation_groups": 48,
+        "model_sha256": "f95989d54b63e7e9ec5ed5ae652b52a13d4ceee015f57fe96a7b961b31823bac"
+      },
+      {
+        "variant": "all_retrieval_no_pair_math",
+        "loss": "PairLogit",
+        "best_iteration": 199,
+        "validation_mrr@10": 1.0,
+        "fit_groups": 192,
+        "validation_groups": 48,
+        "model_sha256": "6493f14094bf3dd0d8183aa0b15cfb75b3c038fa21fe7e289dac4dbe49c0c271"
+      },
+      {
+        "variant": "with_math",
+        "loss": "PairLogit",
+        "best_iteration": 199,
+        "validation_mrr@10": 1.0,
+        "fit_groups": 192,
+        "validation_groups": 48,
+        "model_sha256": "0b0903a2969312078e29c0d82217f21e1c8fb1e254ba848ccfea7a6add463bc2"
+      }
+    ],
+    "loss_selection_rule_recorded": "max sum internal validation MRR@10 across both feature variants",
+    "loss_selection_rule_code": "sum validation MRR@10 across all three feature variants (scripts/train_ranker.py)",
+    "source": [
+      "configs/ranking.yaml",
+      "reports/ranking_train_manifest.json",
+      "scripts/train_ranker.py",
+      "src/ranking/catboost_ranker.py",
+      "src/features/ranking_features.py"
+    ]
+  },
+  "final_search": {
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "top_k": 100,
+    "dense_backend": "faiss",
+    "dense_index_type": "faiss.IndexFlatIP, exact inner product on L2-normalized embeddings",
+    "dense_document_chunk_size": 512,
+    "dense_search_block_size": 64,
+    "symbolic_candidate_limit": 160,
+    "fusion_sources": [
+      "math_bm25_notation",
+      "e5_c",
+      "symbolic"
+    ],
+    "source_k": 100,
+    "candidate_budget": 200,
+    "rrf_k": 60,
+    "tie_break": "opaque SHA256 ID; RRF (-score,-source_count,min_rank,opaque_id); CatBoost (-score,opaque_id)",
+    "source": [
+      "reports/final_experiment_manifest.json",
+      "src/retrieval/fusion.py",
+      "src/evaluation/final_runner.py",
+      "src/retrieval/vector_index.py"
+    ]
+  },
+  "environment_recorded": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "ram_total_bytes": 17042087936,
+    "gpu": "Intel(R) Arc(TM) A380 Graphics",
+    "training_device": "xpu",
+    "final_search_device_config": "auto",
+    "final_search_device_exact_recorded": null,
+    "final_search_device_inference": "likely XPU from non-null VRAM telemetry; not explicitly logged as device",
+    "python_version": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.1",
+      "pyarrow": "20.0.0",
+      "scikit-learn": "1.7.0",
+      "sympy": "1.14.0",
+      "catboost": "1.2.8",
+      "torch": "2.7.0+xpu",
+      "transformers": "5.19.0",
+      "faiss-cpu": "1.16.1"
+    }
+  },
+  "not_recorded": [
+    "exact final inference device per query/system (config says auto)",
+    "GPU driver, clocks, power limits, and full concurrent memory footprint",
+    "CatBoost low-level automatic parameters not present in the frozen training manifest",
+    "per-seed training variance beyond the single recorded seed",
+    "independent post-release annotated test results"
+  ]
+}

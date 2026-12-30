@@ -1,0 +1,2 @@
+dataset_id,task_kind,role,reason,count
+supplemental_80,trigonometric_identity,hard_negative,unsupported_or_unproved_class,20

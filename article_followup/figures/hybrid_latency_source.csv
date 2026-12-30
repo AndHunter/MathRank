@@ -1,0 +1,11 @@
+variant,latency_p50_ms,latency_p95_ms,latency_origin
+math_bm25_notation_top100,9.31055,16.918935,frozen
+math_bm25_notation_top200,8.1423,15.73066,new_top200_rerun
+rrf_math_e5c,49.76835,59.797075,sum_frozen_source_latency_plus_new_fusion_time
+rrf_math_e5a,49.02465,62.993515,sum_frozen_source_latency_plus_new_fusion_time
+rrf_math_symbolic,160.2802,243.02541,sum_frozen_source_latency_plus_new_fusion_time
+rrf_e5c_symbolic,194.11765,272.177995,sum_frozen_source_latency_plus_new_fusion_time
+rrf_math_e5c_symbolic,199.9088,284.092705,sum_frozen_source_latency_plus_new_fusion_time
+rrf_math_e5a_symbolic,198.7663,285.35214999999994,sum_frozen_source_latency_plus_new_fusion_time
+original_rrf_all,199.97495000000004,284.17943,frozen
+original_ranker_math,262.67335,371.46208999999993,frozen

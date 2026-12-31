@@ -1,0 +1,5 @@
+stage,queries,share,definition
+not_in_source_union,9005,0.6003333333333334,hard gold absent from union of original three source top-100
+lost_by_pool_200,437,0.029133333333333334,hard gold in source union but removed by RRF pool budget 200
+in_pool_below_final_top10,4926,0.3284,hard gold present in fixed pool 200 but absent from final CatBoost top-10; includes RRF misses
+in_final_top10,632,0.042133333333333335,hard gold in final CatBoost top-10

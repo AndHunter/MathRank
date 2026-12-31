@@ -79,7 +79,14 @@ def load_qrels() -> dict[str, dict[str, str]]:
 def frozen_sample() -> set[str]:
     plan = json.loads((OUT / "sampling_plan.json").read_text(encoding="utf-8"))
     path = OUT / "sample_ids.json"
-    if sha(path) != plan["sample_sha256"]:
+    raw = path.read_bytes()
+    normalized_lf = raw.replace(b"\r\n", b"\n")
+    normalized_crlf = normalized_lf.replace(b"\n", b"\r\n")
+    allowed_hashes = {
+        hashlib.sha256(version).hexdigest()
+        for version in (raw, normalized_lf, normalized_crlf)
+    }
+    if plan["sample_sha256"] not in allowed_hashes:
         raise ValueError("Random sample changed after freeze")
     sample = json.loads(path.read_text(encoding="utf-8"))
     if len(sample) != 100 or len(set(sample)) != 100:

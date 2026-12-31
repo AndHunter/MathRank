@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,7 +24,7 @@ def test_annotation_export_in_browser(tmp_path):
         page.locator("#queue").set_input_files(ROOT / "data/annotation/pilot_v0.json")
         page.locator("#reviewer").fill("browser_fixture")
         for index in range(36):
-            assert f"Pair {index + 1}/36" in page.locator("#progress").inner_text()
+            expect(page.locator("#progress")).to_contain_text(f"Pair {index + 1}/36")
             page.get_by_label("Equivalent", exact=True).check()
             page.get_by_label("Same", exact=True).check()
             page.locator("#reason").fill("Browser fixture only; not an expert judgment")

@@ -1,0 +1,163 @@
+{
+  "status": "frozen_100_query_posthoc_sample_not_full_metrics",
+  "sample_ids_original_sha256": "1c394babfd7130e8760bc5b917cf4b2d5140ad948a6eeb78802523ca570a6a1b",
+  "sample_ids_canonical_sha256": "e7614ac6ccd0178cfc12a3f0dcdb5f4662e0313e0a85bf528b7dd1ad34773eda",
+  "benchmark_revision": "f3ecc756a7487c1a08d7a4bde1158d4091dbeabc",
+  "schema": "query_id:string,doc_id:string,rank:int16,score:float64",
+  "license_and_attribution": "ShadenA/MathNet-Retrieve, CC BY 4.0 dataset card; source problem rights caveat; no conditions included",
+  "files": [
+    {
+      "system": "tfidf_word",
+      "path": "public_sample_rankings/tfidf_word.parquet",
+      "bytes": 131249,
+      "sha256": "9955427a5cccd4fe01371659d8e3dcd4afbf138497bf20f4e233005f6c9b6937",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "0a329792d84b70741f35054b6b4dbb84f3bfc25e17df42a105dea7b8758df930"
+    },
+    {
+      "system": "bm25",
+      "path": "public_sample_rankings/bm25.parquet",
+      "bytes": 135394,
+      "sha256": "aa9262c52c81671efd0b5302d07aab5107c4e08cce29f663b2092d2146cfa5ca",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "934648ac697a665130457965c91ac81ab6ffaed2dcd7392edc82ee7095970e61"
+    },
+    {
+      "system": "math_bm25_raw",
+      "path": "public_sample_rankings/math_bm25_raw.parquet",
+      "bytes": 135269,
+      "sha256": "6d68e8295bf350917013a3a118ea983b6f9948d59147117ff2b0df92c9fbdf39",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "efc2aef4d25bb8af8549ebee1acaf07395eba2d7c6dde1f5f4f09b01098a3ac0"
+    },
+    {
+      "system": "math_bm25_notation",
+      "path": "public_sample_rankings/math_bm25_notation.parquet",
+      "bytes": 135736,
+      "sha256": "aa39bedd2849a54f849bfa1933b77371f7797538ade7eb7a0870946f65b9a49a",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "cb1d0adb48244f0ae0938e4621849e31997c6172788942613d1dead56409bfb9"
+    },
+    {
+      "system": "math_bm25_variables",
+      "path": "public_sample_rankings/math_bm25_variables.parquet",
+      "bytes": 136153,
+      "sha256": "72a23991cb9e46db6e2c5e297218e391a826268f173556babb8142f05a87eeb8",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "ac94a657b88a19a823b3dd7b95eb674f68b15183801e21366ac6c8287ee60893"
+    },
+    {
+      "system": "frozen_e5",
+      "path": "public_sample_rankings/frozen_e5.parquet",
+      "bytes": 128698,
+      "sha256": "c6a879b550b276229f6d6e0c0de0cb1c7689a3ff0ba8e23d66aef2733ed54f65",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "8818fc781aa98348e0e0d89eddb2e1cf97bf5d9c650d4391a89d9b5a99eb330b"
+    },
+    {
+      "system": "e5_a",
+      "path": "public_sample_rankings/e5_a.parquet",
+      "bytes": 133048,
+      "sha256": "ff92724af2be3c0b6ff43c3e94cd8ce7bf5bd9bbc9312b236e40a8495abea06e",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "e8e63f6e1352d7d0e44cf5d9be206e5a18d69886ee1d0ab7c6c8ce884e4bcda6"
+    },
+    {
+      "system": "e5_b",
+      "path": "public_sample_rankings/e5_b.parquet",
+      "bytes": 81457,
+      "sha256": "a102fddb66bad8e0e155d3b963bdb34a066508ac68ae76e843402cee5825c3ca",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "87faf2edf576a517c9a5bbf1c53d30be3d91d109176e58c5540695f61e388be1"
+    },
+    {
+      "system": "e5_c",
+      "path": "public_sample_rankings/e5_c.parquet",
+      "bytes": 93407,
+      "sha256": "2775b147acca4d0fbf60905cba52761555423bc6c3ab40d3fc90a4636b207408",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "3215d94b94221c5e45637f75e35b1571106508490e2b7fdd8fd7863d35ff58d9"
+    },
+    {
+      "system": "symbolic",
+      "path": "public_sample_rankings/symbolic.parquet",
+      "bytes": 65158,
+      "sha256": "1ce2d675d3db0a00c92464aeee4f772f9cf97d968ae1aad23969016f6ec3f4ca",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "6808fa7d70fc9c761d8502e87ca786217a0125083d470edd30c79ed6620a9b05"
+    },
+    {
+      "system": "rrf_all",
+      "path": "public_sample_rankings/rrf_all.parquet",
+      "bytes": 76804,
+      "sha256": "b249553260705afd041553b2c439d4642eabf8ae7da9d622e8a2e98ef0c75cd7",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "88f22457fb23dcea1e50d332da5939f5fb3d688b541c90c8d122294bb55cb0c4"
+    },
+    {
+      "system": "ranker_text",
+      "path": "public_sample_rankings/ranker_text.parquet",
+      "bytes": 160539,
+      "sha256": "a25907de94a143da7ba8080770247bd5344769e0dd4ec75c0f5d79020f52a3cd",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "d6db83557f5d80c136a50bdb022874d44a659d8c349b4a7d3d4f3550d168c5b4"
+    },
+    {
+      "system": "ranker_all_retrieval",
+      "path": "public_sample_rankings/ranker_all_retrieval.parquet",
+      "bytes": 109730,
+      "sha256": "6bd7259618aa846d895579757583dc3540980076b1333feabdb1b9f8c02406a7",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "18b58d5b9f4735582a3783fdde46d7b510181df9cdb88200ee5a0c9f702a0316"
+    },
+    {
+      "system": "ranker_math",
+      "path": "public_sample_rankings/ranker_math.parquet",
+      "bytes": 151634,
+      "sha256": "48e91997efee6cf3073ccfed8fb2a79607ea7b9a17331c93ac667e5c86547456",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "968c7cb56ac857205aeba3bcc9fb86101d57d4588116870d551bd769ea8852e9"
+    },
+    {
+      "system": "full_hybrid",
+      "path": "public_sample_rankings/full_hybrid.parquet",
+      "bytes": 151634,
+      "sha256": "48e91997efee6cf3073ccfed8fb2a79607ea7b9a17331c93ac667e5c86547456",
+      "queries": 100,
+      "rows": 10000,
+      "full_export_sha256": "968c7cb56ac857205aeba3bcc9fb86101d57d4588116870d551bd769ea8852e9"
+    },
+    {
+      "system": "fixed_candidates",
+      "path": "public_sample_rankings/fixed_candidates.parquet",
+      "bytes": 135798,
+      "sha256": "14715ce9e0e02a50c583fa9a265c3f4992e79424a3fe6facc4a8a286e1fe40ca",
+      "queries": 100,
+      "rows": 20000,
+      "full_export_sha256": "57eeec56374bbcc201257ba561fadb1cf8e94741fae9e783a18864c651a7c68f"
+    },
+    {
+      "system": "math_bm25_notation_top200",
+      "path": "public_sample_rankings/math_bm25_notation_top200.parquet",
+      "bytes": 257756,
+      "sha256": "476db36e5492d654667cbe5aced2c858aed910da8154f5d7d84e7d1faf8045a4",
+      "queries": 100,
+      "rows": 20000,
+      "full_export_sha256": "e0b185624d0af48eeba85843c928864564903934fe81b3d36d0161ff1dcf56bd"
+    }
+  ]
+}

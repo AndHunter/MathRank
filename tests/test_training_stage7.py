@@ -58,6 +58,8 @@ def test_stable_extreme_logits():
 
 def test_equal_split_and_verified_anchors():
     folder = Path(__file__).resolve().parents[1] / "data/processed/training"
+    if not (folder / "groups.parquet").exists():
+        pytest.skip("Stage 7 training Parquet is not included in the repository")
     experiments, _ = load_experiments(folder)
     a = experiments["A_random"]
     train, validation = internal_split(a, 20261225, 13)

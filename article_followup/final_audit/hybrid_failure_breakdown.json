@@ -1,0 +1,11 @@
+{
+  "partition": {
+    "not_in_source_union": 9005,
+    "lost_by_pool_200": 437,
+    "in_pool_below_final_top10": 4926,
+    "in_final_top10": 632
+  },
+  "rrf_to_catboost_lost_top10": 898,
+  "rrf_to_catboost_gained_top10": 223,
+  "status": "posthoc_opened_official_test"
+}

@@ -1,0 +1,18 @@
+{
+  "systems_recomputed": 15,
+  "tiers": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "queries_per_system": 15000,
+  "official_and_any_equivalent_metrics_match": true,
+  "hard_oracle_pool_matches": true,
+  "failure_partition": {
+    "not_in_source_union": 9005,
+    "lost_by_pool_200": 437,
+    "in_pool_below_final_top10": 4926,
+    "in_final_top10": 632
+  },
+  "no_raw_text_exported": true
+}

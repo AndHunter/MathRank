@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -61,17 +62,11 @@ def check_public_text(relative: str, data: bytes) -> None:
     if not relative.endswith((".md", ".csv", ".json", ".svg")):
         return
     text = data.decode("utf-8")
-    for forbidden in (
-        "C:\\Users\\",
-        "D:\\Visual Studio Code Projects\\",
-        "ghp_",
-        "github_pat_",
-        "AKIA",
-    ):
+    if re.search(r"[A-Za-z]:[\\/](?:Users|Visual Studio Code Projects)[\\/]", text):
+        raise ValueError(f"Potential local path in {relative}")
+    for forbidden in ("ghp_", "github_pat_", "AKIA"):
         if forbidden in text:
-            raise ValueError(
-                f"Potential local path or credential in {relative}: {forbidden}"
-            )
+            raise ValueError(f"Potential credential in {relative}: {forbidden}")
     if relative == "error_annotation_queue.csv" and "query_text" in text:
         raise ValueError("Public annotation queue contains raw source conditions")
 

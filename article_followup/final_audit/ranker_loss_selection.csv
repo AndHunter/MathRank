@@ -1,0 +1,5 @@
+variants,variant_count,yeti_rank_sum_mrr_at_10,pair_logit_sum_mrr_at_10,winner_by_code_tie_break,is_executed_rule,origin
+text_retrieval+all_retrieval_no_pair_math,2,1.5698743386243388,1.6241567460317459,PairLogit,False,recomputed_from_frozen_trial_metrics
+text_retrieval+with_math,2,1.5698743386243388,1.6241567460317459,PairLogit,False,recomputed_from_frozen_trial_metrics
+all_retrieval_no_pair_math+with_math,2,2.0,2.0,YetiRank,False,recomputed_from_frozen_trial_metrics
+text_retrieval+all_retrieval_no_pair_math+with_math,3,2.569874338624339,2.624156746031746,PairLogit,True,recomputed_from_frozen_trial_metrics

@@ -1,0 +1,46 @@
+{
+  "profile": "cpu_one_thread",
+  "cpu": [
+    {
+      "Name": "AMD Ryzen 5 5600G with Radeon Graphics         ",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 3901
+    }
+  ],
+  "gpu": [
+    {
+      "Name": "Intel(R) Arc(TM) A380 Graphics",
+      "DriverVersion": "32.0.101.8826"
+    }
+  ],
+  "ram_total_bytes": 17042087936,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.5",
+  "libraries": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "pyarrow": "20.0.0",
+    "scikit-learn": "1.7.0",
+    "torch": "2.7.0+xpu",
+    "transformers": "5.19.0",
+    "faiss-cpu": "1.16.1",
+    "catboost": "1.2.8",
+    "psutil": "7.2.2",
+    "sympy": "1.14.0"
+  },
+  "device_by_stage": {
+    "bm25": "cpu",
+    "math_bm25": "cpu",
+    "symbolic": "cpu",
+    "e5_encoder": "cpu",
+    "vector_search": "cpu",
+    "catboost": "cpu"
+  },
+  "env_threads_at_freeze": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "release_commit": "ad18d18e606dc7fe269f344d3e1ad7022bfdb823",
+  "source_manifest_sha256": "0105384d2499f38dd8574595832fc9f7d37c0769ca2728bedba77f1e5ddac093",
+  "source_training_script_sha256": "5fa7a7663eba6819ef3a526603820ee5221f8628427a36cf8e92e99247cd55d8",
+  "manifest_rule_text": "max sum internal validation MRR@10 across both feature variants",
+  "executed_code_rule": "sum validation MRR@10 across three feature variants; ties favor first configured loss",
+  "variant_order": [
+    "text_retrieval",
+    "all_retrieval_no_pair_math",
+    "with_math"
+  ],
+  "loss_order": [
+    "YetiRank",
+    "PairLogit"
+  ],
+  "validation_mrr_at_10": {
+    "YetiRank": {
+      "text_retrieval": 0.5698743386243387,
+      "all_retrieval_no_pair_math": 1.0,
+      "with_math": 1.0
+    },
+    "PairLogit": {
+      "text_retrieval": 0.624156746031746,
+      "all_retrieval_no_pair_math": 1.0,
+      "with_math": 1.0
+    }
+  },
+  "three_variant_totals": {
+    "YetiRank": 2.569874338624339,
+    "PairLogit": 2.624156746031746
+  },
+  "selected_loss_recomputed": "PairLogit",
+  "two_variant_interpretations": [
+    {
+      "variants": "text_retrieval+all_retrieval_no_pair_math",
+      "variant_count": 2,
+      "yeti_rank_sum_mrr_at_10": 1.5698743386243388,
+      "pair_logit_sum_mrr_at_10": 1.6241567460317459,
+      "winner_by_code_tie_break": "PairLogit",
+      "is_executed_rule": false,
+      "origin": "recomputed_from_frozen_trial_metrics"
+    },
+    {
+      "variants": "text_retrieval+with_math",
+      "variant_count": 2,
+      "yeti_rank_sum_mrr_at_10": 1.5698743386243388,
+      "pair_logit_sum_mrr_at_10": 1.6241567460317459,
+      "winner_by_code_tie_break": "PairLogit",
+      "is_executed_rule": false,
+      "origin": "recomputed_from_frozen_trial_metrics"
+    },
+    {
+      "variants": "all_retrieval_no_pair_math+with_math",
+      "variant_count": 2,
+      "yeti_rank_sum_mrr_at_10": 2.0,
+      "pair_logit_sum_mrr_at_10": 2.0,
+      "winner_by_code_tie_break": "YetiRank",
+      "is_executed_rule": false,
+      "origin": "recomputed_from_frozen_trial_metrics"
+    }
+  ],
+  "train_group_ids_match": true,
+  "validation_group_ids_match": true,
+  "fit_groups": 192,
+  "validation_groups": 48,
+  "seed": 20261226,
+  "iterations": 200,
+  "depth": 4,
+  "learning_rate": 0.05,
+  "early_stopping_rounds": 30,
+  "model_file_checks": {
+    "YetiRank:text_retrieval": "sha256_match",
+    "YetiRank:all_retrieval_no_pair_math": "sha256_match",
+    "YetiRank:with_math": "sha256_match",
+    "PairLogit:text_retrieval": "sha256_match",
+    "PairLogit:all_retrieval_no_pair_math": "sha256_match",
+    "PairLogit:with_math": "sha256_match"
+  },
+  "historical_artifacts_changed": false
+}
